@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import ArticlePageClient from '@/app/components/blog/ArticlePageClient';
@@ -59,11 +60,17 @@ export default async function BlogDetailPage({ params }: { params: Promise<{ slu
     notFound();
   }
 
+  const nonce = (await headers()).get('x-nonce');
+  if (!nonce) {
+    throw new Error('Missing CSP nonce from proxy request.');
+  }
+
   return (
     <ArticlePageClient
       article={article}
       relatedArticles={relatedArticles}
       adjacentArticles={adjacentArticles}
+      nonce={nonce}
     />
   );
 }

@@ -10,6 +10,7 @@ type ArticlePageClientProps = {
   article: BlogArticle;
   relatedArticles: BlogArticle[];
   adjacentArticles: { previous: BlogArticle | null; next: BlogArticle | null };
+  nonce: string;
 };
 
 type SectionLink = {
@@ -321,7 +322,7 @@ function buildSchema(article: BlogArticle, canonicalUrl: string) {
   return graph;
 }
 
-export default function ArticlePageClient({ article, relatedArticles, adjacentArticles }: ArticlePageClientProps) {
+export default function ArticlePageClient({ article, relatedArticles, adjacentArticles, nonce }: ArticlePageClientProps) {
   const [activeSection, setActiveSection] = useState('overview');
   const contentGroups = useMemo(() => buildContentGroups(article.paragraphs), [article.paragraphs]);
   const sections = useMemo(() => {
@@ -383,7 +384,7 @@ export default function ArticlePageClient({ article, relatedArticles, adjacentAr
   return (
     <main id="main-content" className="article-page">
       <article className="article-shell" itemScope itemType="https://schema.org/Article">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }) }} />
+        <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }) }} />
 
         <div className="container article-layout">
           <header className="article-header">

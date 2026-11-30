@@ -1,5 +1,6 @@
 // app/layout.tsx
 import type { Metadata } from 'next';
+import { headers } from 'next/headers';
 import Script from 'next/script';
 import { Fraunces, Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import Navigation from './components/Navigation';
@@ -94,11 +95,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const nonce = (await headers()).get('x-nonce');
+  if (!nonce) {
+    throw new Error('Missing CSP nonce from proxy request.');
+  }
+
   return (
     <html
       lang="en"
@@ -112,6 +118,7 @@ export default function RootLayout({
           src="https://analytics.ahrefs.com/analytics.js"
           data-key="gx2GJheLicBf9z+1yn2v9g"
           strategy="afterInteractive"
+          nonce={nonce}
           async
         />
       </head>
