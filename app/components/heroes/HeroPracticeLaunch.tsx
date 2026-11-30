@@ -17,7 +17,7 @@ const HeroPracticeLaunch = ({ solution }: HeroProps) => {
     }
 
     .practice-launch-hero-card h4 {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.15em;
@@ -100,7 +100,7 @@ const HeroPracticeLaunch = ({ solution }: HeroProps) => {
     }
 
     .dash-stat-num {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 1.25rem;
       color: #00C896;
       display: block;
@@ -109,7 +109,7 @@ const HeroPracticeLaunch = ({ solution }: HeroProps) => {
     }
 
     .dash-stat-label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 8px;
       color: rgba(250, 247, 242, 0.82);
       text-transform: uppercase;
@@ -125,7 +125,7 @@ const HeroPracticeLaunch = ({ solution }: HeroProps) => {
     }
 
     .gc-lbl {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       letter-spacing: 0.1em;
       color: #00C896;
@@ -133,7 +133,7 @@ const HeroPracticeLaunch = ({ solution }: HeroProps) => {
     }
 
     .gc-val {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 22px;
       font-weight: 500;
       color: var(--paper);

@@ -146,7 +146,7 @@ export default function HeroComplianceReporting({ solution }: HeroProps) {
     style={{ marginTop: '20px' }}
   >
     <div className="gc-lbl">
-      — This month's priority
+      — This month&apos;s priority
     </div>
 
     <div className="gc-val">

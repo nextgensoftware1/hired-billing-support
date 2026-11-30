@@ -9,7 +9,7 @@ interface HeroComponentProps {
 }
 
 // Map each solution slug to its hero component
-const heroComponentMap: Record<string, ComponentType<any>> = {
+const heroComponentMap: Record<string, ComponentType<HeroComponentProps>> = {
   'ar-denial-fixation': HeroArDenialFixation,
   'ar-management': HeroArManagement,
   'compliance-reporting': HeroComplianceReporting,
@@ -38,6 +38,6 @@ const heroComponentMap: Record<string, ComponentType<any>> = {
   // 'medical-billing-rcm': HeroMedicalBilling,
 };
 
-export function getHeroComponent(slug: string): ComponentType<any> {
+export function getHeroComponent(slug: string): ComponentType<HeroComponentProps> {
   return heroComponentMap[slug] || HeroArDenialFixation; // fallback to ar-denial-fixation
 }

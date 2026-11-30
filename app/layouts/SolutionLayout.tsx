@@ -1,6 +1,7 @@
 
 import { SolutionData } from '@/app/data/solutionTypes';
 import { getHeroComponent } from '@/app/utils/getHeroComponent';
+import { createElement } from 'react';
 
 interface SolutionLayoutProps {
   solution: SolutionData;
@@ -8,11 +9,9 @@ interface SolutionLayoutProps {
 }
 
 export default function SolutionLayout({ solution, slug }: SolutionLayoutProps) {
-  const HeroComponent = getHeroComponent(slug);
-
   return (
     <>
-      <HeroComponent solution={solution} />
+      {createElement(getHeroComponent(slug), { solution })}
 
       {/* PAIN — MONOLOGUE */}
       {solution.sections?.pain && (

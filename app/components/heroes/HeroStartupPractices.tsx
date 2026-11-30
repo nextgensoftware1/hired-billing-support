@@ -29,7 +29,7 @@ export default function HeroStartupPractices({ solution }: HeroProps) {
     }
 
     .org-dash-title {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: .18em;

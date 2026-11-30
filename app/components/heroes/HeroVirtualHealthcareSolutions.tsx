@@ -17,7 +17,7 @@ const HeroVirtualHealthcareSolutions = ({ solution }: HeroProps) => {
     }
 
     .virtual-healthcare-hero-card h4 {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.15em;
@@ -68,7 +68,7 @@ const HeroVirtualHealthcareSolutions = ({ solution }: HeroProps) => {
     }
 
     .journey-tag {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 9px;
       letter-spacing: 0.1em;
       flex-shrink: 0;
@@ -106,7 +106,7 @@ const HeroVirtualHealthcareSolutions = ({ solution }: HeroProps) => {
     }
 
     .dash-stat-num {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 1.25rem;
       color: #00C896;
       display: block;
@@ -115,7 +115,7 @@ const HeroVirtualHealthcareSolutions = ({ solution }: HeroProps) => {
     }
 
     .dash-stat-label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 8px;
       color: rgba(250, 247, 242, 0.82);
       text-transform: uppercase;
@@ -131,7 +131,7 @@ const HeroVirtualHealthcareSolutions = ({ solution }: HeroProps) => {
     }
 
     .gc-lbl {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       letter-spacing: 0.1em;
       color: #00C896;
@@ -139,7 +139,7 @@ const HeroVirtualHealthcareSolutions = ({ solution }: HeroProps) => {
     }
 
     .gc-val {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 22px;
       font-weight: 500;
       color: var(--paper);
@@ -196,7 +196,7 @@ const HeroVirtualHealthcareSolutions = ({ solution }: HeroProps) => {
             
             <div className="journey-card">
               <div className="journey-dot jdot-done"></div>
-              <span className="journey-text">Tomorrow's telehealth patients — eligibility verified</span>
+              <span className="journey-text">Tomorrow&apos;s telehealth patients — eligibility verified</span>
               <span className="journey-tag jtag-done">Complete</span>
             </div>
             
@@ -226,7 +226,7 @@ const HeroVirtualHealthcareSolutions = ({ solution }: HeroProps) => {
             
             <div className="journey-card">
               <div className="journey-dot jdot-pending"></div>
-              <span className="journey-text">Post-visit follow-up — yesterday's patients queued</span>
+              <span className="journey-text">Post-visit follow-up — yesterday&apos;s patients queued</span>
               <span className="journey-tag jtag-pending">Queued</span>
             </div>
             

@@ -14,9 +14,9 @@ export default function enterprise() {
     <div className="hero-inner">
       <div>
         <div className="eyebrow reveal reveal-1">For MSOs, billing aggregators &amp; payer organizations</div>
-        <h1 className="display reveal reveal-2">Your backlog isn't going to clear itself. <em>And hiring won't get you there <span className="ul">fast enough</span>.</em></h1>
+        <h1 className="display reveal reveal-2">Your backlog isn&apos;t going to clear itself. <em>And hiring won&apos;t get you there <span className="ul">fast enough</span>.</em></h1>
         <p className="sub reveal reveal-3" >
-          You're processing thousands of claims a week. Your queues are growing faster than your team. Every new client adds volume your back office wasn't sized to absorb. The board wants margin. Operations wants headcount. Neither is going to win.</p>
+          You&apos;re processing thousands of claims a week. Your queues are growing faster than your team. Every new client adds volume your back office wasn&apos;t sized to absorb. The board wants margin. Operations wants headcount. Neither is going to win.</p>
         <p className="lede reveal reveal-3" >
           Hired Billing Support is the backend processing engine for healthcare operations at scale. Embedded in your systems, accountable to your SLAs, elastic enough to double when your volume does.</p>
         <div className="hero-actions reveal reveal-4">
@@ -43,21 +43,21 @@ export default function enterprise() {
     <div className="container">
       <div className="block-head fade-in">
         <div className="eyebrow">The capacity problem</div>
-        <h2 className="display">You know exactly where the bottleneck is. <em>You can't hire your way out fast enough.</em></h2>
+        <h2 className="display">You know exactly where the bottleneck is. <em>You can&apos;t hire your way out fast enough.</em></h2>
       </div>
       <div className="monologue fade-in">
         <p>The pipeline is full. Your sales team is closing new accounts. Operations is the constraint.</p>
-        <p>Team leads are working evenings. Average handle time is creeping up. SLA breach reports are landing on someone's desk every week. Two of your best processors gave notice last month, and replacements are two months out.</p>
-        <p>You can hire — but training a new processor to full productivity is 90-120 days. You can buy software — but software doesn't work the queues.</p>
+        <p>Team leads are working evenings. Average handle time is creeping up. SLA breach reports are landing on someone&apos;s desk every week. Two of your best processors gave notice last month, and replacements are two months out.</p>
+        <p>You can hire — but training a new processor to full productivity is 90-120 days. You can buy software — but software doesn&apos;t work the queues.</p>
         <p><em>What you actually need is throughput. Today. Not next quarter.</em></p>
       </div>
       <div className="pain-ledger fade-in">
-        <div className="pain-row"><div className="pn">01</div><div className="ptitle">Volume scaling faster than headcount.</div><div className="pdesc">Every signed client adds queue depth your back office didn't budget for. Queue depth costs SLA performance.</div></div>
+        <div className="pain-row"><div className="pn">01</div><div className="ptitle">Volume scaling faster than headcount.</div><div className="pdesc">Every signed client adds queue depth your back office didn&apos;t budget for. Queue depth costs SLA performance.</div></div>
         <div className="pain-row"><div className="pn">02</div><div className="ptitle">AHT is creeping up.</div><div className="pdesc">When processors are stretched, accuracy drops. When accuracy drops, rework spikes. Rework destroys margin faster than anything else.</div></div>
-        <div className="pain-row"><div className="pn">03</div><div className="ptitle">Hiring cycles are 90-180 days.</div><div className="pdesc">Recruit, screen, hire, train, ramp. Client launches don't wait that long. Neither does existing volume.</div></div>
+        <div className="pain-row"><div className="pn">03</div><div className="ptitle">Hiring cycles are 90-180 days.</div><div className="pdesc">Recruit, screen, hire, train, ramp. Client launches don&apos;t wait that long. Neither does existing volume.</div></div>
         <div className="pain-row"><div className="pn">04</div><div className="ptitle">Unit economics are compressing.</div><div className="pdesc">Operational cost per claim goes up. Reimbursement per claim goes down. Margin is the meat in the middle — getting thin.</div></div>
         <div className="pain-row"><div className="pn">05</div><div className="ptitle">Standardization breaks at scale.</div><div className="pdesc">What worked at 2,000 claims/week stops working at 8,000. SOPs drift. Quality varies. Reporting gaps appear.</div></div>
-        <div className="pain-row"><div className="pn">06</div><div className="ptitle">Your best people are doing the wrong work.</div><div className="pdesc">Senior staff fill in on routine processing because junior processors aren't keeping up. Judgment work goes unattended.</div></div>
+        <div className="pain-row"><div className="pn">06</div><div className="ptitle">Your best people are doing the wrong work.</div><div className="pdesc">Senior staff fill in on routine processing because junior processors aren&apos;t keeping up. Judgment work goes unattended.</div></div>
       </div>
     </div>
   </section>
@@ -65,14 +65,14 @@ export default function enterprise() {
   <section className="block warm">
     <div className="container">
       <div className="block-head fade-in">
-        <div className="eyebrow">What's actually happening behind the scenes</div>
-        <h2 className="display">You don't have a hiring problem. <em>You have a capacity elasticity problem.</em></h2>
+        <div className="eyebrow">What&apos;s actually happening behind the scenes</div>
+        <h2 className="display">You don&apos;t have a hiring problem. <em>You have a capacity elasticity problem.</em></h2>
       </div>
       <div className="monologue fade-in" style={{maxWidth: 820}}>
         <p style={{fontFamily: 'var(--sans)', fontSize: 17, lineHeight: '1.65', color: 'var(--ink-mute)'}}>Traditional operations scale the way furniture is built — slow, fixed, expensive. You commit to headcount, real estate, training infrastructure, and management overhead, and you bear the cost whether volume is at peak or trough.</p>
-        <p style={{fontFamily: 'var(--sans)', fontSize: 17, lineHeight: '1.65', color: 'var(--ink-mute)'}}>But healthcare volume isn't smooth. It spikes on new client launches. It surges at the start of every benefit year. It dips, then bursts. Your fixed cost structure can't move with it.</p>
+        <p style={{fontFamily: 'var(--sans)', fontSize: 17, lineHeight: '1.65', color: 'var(--ink-mute)'}}>But healthcare volume isn&apos;t smooth. It spikes on new client launches. It surges at the start of every benefit year. It dips, then bursts. Your fixed cost structure can&apos;t move with it.</p>
       </div>
-      <div className="insight fade-in" style={{marginTop: 40}}>What you actually need is operations that flex — capacity that comes online in days, scales up or down without termination cost, and slots into your existing systems. <em>That's not BPO. That's an operational layer.</em></div>
+      <div className="insight fade-in" style={{marginTop: 40}}>What you actually need is operations that flex — capacity that comes online in days, scales up or down without termination cost, and slots into your existing systems. <em>That&apos;s not BPO. That&apos;s an operational layer.</em></div>
     </div>
   </section>
   {/* SOLUTION */}
@@ -82,8 +82,8 @@ export default function enterprise() {
         <div className="solution-glow" />
         <div className="eyebrow" style={{color: 'var(--signal)'}}>— Our model</div>
         <h2 className="display" style={{marginTop: 20}}>We act as your backend processing engine. <em>Embedded. Elastic. Accountable.</em></h2>
-        <p>We don't replace your leadership, your systems, or your client relationships. We provide the throughput layer underneath them — staffed by trained healthcare specialists, supported by AI-assisted workflows, and accountable to your SLAs.</p>
-        <p>You'll have a dedicated team lead from our side who interfaces with your operations manager. You set the SOPs. We execute them. Queue depth, AHT, accuracy, and SLA performance — visible in a shared dashboard, updated in real time.</p>
+        <p>We don&apos;t replace your leadership, your systems, or your client relationships. We provide the throughput layer underneath them — staffed by trained healthcare specialists, supported by AI-assisted workflows, and accountable to your SLAs.</p>
+        <p>You&apos;ll have a dedicated team lead from our side who interfaces with your operations manager. You set the SOPs. We execute them. Queue depth, AHT, accuracy, and SLA performance — visible in a shared dashboard, updated in real time.</p>
         <p style={{fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 22, color: 'var(--paper)', marginTop: 32, maxWidth: 680}}>When your volume doubles next quarter, we scale with you in days. When it drops, we scale back without severance cost.</p>
       </div>
     </div>
@@ -165,7 +165,7 @@ export default function enterprise() {
       <div className="block-head fade-in">
         <div className="eyebrow">The honest comparison</div>
         <h2 className="display">Why not just build it <em>in-house?</em></h2>
-        <p>You can. Here's what it looks like.</p>
+        <p>You can. Here&apos;s what it looks like.</p>
       </div>
       <div className="compare fade-in">
         <div className="compare-row-old head"><div className="col left">Build in-house</div><div className="col right">Embed HBS</div></div>
@@ -176,16 +176,16 @@ export default function enterprise() {
         <div className="compare-row-old"><div className="col left">You manage the operation</div><div className="col right">You manage the relationship. We manage execution.</div></div>
         <div className="compare-row-old"><div className="col left">New client launch waits for hiring</div><div className="col right">New client launch starts day one</div></div>
       </div>
-      <div className="insight fade-in">The question isn't whether to build operations — it's <em>which part to own vs which part to lease.</em> Most leadership we work with chooses to own client relationships and strategy. They lease the throughput layer. That's the math that wins.</div>
+      <div className="insight fade-in">The question isn&apos;t whether to build operations — it&apos;s <em>which part to own vs which part to lease.</em> Most leadership we work with chooses to own client relationships and strategy. They lease the throughput layer. That&apos;s the math that wins.</div>
     </div>
   </section>
   {/* CTA */}
   <section className="final-cta" id="cta">
     <div className="final-cta-glow" />
     <div className="cta-inner">
-      <div className="eyebrow" style={{justifyContent: 'center', color: 'rgba(250,247,242, 0.82)'}}>Let's plan capacity</div>
-      <h2 className="display">Tell us the volume. <em>We'll show you the model.</em></h2>
-      <p>Current volume, projected growth, top three bottlenecks. We'll come back with a capacity model and integration plan — typically within 7 business days.</p>
+      <div className="eyebrow" style={{justifyContent: 'center', color: 'rgba(250,247,242, 0.82)'}}>Let&apos;s plan capacity</div>
+      <h2 className="display">Tell us the volume. <em>We&apos;ll show you the model.</em></h2>
+      <p>Current volume, projected growth, top three bottlenecks. We&apos;ll come back with a capacity model and integration plan — typically within 7 business days.</p>
       <div className="actions">
         <a href="/contact" className="btn btn-light">Book a capacity-planning call <svg className="arrow" width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}><path d="M5 12h14M13 5l7 7-7 7" /></svg></a>
         <a href="/contact" className="btn btn-ghost" style={{color: 'var(--paper)', borderColor: 'rgba(250,247,242,.3)'}}>Request a scalability assessment</a>

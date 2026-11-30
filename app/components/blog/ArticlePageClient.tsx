@@ -297,9 +297,14 @@ function buildSchema(article: BlogArticle, canonicalUrl: string) {
     {
       '@context': 'https://schema.org',
       '@type': 'Organization',
+      '@id': 'https://hiredbillingsupport.com/#organization',
       name: 'Hired Billing Support',
       url: 'https://hiredbillingsupport.com',
-      sameAs: ['https://www.facebook.com', 'https://www.linkedin.com'],
+      sameAs: [
+        'https://linkedin.com/company/hiredbillingsupport',
+        'https://www.facebook.com/hiredbillingsupport',
+        'https://www.instagram.com/hiredbillingsupport',
+      ],
     },
     {
       '@context': 'https://schema.org',

@@ -90,7 +90,7 @@ export default function HeroArDenialFixation({ solution }: HeroProps) {
               </div>
               <div className="gap-callout" style={{ marginTop: "20px" }}>
                 <div className="gc-lbl">— Root cause addressed this month</div>
-                <div className="gc-val">Auth workflow updated — same denial won't repeat.</div>
+                <div className="gc-val">Auth workflow updated — same denial won&apos;t repeat.</div>
               </div>
             </div>
           </div>

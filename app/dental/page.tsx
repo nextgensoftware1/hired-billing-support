@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import StructuredData from '@/app/components/StructuredData';
 
 export const metadata = {
   title: 'Dental Staffing Services | Hired Billing Support',
@@ -8,6 +8,26 @@ export const metadata = {
 export default function dental() {
   return (
  <section>
+  <StructuredData
+    data={{
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Dental billing and operations support',
+      description: metadata.description,
+      provider: { '@id': 'https://hiredbillingsupport.com/#organization' },
+      url: 'https://hiredbillingsupport.com/dental',
+    }}
+  />
+  <StructuredData
+    data={{
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hiredbillingsupport.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Dental', item: 'https://hiredbillingsupport.com/dental' },
+      ],
+    }}
+  />
  <div>
  <section className="hero">
   <div className="hero-bg">
@@ -55,15 +75,10 @@ export default function dental() {
 
       <p className="hero-description">
         Missed calls, unverified insurance, aging claims, and treatment
-        follow-up gaps cost dental practices thousands every month.
+        follow-up gaps can make day-to-day operations harder.
       </p>
 
       <div className="stat-section">
-
-        <div className="stat-box">
-          <div className="stat-number" aria-label="Cost information removed pending approval"></div>
-          <div className="stat-label">LESS COST</div>
-        </div>
 
         <div className="stat-content">
 
@@ -117,160 +132,27 @@ export default function dental() {
             — Dental Operations · Sample dashboard — illustrative data
           </div>
 
-          <div className="dash-main-row">
-            <div style={{ display: "flex", alignItems: "baseline", gap: 2 }}>
-              <span className="dash-big">94.8%</span>
-              <span className="dash-unit">collection rate</span>
-            </div>
-
-            <span className="dash-trend">
-              <span className="dash-trend-dot" />
-              ↑ 2.3% this month
-            </span>
-          </div>
-
-          <div className="dash-header-sub">
-            Updated today · Multi-Location DSO Dashboard
-          </div>
+          <div className="dash-header-sub">Illustrative dashboard - not live practice data</div>
         </div>
-
-        <div className="dash-body">
-
-          <div className="dash-grid">
-
-            <div className="dash-metric">
-              <div className="dash-m-label">Calls Answered</div>
-              <div className="dash-m-value sig">97.2%</div>
-
-              <div className="dash-spark">
-                <div
-                  className="dash-spark-fill spark-sig"
-                  style={{ width: "97%" }}
-                />
-              </div>
-            </div>
-
-            <div className="dash-metric">
-              <div className="dash-m-label">Insurance Verified</div>
-              <div className="dash-m-value sig">48hr ahead</div>
-
-              <div className="dash-spark">
-                <div
-                  className="dash-spark-fill spark-sig"
-                  style={{ width: "92%" }}
-                />
-              </div>
-            </div>
-
-            <div className="dash-metric">
-              <div className="dash-m-label">Clean Claim Rate</div>
-              <div className="dash-m-value sig">98.1%</div>
-
-              <div className="dash-spark">
-                <div
-                  className="dash-spark-fill spark-sig"
-                  style={{ width: "98%" }}
-                />
-              </div>
-            </div>
-
-            <div className="dash-metric">
-              <div className="dash-m-label">AR Days</div>
-              <div className="dash-m-value amb">24 days</div>
-
-              <div className="dash-spark">
-                <div
-                  className="dash-spark-fill spark-amb"
-                  style={{ width: "65%" }}
-                />
-              </div>
-            </div>
-
-          </div>
-
-        </div>
-
         <div className="dash-queue">
-
-          <div className="dash-queue-title">
-            — Active Dental Queues
-          </div>
-
+          <div className="dash-queue-title">Example workflows</div>
           <div className="dash-queue-row">
-            <div
-              className="dash-q-dot"
-              style={{ background: "var(--signal)" }}
-            />
-            <div className="dash-q-label">Inbound call queue</div>
-            <div className="dash-q-badge badge-ok">
-              Live · 0 waiting
-            </div>
+            <div className="dash-q-label">Eligibility review and benefits verification</div>
+            <div className="dash-q-badge badge-ok">Illustrative</div>
           </div>
-
           <div className="dash-queue-row">
-            <div
-              className="dash-q-dot"
-              style={{ background: "var(--signal)" }}
-            />
-            <div className="dash-q-label">
-              Insurance verification — tomorrow's patients
-            </div>
-            <div className="dash-q-badge badge-ok">
-              18/18 done
-            </div>
+            <div className="dash-q-label">Claim and accounts receivable follow-up</div>
+            <div className="dash-q-badge badge-warn">Illustrative</div>
           </div>
-
           <div className="dash-queue-row">
-            <div
-              className="dash-q-dot"
-              style={{ background: "var(--amber)" }}
-            />
-            <div className="dash-q-label">
-              Outbound recall — hygiene reactivation
-            </div>
-            <div className="dash-q-badge badge-warn">
-              12 remaining
-            </div>
+            <div className="dash-q-label">Patient communication support</div>
+            <div className="dash-q-badge badge-ok">Illustrative</div>
           </div>
-
-          <div className="dash-queue-row">
-            <div
-              className="dash-q-dot"
-              style={{ background: "var(--signal)" }}
-            />
-            <div className="dash-q-label">
-              Claims submitted today
-            </div>
-            <div className="dash-q-badge badge-ok">
-              34 clean
-            </div>
-          </div>
-
-          <div className="dash-queue-row">
-            <div
-              className="dash-q-dot"
-              style={{ background: "var(--amber)" }}
-            />
-            <div className="dash-q-label">
-              AR follow-up — 30-60 day bucket
-            </div>
-            <div className="dash-q-badge badge-warn">
-              8 in progress
-            </div>
-          </div>
-
         </div>
 
-        <div className="dash-footer">
+        <div className="dash-footer"><div className="dash-footer-right">Sample interface</div></div>
 
-          <div className="dash-footer-pill">
-            <span className="dash-footer-pulse" />
-            HBS team active
-          </div>
 
-          <div className="dash-footer-right">
-            Open Dental · 3 providers
-          </div>
 
         </div>
 
@@ -278,110 +160,7 @@ export default function dental() {
 
     </div>
 
-  </div>
-</section>
-  <div className="trust-strip" style={{ display: 'none' }} aria-hidden="true">
-  {/* DENTAL PRACTICE CLIENT LOGO SLIDER */}
-  <div className="logo-strip reveal reveal-4" style={{animationDelay: '.7s'}}>
-
-    <div className="logo-track">
-      {/* Set 1 */}
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 28 32" xmlns="http://www.w3.org/2000/svg"><path d="M14 0C8.5 0 5 3.5 5 7c0 2.5 1 4.5 2.5 6C5.5 15 4 18 4 22c0 6 4 10 10 10s10-4 10-10c0-4-1.5-7-3.5-9C22 11.5 23 9.5 23 7c0-3.5-3.5-7-9-7zm-2 7c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2z" /></svg></div>
-        <div className="l-name"><span className="l-primary--spaced">Parkview</span><span className="l-sub">Dental Group</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><polygon points="15,2 28,10 28,22 15,28 2,22 2,10" /></svg></div>
-        <div className="l-name"><span className="l-primary">Midtown Smile</span><span className="l-sub">Studio NYC</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-name"><span className="l-primary--serif">CoastalDentist</span><span className="l-sub">.com</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 28 32" xmlns="http://www.w3.org/2000/svg"><path d="M14 2c-4 0-7 2.8-7 6.2 0 2 .8 3.8 2.2 5.2-1.6 1.8-2.8 4.4-2.8 7.6 0 5.2 3.4 9 7.6 9s7.6-3.8 7.6-9c0-3.2-1.2-5.8-2.8-7.6C20.2 12 21 10.2 21 8.2 21 4.8 18 2 14 2z" /></svg></div>
-        <div className="l-name"><span className="l-primary">Summit Dental</span><span className="l-sub">Partners</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 32 28" xmlns="http://www.w3.org/2000/svg"><path d="M16 4L4 14l4 10h16l4-10L16 4zm0 6a3 3 0 110 6 3 3 0 010-6z" /></svg></div>
-        <div className="l-name"><span className="l-primary--spaced">Brightside</span><span className="l-sub">Orthodontics</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-name"><span className="l-primary--serif">Heritage Dental</span><span className="l-sub">Care</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><polygon points="15,2 28,10 28,22 15,28 2,22 2,10" /></svg></div>
-        <div className="l-name"><span className="l-primary">Lakewood Dental</span><span className="l-sub">Associates</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 28 32" xmlns="http://www.w3.org/2000/svg"><path d="M14 0C8.5 0 5 3.5 5 7c0 2.5 1 4.5 2.5 6C5.5 15 4 18 4 22c0 6 4 10 10 10s10-4 10-10c0-4-1.5-7-3.5-9C22 11.5 23 9.5 23 7c0-3.5-3.5-7-9-7zm-2 7c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2z" /></svg></div>
-        <div className="l-name"><span className="l-primary--serif">Metro Dental</span><span className="l-sub">NYC</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-name"><span className="l-primary--spaced">Canyon Creek</span><span className="l-sub">Dentistry</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 32 28" xmlns="http://www.w3.org/2000/svg"><path d="M16 4L4 14l4 10h16l4-10L16 4zm0 6a3 3 0 110 6 3 3 0 010-6z" /></svg></div>
-        <div className="l-name"><span className="l-primary">Pacific Smile</span><span className="l-sub">Group</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-name"><span className="l-primary--serif">Riverside Dental</span><span className="l-sub">Co.</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><polygon points="15,2 28,10 28,22 15,28 2,22 2,10" /></svg></div>
-        <div className="l-name"><span className="l-primary">Pinnacle Dental</span><span className="l-sub">DSO</span></div>
-      </div>
-      {/* Set 2 (duplicate for seamless loop) */}
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 28 32" xmlns="http://www.w3.org/2000/svg"><path d="M14 0C8.5 0 5 3.5 5 7c0 2.5 1 4.5 2.5 6C5.5 15 4 18 4 22c0 6 4 10 10 10s10-4 10-10c0-4-1.5-7-3.5-9C22 11.5 23 9.5 23 7c0-3.5-3.5-7-9-7zm-2 7c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2z" /></svg></div>
-        <div className="l-name"><span className="l-primary--spaced">Parkview</span><span className="l-sub">Dental Group</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><polygon points="15,2 28,10 28,22 15,28 2,22 2,10" /></svg></div>
-        <div className="l-name"><span className="l-primary">Midtown Smile</span><span className="l-sub">Studio NYC</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-name"><span className="l-primary--serif">CoastalDentist</span><span className="l-sub">.com</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 28 32" xmlns="http://www.w3.org/2000/svg"><path d="M14 2c-4 0-7 2.8-7 6.2 0 2 .8 3.8 2.2 5.2-1.6 1.8-2.8 4.4-2.8 7.6 0 5.2 3.4 9 7.6 9s7.6-3.8 7.6-9c0-3.2-1.2-5.8-2.8-7.6C20.2 12 21 10.2 21 8.2 21 4.8 18 2 14 2z" /></svg></div>
-        <div className="l-name"><span className="l-primary">Summit Dental</span><span className="l-sub">Partners</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 32 28" xmlns="http://www.w3.org/2000/svg"><path d="M16 4L4 14l4 10h16l4-10L16 4zm0 6a3 3 0 110 6 3 3 0 010-6z" /></svg></div>
-        <div className="l-name"><span className="l-primary--spaced">Brightside</span><span className="l-sub">Orthodontics</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-name"><span className="l-primary--serif">Heritage Dental</span><span className="l-sub">Care</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><polygon points="15,2 28,10 28,22 15,28 2,22 2,10" /></svg></div>
-        <div className="l-name"><span className="l-primary">Lakewood Dental</span><span className="l-sub">Associates</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 28 32" xmlns="http://www.w3.org/2000/svg"><path d="M14 0C8.5 0 5 3.5 5 7c0 2.5 1 4.5 2.5 6C5.5 15 4 18 4 22c0 6 4 10 10 10s10-4 10-10c0-4-1.5-7-3.5-9C22 11.5 23 9.5 23 7c0-3.5-3.5-7-9-7zm-2 7c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2z" /></svg></div>
-        <div className="l-name"><span className="l-primary--serif">Metro Dental</span><span className="l-sub">NYC</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-name"><span className="l-primary--spaced">Canyon Creek</span><span className="l-sub">Dentistry</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 32 28" xmlns="http://www.w3.org/2000/svg"><path d="M16 4L4 14l4 10h16l4-10L16 4zm0 6a3 3 0 110 6 3 3 0 010-6z" /></svg></div>
-        <div className="l-name"><span className="l-primary">Pacific Smile</span><span className="l-sub">Group</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-name"><span className="l-primary--serif">Riverside Dental</span><span className="l-sub">Co.</span></div>
-      </div>
-      <div className="logo-item">
-        <div className="l-icon"><svg viewBox="0 0 30 30" xmlns="http://www.w3.org/2000/svg"><polygon points="15,2 28,10 28,22 15,28 2,22 2,10" /></svg></div>
-        <div className="l-name"><span className="l-primary">Pinnacle Dental</span><span className="l-sub">DSO</span></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-
-
-
+  </section>
   {/* MONOLOGUE / PAIN */}
   <section className="block" id="pain">
     <div className="container">
@@ -390,18 +169,17 @@ export default function dental() {
         <h2 className="display">You already know how this <em>goes.</em></h2>
       </div>
       <div className="monologue fade-in">
-        <p>It's Tuesday. The schedule is full. You are three minutes behind on every patient.</p>
+        <p>It is a busy day. The schedule is full, and the team is trying to stay on time.</p>
         <p>
-          Your <strong >front desk</strong> is on hold with Delta Dental — again — trying to verify benefits for a patient who walked in
-          fifteen minutes ago. A <strong >new patient </strong> call is ringing. Nobody can answer it. The hygiene patient is sitting in
+          Your <strong >front desk</strong> is on hold with a payer — again — trying to verify benefits for a patient who has arrived.
+          A <strong >new patient </strong> call is ringing. Nobody can answer it. The hygiene patient is sitting in
           the <strong > waiting room</strong> with a clipboard nobody has time to review.
         </p>
         <p>
-          Meanwhile, last month's claims are still sitting. The <strong >PPO</strong> write-offs from January are confusing. The aging report
-          has 90+ day buckets that nobody has touched since the office manager went on maternity leave. Your last hygiene
-          block had two openings that did not get filled because nobody had time to work the recall list.
+          Meanwhile, claims are still sitting. The <strong >PPO</strong> write-offs are confusing. The aging report
+          has overdue claims that nobody has had time to review. Hygiene openings went unfilled because nobody had time to work the recall list.
         </p>
-        <p>You produced great numbers last month. You know you did.</p>
+        <p>You know the practice has been working hard.</p>
         <p className="emphasis"><em>So why does the bank account not reflect it?</em></p>
       </div>
       <div className="pain-ledger fade-in">
@@ -415,21 +193,19 @@ export default function dental() {
         <div className="pain-row">
           <div className="pn">02</div>
           <div className="ptitle">Insurance verification is killing your front desk.</div>
-          <div className="pdesc">Average call to a payer is 12-18 minutes. Multiply by 30 patients a day. Your front desk
-            spends more time on hold than with patients.</div>
-          <div className="pstat">~6 hrs/day lost</div>
+          <div className="pdesc">Benefits calls can keep staff away from patients and other front-desk responsibilities.</div>
+          <div className="pstat"></div>
         </div>
         <div className="pain-row">
           <div className="pn">03</div>
           <div className="ptitle">Production looks strong. Collections do not.</div>
           <div className="pdesc">Production and collections should be reviewed together so the practice can identify gaps in the follow-up process.</div>
-          <div className="pstat">20pt gap = $$$</div>
+          <div className="pstat"></div>
         </div>
         <div className="pain-row">
           <div className="pn">04</div>
           <div className="ptitle">Claims are submitted but not tracked.</div>
-          <div className="pdesc">Claims go out. Some come back denied. Most just sit. Nobody has the bandwidth to follow
-            up on every one past 30 days, and 90+ day buckets keep growing.</div>
+          <div className="pdesc">Claims go out. Some come back denied. Others remain pending without timely follow-up.</div>
           <div className="pstat"></div>
         </div>
         <div className="pain-row">
@@ -478,17 +254,9 @@ export default function dental() {
           <p>Calls come in while patients are being checked in. Insurance verification is delayed. Treatment plans are
             not followed up consistently. Claims are submitted but not tracked. AR is reviewed too late. Outbound calls
             get skipped. Admin tasks pile up.</p>
-          <p>Revenue leaks through small daily gaps that individually seem manageable but collectively cost thousands every month.</p>
+          <p>Small daily gaps can make it harder to keep administrative and billing work on track.</p>
         </div>
-        <ul className="bts-list">
-          <li><span>Calls missed during peak hours</span><span className="stat">30-40%</span></li>
-          <li><span>Front desk time spent on verification calls</span><span className="stat">15-25 hrs/wk</span></li>
-          <li><span>Claims submitted with at least one error</span><span className="stat">25-30%</span></li>
-          <li><span>Recoverable AR sitting past 90 days</span><span className="stat">$8-15k</span></li>
-          <li><span>Monthly production lost to unfilled hygiene</span><span className="stat">$3-5k</span></li>
-          <li><span>Treatment plans lost to follow-up gaps</span><span className="stat">12-18%</span></li>
-          <li><span>Patient inquiries that never convert</span><span className="stat">20-30%</span></li>
-        </ul>
+
       </div>
       <div className="pull-quote fade-in"  style={{background: 'rgba(0,200,150,.06)', borderLeftColor: 'var(--signal)', }}>
         That is not a staffing problem you fix by posting on Indeed. That is an operational layer your practice is
@@ -503,14 +271,10 @@ export default function dental() {
         <div className="solution-glow" />
         <div className="eyebrow" style={{color: 'var(--signal)'}}>— Our model</div>
         <h2 className="display" style={{marginTop: 20}}>We do not replace your team. <em>We are the operational layer your team has been waiting for.</em></h2>
-        <p>Hired Billing Support gives you a dental-trained remote operations team that lives inside your practice management software.
-          Same logins. Same workflows. Same SOPs. We answer your calls, verify your insurance, submit your claims, follow up on AR,
-          work your recall list, manage your admin tasks, and support your patient communication — and we do not take PTO during
-          your busiest week.</p>
-        <p>You will have specific people assigned to your practice. They will learn your codes, your PPO contracts, your providers,
-          your patients' names. They will feel like staff — because operationally, they are.</p>
-        <p>We adapt to your process, not the other way around. Your front desk should not have to change how they work just because
-          you added support.</p>
+        <p>Hired Billing Support offers dental billing and operations support for claims, accounts receivable, recall, and administrative workflows.
+          Support can be scoped to fit the practice management systems and processes your practice already uses.</p>
+        <p>Team members learn the agreed workflows, service requirements, and communication preferences for your practice.</p>
+        <p>We discuss how support can fit alongside your existing process.</p>
       </div>
     </div>
   </section>
@@ -551,7 +315,7 @@ export default function dental() {
         <div className="service-card-tag tag-insurance">Insurance</div>
         <h4>Insurance Verification</h4>
         <div className="pain">Pain: Unverified patients, cost surprises, claim delays</div>
-        <p>Eligibility checks, benefit breakdowns, PPO plan verification, deductibles, co-pays, annual maximums, frequency limits, waiting periods and pre-authorization support, all documented in your chart 48 hours before the visit.</p>
+        <p>Eligibility checks, benefit breakdowns, PPO plan verification, deductibles, co-pays, annual maximums, frequency limits, waiting periods and pre-authorization support, all documented in your chart before the visit.</p>
         <div className="outcome">→ Cleaner treatment plans. Fewer surprised patients.</div>
       </div>
       <div className="service-card">
@@ -633,7 +397,7 @@ export default function dental() {
     <div className="section-header fade-in">
       <div className="eyebrow">Insurance verification process</div>
       <h2 className="section-title">Benefits verified before the patient <em>sits down.</em></h2>
-      <p className="section-subtitle">Insurance confusion delays treatment, frustrates patients, and creates claim errors. HBS verifies coverage 48 hours before the appointment — so your team presents treatment with confidence, not guesswork.</p>
+      <p className="section-subtitle">Insurance confusion delays treatment, frustrates patients, and creates claim errors. HBS supports coverage verification — so your team presents treatment with confidence, not guesswork.</p>
     </div>
     <div className="process-timeline fade-in">
       <div className="process-step">
@@ -703,7 +467,7 @@ export default function dental() {
         <div className="how-card">
           <span className="num">— 01</span>
           <h4>We log into your software.</h4>
-          <p>Open Dental. Dentrix. Eaglesoft. Curve. Denticon. CareStack. We work where you work. No exports, no portals, no "email us the file."</p>
+          <p>Open Dental. Dentrix. Eaglesoft. Curve. Denticon. CareStack. We work where you work. No exports, no portals, no &quot;email us the file.&quot;</p>
         </div>
         <div className="how-card">
           <span className="num">— 02</span>
@@ -729,13 +493,13 @@ export default function dental() {
       <div className="section-header fade-in">
         <div className="eyebrow">The AI + human advantage</div>
         <h2 className="section-title">AI supports the repetitive work. <em>Humans handle the conversations and decisions.</em></h2>
-        <p className="section-subtitle">You do not want a chatbot calling Delta Dental. You do not want AI explaining a $1,200 balance to a confused patient. Neither do we. AI handles the tracking. Humans handle the judgment.</p>
+        <p className="section-subtitle">You do not want a chatbot calling a payer or AI explaining a balance to a confused patient. AI can support tracking while people handle the judgment.</p>
       </div>
       <div className="ai-split fade-in">
         <div className="ai-col ai-col--machine">
           <div className="ai-col-label">AI-assisted workflows</div>
           <div className="ai-items">
-            <div className="ai-item"><div className="ai-item-dot" /><p>Automated eligibility checks — coverage pulled in under 30 seconds</p></div>
+            <div className="ai-item"><div className="ai-item-dot" /><p>Technology-assisted eligibility review</p></div>
             <div className="ai-item"><div className="ai-item-dot" /><p>Claim scrubbing against payer rules before submission</p></div>
             <div className="ai-item"><div className="ai-item-dot" /><p>Call queue monitoring and routing with priority detection</p></div>
             <div className="ai-item"><div className="ai-item-dot" /><p>Denial categorization and pattern tracking by payer and reason</p></div>
@@ -755,7 +519,7 @@ export default function dental() {
           </div>
         </div>
       </div>
-      <div className="pull-quote fade-in" style={{background: 'rgba(0,200,150,.06)', borderLeftColor: 'var(--signal)', }} >Insurance verification calls that used to take 18 minutes? Automated eligibility checks pull most of it in under 30 seconds. The 20% that needs a real human voice on the line — we make that call.</div>
+      <div className="pull-quote fade-in" style={{background: 'rgba(0,200,150,.06)', borderLeftColor: 'var(--signal)', }} >Technology can support routine tracking while people handle payer conversations and patient questions.</div>
     </div>
   </section>
 </div>
@@ -769,47 +533,7 @@ export default function dental() {
 
 
 
-<section className="industry-section" id="results">
-  <div className="container">
-    <div className="section-header fade-in">
-      <div className="eyebrow">What changes</div>
-      <h2 className="section-title">Measurable improvement across every part of <em>dental operations.</em></h2>
-      <p className="section-subtitle">Pulled from active dental clients across general, cosmetic, ortho, perio, pediatric, and multi-location practices.</p>
-    </div>
-    <div className="outcome-grid fade-in">
-      <div className="outcome-card">
-        <div className="outcome-card-icon">—</div>
-        <h4>Patient calls answered</h4>
-        <p>Fewer missed calls, fewer lost new patients, fewer voicemails that never get returned.</p>
-      </div>
-      <div className="outcome-card">
-        <div className="outcome-card-icon">48hr</div>
-        <h4>Insurance verified ahead</h4>
-        <p>Benefits documented in the chart before the patient sits down. No more chair-side scrambling.</p>
-      </div>
-      <div className="outcome-card">
-        <div className="outcome-card-icon">—</div>
-        <h4>First-pass clean claim rate</h4>
-        <p>CDT-coded, attachment-included, payer-validated claims submitted within 24 hours of the procedure.</p>
-      </div>
-      <div className="outcome-card">
-        <div className="outcome-card-icon">—</div>
-        <h4>AR days from 47-day baseline</h4>
-        <p>Every aging bucket worked. Payer calls made. Re-submissions filed. AR days drop within 90 days.</p>
-      </div>
-      <div className="outcome-card">
-        <div className="outcome-card-icon">—</div>
-        <h4>Monthly collections lift</h4>
-        <p>Average collections increase across active dental clients — same production, more money in the bank.</p>
-      </div>
-      <div className="outcome-card">
-        <div className="outcome-card-icon">—</div>
-        <h4>PPO write-off recovery</h4>
-        <p>Average recovery in the first 60 days from write-offs that should not have been written off.</p>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 
 <div>
@@ -823,11 +547,11 @@ export default function dental() {
       </div>
       <div className="compare-wrap fade-in">
         <div className="compare-header"><span /><span className="hbs-col">Embedded HBS team</span><span>Hire in-house</span></div>
-        <div className="compare-row"><span className="c-label">Cost structure</span><span className="c-hbs">Flexible — scales with need</span><span className="c-other">$42,000-$65,000 salary + benefits</span></div>
-        <div className="compare-row"><span className="c-label">Ramp time</span><span className="c-hbs">Live in 10-14 business days</span><span className="c-other">3-6 month learning curve</span></div>
+        <div className="compare-row"><span className="c-label">Cost structure</span><span className="c-hbs">Flexible — scales with need</span><span className="c-other">Salary, benefits, and related hiring costs</span></div>
+        <div className="compare-row"><span className="c-label">Ramp time</span><span className="c-hbs">Onboarding based on your workflow</span><span className="c-other">Depends on hiring and training</span></div>
         <div className="compare-row"><span className="c-label">Sick days / PTO</span><span className="c-hbs">Cross-covered every day</span><span className="c-other">Work stops when they are out</span></div>
         <div className="compare-row"><span className="c-label">Skills covered</span><span className="c-hbs">Calls, billing, insurance, AR, admin, recalls</span><span className="c-other">One person, one or two skills</span></div>
-        <div className="compare-row"><span className="c-label">Turnover risk</span><span className="c-hbs">Embedded long-term, documented SOPs</span><span className="c-other">14-month average dental staff tenure</span></div>
+        <div className="compare-row"><span className="c-label">Process continuity</span><span className="c-hbs">Documented workflows</span><span className="c-other">Knowledge may depend on individuals</span></div>
         <div className="compare-row"><span className="c-label">Management load</span><span className="c-hbs">We manage the team. They report to you.</span><span className="c-other">You manage, train, review, replace</span></div>
         <div className="compare-row"><span className="c-label">Call volume handling</span><span className="c-hbs">Scales with demand — marketing, seasons</span><span className="c-other">One person handles what they can</span></div>
       </div>
@@ -912,7 +636,7 @@ export default function dental() {
         {
           summary: "How does dental insurance verification work with HBS?",
           body:
-            "We verify insurance 48 hours before each scheduled appointment. Benefits, deductibles, maximums, frequency limitations, waiting periods, and coverage details are documented inside the patient chart. If there is unclear coverage or a plan issue, we flag it before the patient arrives — not at the chair.",
+            "We support insurance verification before scheduled appointments. Benefits, deductibles, maximums, frequency limitations, waiting periods, and coverage details are documented inside the patient chart. If there is unclear coverage or a plan issue, we flag it before the patient arrives — not at the chair.",
         },
         {
           summary:
@@ -923,7 +647,7 @@ export default function dental() {
         {
           summary: "How does HBS manage dental AR and claim follow-up?",
           body:
-            "We work every aging bucket — 30, 60, 90, and 120+ days. Claims are tracked from submission through resolution. Payer follow-up calls are made on pending claims. Denials are categorized and appealed. Payment posting is reconciled. Most dental clients see AR days drop below 25 within 90 days of onboarding.",
+            "We work every aging bucket — 30, 60, 90, and 120+ days. Claims are tracked from submission through resolution. Payer follow-up calls are made on pending claims. Denials are categorized and appealed. Payment posting is reconciled. Outcomes depend on each practice and payer.",
         },
         {
           summary:
@@ -933,14 +657,14 @@ export default function dental() {
         },
         {
           summary:
-            "How quickly can HBS get started with my dental practice?",
+            "How does onboarding work for my dental practice?",
           body:
-            "Most dental practices are fully onboarded within 10–14 business days. We complete a workflow audit, learn your SOPs and fee schedules, set up system access, align on communication channels, and begin supporting your daily operations with a named team assigned to your practice.",
+            "Onboarding is planned around your workflows, system access, communication preferences, and support needs.",
         },
         {
-          summary: "Is HBS HIPAA compliant?",
+          summary: "How should I share patient health information?",
           body:
-            "Yes. HBS operates under full HIPAA compliance with a Business Associate Agreement (BAA) executed on every engagement. All team members are HIPAA-trained. Data handling follows healthcare security standards. No patient data is stored outside your systems.",
+            "Please do not send patient health information through this website. Project-specific privacy, security, and agreement requirements can be discussed with our team before services begin.",
         },
       ].map((item, idx) => (
         <details key={idx} className="faq" open={idx === 0}>
@@ -969,17 +693,16 @@ export default function dental() {
     <div className="cta-inner">
       <div className="eyebrow" style={{justifyContent: 'center', color: 'rgba(250,247,242, 0.82)'}}>Build your dental support team
       </div>
-      <h2 className="display">Send us your production report and aging summary. <em>We will show you where the gap is.</em></h2>
-      <p>Within 5 business days, we will come back with a free audit showing exactly where revenue is leaking — missed calls, unverified insurance, unworked AR, treatment follow-up gaps — and what we would do about it. No pitch. No pressure. If the audit shows you do not need us, we will tell you.</p>
+      <h2 className="display">Discuss your dental operations support needs.</h2>
+      <p>Tell us about the support your practice is looking for and our team can discuss possible next steps.</p>
       <div className="actions">
         <a href="/contact" className="btn btn-light">        Request a call
           <svg className="arrow" width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
             <path d="M5 12h14M13 5l7 7-7 7" />
           </svg>
         </a>
-        <a href="/contact" className="btn btn-ghost" style={{color: 'var(--paper)', borderColor: 'rgba(250,247,242,0.3)'}} id="audit">Request a free dental audit</a>
       </div>
-      <div className="trust-line">HIPAA · BAA on every engagement · No long-term contract required</div>
+      <div className="trust-line">Dental billing and operations support</div>
     </div>
   </section>
 </div>

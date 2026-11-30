@@ -36,7 +36,7 @@ export default function HeroFqhc({ solution }: HeroFqhcProps) {
     }
 
     .org-dash-title {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: .18em;
@@ -82,7 +82,7 @@ export default function HeroFqhc({ solution }: HeroFqhcProps) {
     }
 
     .s-val {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       font-weight: 500;
     }
@@ -96,7 +96,7 @@ export default function HeroFqhc({ solution }: HeroFqhcProps) {
     }
 
     .s-pill {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 9px;
       letter-spacing: .1em;
       padding: 2px 8px;
@@ -130,7 +130,7 @@ export default function HeroFqhc({ solution }: HeroFqhcProps) {
     }
 
     .dash-stat-num {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 1.25rem;
       color: #006B55;
       display: block;
@@ -139,7 +139,7 @@ export default function HeroFqhc({ solution }: HeroFqhcProps) {
     }
 
     .dash-stat-label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 8px;
       color: #475569;
       text-transform: uppercase;
@@ -155,7 +155,7 @@ export default function HeroFqhc({ solution }: HeroFqhcProps) {
     }
 
     .gc-lbl {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 9px;
       letter-spacing: .15em;
       text-transform: uppercase;
@@ -164,7 +164,7 @@ export default function HeroFqhc({ solution }: HeroFqhcProps) {
     }
 
     .gc-val {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 14px;
       color: #FAF7F2;
     }

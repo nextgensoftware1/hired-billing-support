@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useMemo, useState } from 'react';
 import styles from './calculator.module.css';
 
 const HBS_MONTHLY = 1040;
@@ -17,18 +17,59 @@ interface CalculatorState {
   visitVal: number;
 }
 
-interface CalculatedValues {
-  totalAdminMinDay: number;
-  staffCostMo: number;
-  denialLoss: number;
-  extraPtsLost: number;
-  hbsAdminMinDay: number;
-  hbsAdminSaved: number;
-  staffSaved: number;
-  revenueProtected: number;
-  extraCapacity: number;
-  monthlySave: number;
-  annualSave: number;
+function AdminTimeIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <circle cx="12" cy="12" r="10" />
+      <polyline points="12 6 12 12 16 14" />
+    </svg>
+  );
+}
+
+function CostIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <line x1="12" y1="1" x2="12" y2="23" />
+      <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
+    </svg>
+  );
+}
+
+function DenialIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" />
+      <line x1="12" y1="8" x2="12" y2="12" />
+      <line x1="12" y1="16" x2="12.01" y2="16" />
+    </svg>
+  );
+}
+
+function CapacityIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+      <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
+      <circle cx="9" cy="7" r="4" />
+      <path d="M23 21v-2a4 4 0 00-3-3.87" />
+      <path d="M16 3.13a4 4 0 010 7.75" />
+    </svg>
+  );
+}
+
+function SaveIcon({ saved }: { saved: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" width="14" height="14">
+      {saved ? (
+        <polyline points="20 6 9 17 4 12" stroke="currentColor" fill="none" strokeWidth="2" />
+      ) : (
+        <>
+          <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" stroke="currentColor" fill="none" strokeWidth="2" />
+          <polyline points="17 21 17 13 7 13 7 21" stroke="currentColor" fill="none" strokeWidth="2" />
+          <polyline points="7 3 7 8 15 8" stroke="currentColor" fill="none" strokeWidth="2" />
+        </>
+      )}
+    </svg>
+  );
 }
 
 export default function CostROICalculator() {
@@ -41,7 +82,6 @@ export default function CostROICalculator() {
     visitVal: 180,
   });
 
-  const [calculated, setCalculated] = useState<CalculatedValues | null>(null);
   const [animatingFields, setAnimatingFields] = useState<Set<string>>(new Set());
   const [saveSuccess, setSaveSuccess] = useState(false);
 
@@ -50,7 +90,7 @@ export default function CostROICalculator() {
 
   const fmt = (n: number) => Math.round(n).toLocaleString();
 
-  const calculate = () => {
+  const calculated = useMemo(() => {
     const { patients, adminPP, docTime, rate, denial, visitVal } = values;
     const denialRate = denial / 100;
 
@@ -73,7 +113,7 @@ export default function CostROICalculator() {
     const monthlySave = staffSaved + revenueProtected;
     const annualSave = monthlySave * 12;
 
-    setCalculated({
+    return {
       totalAdminMinDay,
       staffCostMo,
       denialLoss,
@@ -85,11 +125,7 @@ export default function CostROICalculator() {
       extraCapacity,
       monthlySave,
       annualSave,
-    });
-  };
-
-  useEffect(() => {
-    calculate();
+    };
   }, [values]);
 
   const handleValueChange = (key: keyof CalculatorState, val: number) => {
@@ -105,8 +141,6 @@ export default function CostROICalculator() {
   const getBarWidth = (value: number, max: number) => {
     return Math.min(100, (value / max) * 100);
   };
-
-  if (!calculated) return null;
 
   const sliderConfig = [
     {
@@ -158,51 +192,6 @@ export default function CostROICalculator() {
       prefix: '$',
     },
   ];
-
-  const AdminTimeIcon = () => (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <circle cx="12" cy="12" r="10" />
-      <polyline points="12 6 12 12 16 14" />
-    </svg>
-  );
-
-  const CostIcon = () => (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <line x1="12" y1="1" x2="12" y2="23" />
-      <path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6" />
-    </svg>
-  );
-
-  const DenialIcon = () => (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2" />
-      <line x1="12" y1="8" x2="12" y2="12" />
-      <line x1="12" y1="16" x2="12.01" y2="16" />
-    </svg>
-  );
-
-  const CapacityIcon = () => (
-    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-      <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-      <circle cx="9" cy="7" r="4" />
-      <path d="M23 21v-2a4 4 0 00-3-3.87" />
-      <path d="M16 3.13a4 4 0 010 7.75" />
-    </svg>
-  );
-
-  const SaveIcon = () => (
-    <svg viewBox="0 0 24 24" width="14" height="14">
-      {saveSuccess ? (
-        <polyline points="20 6 9 17 4 12" stroke="currentColor" fill="none" strokeWidth="2" />
-      ) : (
-        <>
-          <path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z" stroke="currentColor" fill="none" strokeWidth="2" />
-          <polyline points="17 21 17 13 7 13 7 21" stroke="currentColor" fill="none" strokeWidth="2" />
-          <polyline points="7 3 7 8 15 8" stroke="currentColor" fill="none" strokeWidth="2" />
-        </>
-      )}
-    </svg>
-  );
 
   return (
     <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', minHeight: '100vh', backgroundColor: 'var(--paper)' }}>
@@ -262,7 +251,7 @@ export default function CostROICalculator() {
           ))}
 
           <button className={styles.saveBtn} onClick={handleSave}>
-            <SaveIcon />
+            <SaveIcon saved={saveSuccess} />
             {saveSuccess ? ' Saved' : ' Save Values'}
           </button>
         </div>

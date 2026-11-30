@@ -530,7 +530,7 @@ export default function FindServicesPage() {
             <div className="monologue fade-in">
               <p>Healthcare organizations experiencing operational pressure almost always notice the visible symptoms first — slower collections, higher denial rates, staff working longer hours, providers frustrated by administrative delays. What is harder to see is where those symptoms originate.</p>
               <p>A denial rate that keeps climbing is often not a billing problem. It may be an authorization problem, a documentation gap, a coding inconsistency, or a payer-specific rule that was not applied correctly upstream. Addressing the denial directly — without finding the upstream cause — produces a temporary improvement that reverts the following month.</p>
-              <p className="highlight">"Revenue delays, growing AR, and repeating denials are almost always downstream symptoms of upstream process gaps. Finding the right service means identifying where the process actually breaks — not just where the financial impact appears."</p>
+              <p className="highlight">&quot;Revenue delays, growing AR, and repeating denials are almost always downstream symptoms of upstream process gaps. Finding the right service means identifying where the process actually breaks — not just where the financial impact appears.&quot;</p>
               <p>The service matching on this page is organized around the problem you are experiencing, not the financial metric that reflects it. Start with the description that most accurately matches your daily operational experience — and the service pathway will point you toward the function where the root cause lives.</p>
             </div>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit,minmax(260px,1fr))', gap: '16px', marginTop: '48px' }} className="fade-in">
@@ -678,7 +678,7 @@ export default function FindServicesPage() {
               </div>
             </div>
             <div className="pull-quote fade-in">
-              "You do not have to diagnose the entire backend problem before speaking with us. You describe what you are experiencing. We identify where it is coming from and what would fix it. That is the consultation."
+              &quot;You do not have to diagnose the entire backend problem before speaking with us. You describe what you are experiencing. We identify where it is coming from and what would fix it. That is the consultation.&quot;
             </div>
           </div>
         </section>

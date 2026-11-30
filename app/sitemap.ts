@@ -11,7 +11,7 @@ const baseUrl = 'https://hiredbillingsupport.com';
  * that marks every page as "changed today" on every build, and Google then
  * learns to ignore the date.
  */
-const SITE_LAST_UPDATED = new Date('2026-10-28');
+const SITE_LAST_UPDATED = new Date('2026-11-30');
 
 type SitemapRoute = {
   url: string;

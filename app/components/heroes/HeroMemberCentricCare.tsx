@@ -29,7 +29,7 @@ export default function HeroMemberCentricCare({ solution }: HeroProps) {
     }
 
     .org-dash-title {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: .18em;
@@ -79,7 +79,7 @@ export default function HeroMemberCentricCare({ solution }: HeroProps) {
     }
 
     .s-val {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       font-weight: 500;
     }
@@ -120,7 +120,7 @@ export default function HeroMemberCentricCare({ solution }: HeroProps) {
     }
 
     .dash-stat-num {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 1.25rem;
       color: #006B55;
       display: block;
@@ -129,7 +129,7 @@ export default function HeroMemberCentricCare({ solution }: HeroProps) {
     }
 
     .dash-stat-label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 8px;
       color: #475569;
       text-transform: uppercase;
@@ -145,7 +145,7 @@ export default function HeroMemberCentricCare({ solution }: HeroProps) {
     }
 
     .gc-lbl {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 9px;
       letter-spacing: .15em;
       text-transform: uppercase;
@@ -154,7 +154,7 @@ export default function HeroMemberCentricCare({ solution }: HeroProps) {
     }
 
     .gc-val {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 14px;
       color: #FAF7F2;
     }
@@ -246,7 +246,7 @@ export default function HeroMemberCentricCare({ solution }: HeroProps) {
               <div className="status-row" data-animated="status-row">
                 <div className="s-dot dot-g"></div>
                 <span className="s-label">Eligibility Verifications</span>
-                <span className="s-val done">All this week's appts verified</span>
+                <span className="s-val done">All this week&apos;s appts verified</span>
               </div>
 
               <div className="status-row" data-animated="status-row">

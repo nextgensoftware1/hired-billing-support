@@ -111,9 +111,9 @@ export default function CaseStudyDetailPage({ params }: { params: Promise<{ slug
 
   if (!study) {
     return (
-      <div style={{ textAlign: 'center', padding: '100px 20px', fontFamily: 'Inter Tight, sans-serif', color: '#0A1628' }}>
+      <div style={{ textAlign: 'center', padding: '100px 20px', fontFamily: 'var(--font-inter-tight), sans-serif', color: '#0A1628' }}>
         <h1 style={{ fontSize: '36px', marginBottom: '16px' }}>Case Study Not Found</h1>
-        <p style={{ fontSize: '16px', color: '#475569', marginBottom: '32px' }}>Sorry, we couldn't find this case study.</p>
+        <p style={{ fontSize: '16px', color: '#475569', marginBottom: '32px' }}>Sorry, we couldn&apos;t find this case study.</p>
         <Link href="/case-study" style={{ display: 'inline-block', padding: '12px 24px', background: '#0A1628', color: '#FAF7F2', borderRadius: '4px', textDecoration: 'none', fontWeight: 600 }}>
           Back to Case Studies
         </Link>
@@ -122,7 +122,7 @@ export default function CaseStudyDetailPage({ params }: { params: Promise<{ slug
   }
 
   return (
-    <div style={{ fontFamily: 'Inter Tight, sans-serif', background: '#FAF7F2', color: '#0A1628', minHeight: '100vh' }}>
+    <div style={{ fontFamily: 'var(--font-inter-tight), sans-serif', background: '#FAF7F2', color: '#0A1628', minHeight: '100vh' }}>
       <style jsx>{`
         :root {
           --ink: #0A1628;
@@ -421,12 +421,12 @@ export default function CaseStudyDetailPage({ params }: { params: Promise<{ slug
       {/* Hero Section */}
       <section className="detail-hero">
         <div className="detail-hero-inner">
-          <a href="/case-study" className="back-link">
+          <Link href="/case-study" className="back-link">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M19 12H5M12 19l-7-7 7-7" />
             </svg>
             Back to Case Studies
-          </a>
+          </Link>
           <h1 className="detail-title">{study.practice}</h1>
           <p className="detail-subtitle">{study.quote}</p>
         </div>
@@ -489,7 +489,7 @@ export default function CaseStudyDetailPage({ params }: { params: Promise<{ slug
       <section className="cta-section">
         <h2 className="cta-title">Ready to Achieve Similar Results?</h2>
         <p className="cta-text">
-          Let us show you how HBS can transform your practice's billing and operations.
+          Let us show you how HBS can transform your practice&apos;s billing and operations.
         </p>
         <a href="/contact" className="cta-btn">
           Schedule a Consultation

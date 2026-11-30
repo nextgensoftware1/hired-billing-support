@@ -1,139 +1,14 @@
 // app/page.tsx
-'use client';
-
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
 
-const testimonials = [
-  {
-    quote: 'Partnering with Hired Billing Support gave us peace of mind. Our billing is cleaner, our staff works on patient care instead of paperwork, and we are now capturing more appointments than ever.',
-    avatar: 'RE',
-    name: 'Dr Ruth - Edwin DMD/MS',
-    role: 'Diplomate of American Board of Periodontology',
-  },
-  {
-    quote: 'Working with HBS has been a game-changer. The team is professional, responsive, and has streamlined our billing operations seamlessly.',
-    avatar: 'HM',
-    name: 'Herma Thompson PMHNP-BC',
-    role: 'Nurse Practitioner - Psych/Mental Health',
-  },
-  {
-    quote: 'HBS identified three payers underpaying our E&M claims for over a year. Recovered $40,000 in one quarter.',
-    avatar: 'JW',
-    name: 'James Whitfield MBA, CMPE',
-    role: 'Certified Medical Practice Executive',
-  },
-  {
-    quote: 'Prior auth denials dropped from 11% to under 3% in 60 days. HBS tracks every authorization before it expires.',
-    avatar: 'RM',
-    name: 'Dr. Rehan Malik MD, FACC',
-    role: 'Interventional Cardiologist',
-  },
-  {
-    quote: 'Partnering with Hired Billing Support gave us peace of mind. Our billing is cleaner, our staff works on patient care instead of paperwork, and we are now capturing more appointments than ever.',
-    avatar: 'RE',
-    name: 'Dr Ruth - Edwin DMD/MS',
-    role: 'Diplomate of American Board of Periodontology',
-  },
-  {
-    quote: 'Working with HBS has been a game-changer. The team is professional, responsive, and has streamlined our billing operations seamlessly.',
-    avatar: 'HM',
-    name: 'Herma Thompson PMHNP-BC',
-    role: 'Nurse Practitioner - Psych/Mental Health',
-  },
-  {
-    quote: 'HBS identified three payers underpaying our E&M claims for over a year. Recovered $40,000 in one quarter.',
-    avatar: 'JW',
-    name: 'James Whitfield MBA, CMPE',
-    role: 'Certified Medical Practice Executive',
-  },
-  {
-    quote: 'Prior auth denials dropped from 11% to under 3% in 60 days. HBS tracks every authorization before it expires.',
-    avatar: 'RM',
-    name: 'Dr. Rehan Malik MD, FACC',
-    role: 'Interventional Cardiologist',
-  },
-];
+import type { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Medical & Dental Billing Support | Hired Billing Support',
+  description: 'Explore medical and dental billing, revenue cycle management, credentialing, and healthcare operations support from Hired Billing Support.',
+};
 
 export default function Home() {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    const track = trackRef.current;
-    if (!track) return;
-
-    const cards = Array.from(track.children) as HTMLElement[];
-    if (cards.length === 0) return;
-
-    let visibleSlides = 1;
-    let cardWidth = 0;
-
-    const updateTransform = () => {
-      const firstCard = cards[0];
-      const trackStyle = window.getComputedStyle(track);
-      const gapValue = Number.parseFloat(trackStyle.columnGap || trackStyle.gap || '40') || 40;
-      const cardWidthNoGap = firstCard.getBoundingClientRect().width;
-      const containerWidth = track.parentElement?.getBoundingClientRect().width || track.getBoundingClientRect().width;
-
-      visibleSlides = Math.max(1, Math.floor((containerWidth + gapValue) / (cardWidthNoGap + gapValue)));
-      const maxIndex = Math.max(0, testimonials.length - visibleSlides);
-      const index = Math.min(activeIndex, maxIndex);
-
-      if (index !== activeIndex) {
-        setActiveIndex(index);
-      }
-
-      track.style.transition = 'transform 0.8s cubic-bezier(0.22, 0.61, 0.36, 1)';
-      track.style.transform = `translateX(-${index * (cardWidthNoGap + gapValue)}px)`;
-    };
-
-    const normalizeIndex = (index: number) => {
-      const maxIndex = Math.max(0, testimonials.length - visibleSlides);
-      return index > maxIndex ? 0 : index;
-    };
-
-    const handleResize = () => {
-      window.requestAnimationFrame(updateTransform);
-    };
-
-    const handleVisibility = () => {
-      if (document.hidden) return;
-      window.requestAnimationFrame(updateTransform);
-    };
-
-    const resizeObserver = typeof ResizeObserver !== 'undefined'
-      ? new ResizeObserver(handleResize)
-      : null;
-
-    if (resizeObserver) {
-      resizeObserver.observe(track);
-    }
-
-    window.addEventListener('resize', handleResize);
-    window.addEventListener('load', handleResize);
-    document.addEventListener('visibilitychange', handleVisibility);
-
-    const intervalId = window.setInterval(() => {
-      setActiveIndex((current) => {
-        const nextIndex = current + 1;
-        const maxIndex = Math.max(0, testimonials.length - visibleSlides);
-        return nextIndex > maxIndex ? 0 : nextIndex;
-      });
-    }, 5000);
-
-    window.requestAnimationFrame(updateTransform);
-    window.setTimeout(updateTransform, 150);
-
-    return () => {
-      window.clearInterval(intervalId);
-      window.removeEventListener('resize', handleResize);
-      window.removeEventListener('load', handleResize);
-      document.removeEventListener('visibilitychange', handleVisibility);
-      resizeObserver?.disconnect();
-    };
-  }, [activeIndex]);
-
   return (
     <main>
       {/* HERO */}
@@ -152,7 +27,7 @@ export default function Home() {
             <div className="hero-grain" />
           </div>
           <div className="ticker-line top">
-            <span className="ticker-track">
+            <span className="ticker-track" aria-hidden="true">
               RCM · AR RECOVERY · CREDENTIALING · PRIOR AUTHORIZATION · ELIGIBILITY · DENIAL MANAGEMENT · VIRTUAL ASSISTANTS · FRONT DESK · SCHEDULING · CHARGE ENTRY · PAYMENT POSTING · PATIENT COORDINATION · RCM · AR RECOVERY · CREDENTIALING · PRIOR AUTHORIZATION · ELIGIBILITY · DENIAL MANAGEMENT · VIRTUAL ASSISTANTS · FRONT DESK · SCHEDULING · CHARGE ENTRY · PAYMENT POSTING · PATIENT COORDINATION ·
             </span>
           </div>
@@ -176,46 +51,28 @@ export default function Home() {
             <div className="reveal reveal-4" style={{ animationDelay: '0.5s' }}>
               <div className="hero-card">
                 <div className="hero-card-header">
-                  <span className="label"><span className="sample-dot" />Sample dashboard — illustrative data</span>
+                  <span className="label"><span className="sample-dot" />Sample workflow — illustrative</span>
                   <span className="label" style={{ fontVariantNumeric: 'tabular-nums' }}>Illustration</span>
                 </div>
-                <div className="stat-grid">
-                  <div className="stat-cell">
-                    <div className="v">$47,820 <span className="delta">▲</span></div>
-                    <div className="k">Collections this week</div>
-                  </div>
-                  <div className="stat-cell">
-                    <div className="v">186</div>
-                    <div className="k">Claims submitted</div>
-                  </div>
-                  <div className="stat-cell">
-                    <div className="v">12 <span className="delta" style={{ color: '#D64545' }}>⚠</span></div>
-                    <div className="k">Denials flagged for appeal</div>
-                  </div>
-                  <div className="stat-cell">
-                    <div className="v">98.2%</div>
-                    <div className="k">First-pass clean rate</div>
-                  </div>
-                </div>
                 <div className="activity-feed">
-                  <div className="activity-feed-title">— Team activity</div>
-                  <div className="feed-row"><span>Maya · Posted 34 payments (Aetna ERA)</span><span className="feed-tag">+ $8,420</span></div>
-                  <div className="feed-row"><span>Jordan · Resolved 6 denied claims</span><span className="feed-tag">+ $2,180</span></div>
-                  <div className="feed-row"><span>Sara · Verified eligibility for tomorrow's schedule</span><span className="feed-tag">28 patients</span></div>
-                  <div className="feed-row"><span>Ali · Obtained 4 prior auths (orthopedic)</span><span className="feed-tag">approved</span></div>
+                  <div className="activity-feed-title">— Illustrative workflows</div>
+                  <div className="feed-row"><span>Eligibility and benefits review</span><span className="feed-tag">Example</span></div>
+                  <div className="feed-row"><span>Claim follow-up</span><span className="feed-tag">Example</span></div>
+                  <div className="feed-row"><span>Payment posting</span><span className="feed-tag">Example</span></div>
+                  <div className="feed-row"><span>Prior authorization support</span><span className="feed-tag">Example</span></div>
                 </div>
               </div>
             </div>
           </div>
           <div className="ticker-line bot">
-            <span className="ticker-track">
-              HIPAA COMPLIANT · SOC 2 ALIGNED · US TIME-ZONE COVERAGE · EHR-AGNOSTIC · ATHENA · ECW · KAREO · DRCHRONO · ADVANCEDMD · NEXTGEN · EPIC · CERNER · HIPAA COMPLIANT · SOC 2 ALIGNED · US TIME-ZONE COVERAGE · EHR-AGNOSTIC · ATHENA · ECW · KAREO · DRCHRONO · ADVANCEDMD · NEXTGEN · EPIC · CERNER ·
+            <span className="ticker-track" aria-hidden="true">
+              RCM · CLAIM FOLLOW-UP · CREDENTIALING · MEDICAL BILLING · DENTAL SUPPORT · RCM · CLAIM FOLLOW-UP · CREDENTIALING · MEDICAL BILLING · DENTAL SUPPORT ·
             </span>
           </div>
         </section>
         <div className="trust-strip">
           <div className="container trust-inner">
-            <div className="trust-label">Trusted by physicians, clinic owners, and practice managers across</div>
+            <div className="trust-label">Support for healthcare teams across</div>
             <div className="trust-logos">
               <span>Primary Care</span>
               <span>Behavioral Health</span>
@@ -236,17 +93,17 @@ export default function Home() {
             <div className="eyebrow">The state of practice operations</div>
             <h2 className="display">Your doctors are charting after hours. <em>Again.</em></h2>
             <p style={{ fontSize: '18px', lineHeight: '1.6', color: 'var(--ink-mute)', marginTop: '24px', maxWidth: '640px' }}>
-              Even in the age of AI, providers are drowning. The cost of running a practice has never been higher — and the people you've hired to fix it are burning out too.
+              Administrative demands can take time away from patient care and add pressure to already-busy practice teams.
             </p>
           </div>
           <div className="pain-ledger fade-in">
             {[
               { num: '01', title: 'Front desk is overwhelmed', desc: 'Phones don\'t stop. Verifications pile up. No-shows go uncalled. Schedules leak revenue.', stat: '' },
-              { num: '02', title: 'Claims are aging', desc: 'Claims sit in 60+ buckets. AR keeps growing. Cash flow is unpredictable.', stat: '' },
-              { num: '03', title: 'Denials are increasing', desc: 'Payer rules shift weekly. Coding errors slip through. Appeals never get filed.', stat: '' },
-              { num: '04', title: 'Staff costs are rising', desc: 'W-2s, benefits, turnover, training, PTO. Salaries outpacing reimbursement, every year.', stat: '' },
-              { num: '05', title: 'Doctors are doing admin', desc: 'Charting after hours. Chasing prior auths. Doing the work two people should be doing.', stat: '' },
-              { num: '06', title: 'Hiring is broken', desc: '90 days to fill a billing seat. 6 months to train. 14 months to lose them.', stat: '' }
+              { num: '02', title: 'Claims are aging', desc: 'Claims can remain unresolved without consistent follow-up. AR and cash flow need regular attention.', stat: '' },
+              { num: '03', title: 'Denials need attention', desc: 'Payer requirements can change. Coding issues may go unnoticed, and appeals can be delayed.', stat: '' },
+              { num: '04', title: 'Staffing takes coordination', desc: 'Wages, benefits, turnover, training, and time off all add to staffing responsibilities.', stat: '' },
+              { num: '05', title: 'Doctors are doing admin', desc: 'Charting, prior authorizations, and other administrative tasks can take time away from patient care.', stat: '' },
+              { num: '06', title: 'Hiring is broken', desc: 'Recruiting, training, and turnover can make it difficult to maintain consistent operational support.', stat: '' }
             ].map((pain, idx) => (
               <div key={idx} className="pain-row">
                 <div className="pn">{pain.num}</div>
@@ -266,7 +123,7 @@ export default function Home() {
             <div className="eyebrow">A different model</div>
             <h2 className="display">Not outsourcing. <em>Operational infrastructure.</em></h2>
             <p style={{ fontSize: '18px', lineHeight: '1.6', color: 'var(--ink-mute)', marginTop: '24px', maxWidth: '640px' }}>
-              We don't sell hours. We embed trained healthcare specialists directly into your workflow — operating inside your EHR, your communication tools, and your standards. You get the throughput of a 12-person back office without hiring one.
+              We don&apos;t sell hours. We embed trained healthcare specialists directly into your workflow — operating inside your EHR, your communication tools, and your standards. You get additional back-office capacity without hiring an entire in-house team.
             </p>
           </div>
           <div className="approach-grid fade-in">
@@ -285,13 +142,13 @@ export default function Home() {
                     <line x1="182" y1="70" x2="218" y2="70" strokeDasharray="3 3" />
                     <line x1="262" y1="70" x2="298" y2="70" strokeDasharray="3 3" />
                   </g>
-                  <g fontFamily="JetBrains Mono" fontSize="9" fill="#FAF7F2" opacity="0.7" textAnchor="middle">
+                  <g fontFamily="var(--font-jetbrains-mono)" fontSize="9" fill="#FAF7F2" opacity="0.7" textAnchor="middle">
                     <text x="80" y="108">RCM</text>
                     <text x="160" y="108">AR</text>
                     <text x="240" y="108">VA</text>
                     <text x="320" y="108">FRONT</text>
                   </g>
-                  <g fontFamily="Fraunces" fontSize="12" fill="#FAF7F2" textAnchor="middle">
+                  <g fontFamily="var(--font-fraunces)" fontSize="12" fill="#FAF7F2" textAnchor="middle">
                     <text x="80" y="74">M</text>
                     <text x="160" y="74">J</text>
                     <text x="240" y="74">S</text>
@@ -301,19 +158,19 @@ export default function Home() {
               </div>
             </div>
             <div className="approach-card">
-              <span className="approach-num">— 02 / AI + HUMAN</span>
-              <h3 className="display">AI does the lifting. <em>Humans do the judgment.</em></h3>
-              <p>Eligibility checks, claim scrubbing, denial categorization — automated. The complex appeals, payer calls, and patient conversations — handled by trained specialists.</p>
+              <span className="approach-num">— 02 / TOOLS + PEOPLE</span>
+              <h3 className="display">Tools support workflows. <em>People apply judgment.</em></h3>
+              <p>Workflow tools can support repeatable tasks. Specialists handle complex appeals, payer calls, and patient conversations.</p>
             </div>
             <div className="approach-card">
-              <span className="approach-num">— 03 / RCM, NOT HOURS</span>
-              <h3 className="display">A percentage model. <em>Aligned incentives.</em></h3>
-              <p>For full RCM engagements, we charge a percentage of collections. We only win when you do — and we don't get paid for claims that don't.</p>
+              <span className="approach-num">— 03 / SERVICE SCOPE</span>
+              <h3 className="display">Support scoped to <em>your needs.</em></h3>
+              <p>Services and engagement terms are discussed based on your workflows and the scope of support you need.</p>
             </div>
             <div className="approach-card">
               <span className="approach-num">— 04 / SCALES WITH YOU</span>
-              <h3 className="display">Add capacity in <em>days</em>, not quarters.</h3>
-              <p>Open a new location? Doubled patient volume? We scale your team within a week — without W-2s, benefits, recruiting cycles, or hiring risk.</p>
+              <h3 className="display">Add capacity <em>when you need it.</em></h3>
+              <p>When your practice needs additional capacity, we can discuss a support plan that fits your workflows and staffing needs.</p>
             </div>
           </div>
         </div>
@@ -339,7 +196,7 @@ export default function Home() {
             <Link href="/solutions/ar-management" className="service-cell">
               <svg className="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx={12} cy={12} r={9} /><path d="M12 7v5l3 3" /></svg>
               <h4>AR Recovery &amp; Follow-Up</h4>
-              <p>We hunt aging claims — 30, 60, 90, 120+ days. Payer calls, status checks, resubmissions, appeals. Most clients see AR days drop below 30 within 90 days.</p>
+              <p>We work aging claims through payer calls, status checks, resubmissions, and appeals.</p>
               <span className="arrow-link">AR services <span className="arrow">→</span></span>
             </Link>
             <Link href="/solutions/medical-billing-rcm" className="service-cell">
@@ -381,7 +238,7 @@ export default function Home() {
             <Link href="/solutions/operations-management" className="service-cell">
               <svg className="service-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" /><circle cx={9} cy={7} r={4} /><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75" /></svg>
               <h4>Healthcare Operations Mgmt</h4>
-              <p>For larger practices: an operations lead embedded in your team. Workflows, dashboards, KPIs, vendor management. The COO-layer you don't have yet.</p>
+              <p>For larger practices: an operations lead embedded in your team. Workflows, dashboards, KPIs, vendor management. The COO-layer you don&apos;t have yet.</p>
               <span className="arrow-link">Operations <span className="arrow">→</span></span>
             </Link>
           </div>
@@ -400,7 +257,7 @@ export default function Home() {
               </h2>
               <p className="lede">
                 <span>We pair trained healthcare specialists with AI-assisted workflows. </span>
-                <span>Eligibility checks, claim scrubs, and denial categorization happen in seconds. </span>
+                <span>Eligibility checks, claim review, and denial categorization can be supported with technology. </span>
                 <span>Specialists focus on the work that actually requires a human — </span>
                 <span>payer escalations, complex appeals, and patient relationships.</span>
               </p>
@@ -414,12 +271,12 @@ export default function Home() {
                   {
                     num: '02',
                     title: 'AI-triaged denials',
-                    desc: 'Denials are categorized, prioritized, and routed to the right specialist queue within minutes — not weeks.'
+                    desc: 'Denials can be categorized and routed to the appropriate specialist for review.'
                   },
                   {
                     num: '03',
                     title: 'Human-led appeals',
-                    desc: 'Trained appeals specialists write payer-specific responses. Higher overturn rates, less staff time.'
+                    desc: 'Specialists prepare payer-specific responses for review.'
                   },
                   {
                     num: '04',
@@ -466,118 +323,39 @@ export default function Home() {
         </div>
       </section>
 
-      {/* CASE STUDY SECTION */}
-      <section className="block warm" id="cases">
-        <div className="container">
-          <div className="block-head fade-in">
-            <div className="eyebrow">Case study</div>
-            <h2 className="display">A 4-physician primary care group, <em>after 6 months.</em></h2>
-          </div>
-          <div className="case-card fade-in">
-            <div className="case-body">
-              <div className="eyebrow">Primary care · 4 providers · Texas</div>
-              <h3>From 47 days in AR and burnout, to a calmer practice and 31% more revenue.</h3>
-              <p>
-                The practice was running on two in-house billers, a stretched-thin front desk, and a $180k AR backlog. We embedded a 3-person remote team: one biller, one AR specialist, one verification VA. We took over the AR aging report on day one.
-              </p>
-              <p>By month six: AR days under 25, denials cut in half, the in-house team redeployed to patient experience, and the lead physician home for dinner.</p>
-              <Link href="/case-study" className="btn btn-light">Read the full case →</Link>
-            </div>
-            <div className="case-metrics">
-              {[
-                { v: '+31', unit: '%', k: 'Monthly collections lift' },
-                { v: '-47', unit: '%', k: 'Denial rate reduction' },
-                { v: '22', unit: 'd', k: 'Days in AR (from 47)' },
-                { v: '$112', unit: 'k', k: 'AR recovered in 90 days' }
-              ].map((metric, idx) => (
-                <div key={idx} className="case-metric">
-                  <div className="v">{metric.v}<span className="unit">{metric.unit}</span></div>
-                  <div className="k">{metric.k}</div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
 
-      {/* TESTIMONIALS SECTION */}
-      <section className="block">
-        <div className="container">
-          <div className="block-head fade-in" >
-            <div className="eyebrow">In their own words</div>
-            <h2 className="display">From physicians who got their <em>evenings back.</em></h2>
-          </div>
-          <div className="testimonial-slider fade-in">
-            <div className="testi-track" ref={trackRef}>
-              {testimonials.map((testi, idx) => (
-                <div key={`${testi.name}-${idx}`} className="testi">
-                  <div className="testi-quote">{testi.quote}</div>
-                  <div className="testi-attr">
-                    <div className="testi-avatar">{testi.avatar}</div>
-                    <div>
-                      <div className="testi-name">{testi.name}</div>
-                      <div className="testi-role">{testi.role}</div>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            <div className="testimonial-dots" style={{ display: 'flex', justifyContent: 'center', gap: '10px', marginTop: '24px' }}>
-              {testimonials.map((_, idx) => (
-                <button
-                  key={idx}
-                  type="button"
-                  aria-label={`Go to testimonial ${idx + 1}`}
-                  onClick={() => setActiveIndex(idx)}
-                  style={{
-                    width: '10px',
-                    height: '10px',
-                    borderRadius: '999px',
-                    border: '0',
-                    background: idx === activeIndex ? 'var(--signal)' : 'rgba(10, 22, 40, 0.2)',
-                    cursor: 'pointer',
-                    padding: 0,
-                  }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* COMPLIANCE SECTION */}
       <section className="block warm">
         <div className="container">
           <div className="compliance fade-in">
             <div>
-              <div className="eyebrow">Security & compliance</div>
-              <h2 className="display" style={{ marginTop: '20px' }}>Built for healthcare. <em>Auditable by design.</em></h2>
+              <div className="eyebrow">Security and workflow discussions</div>
+              <h2 className="display" style={{ marginTop: '20px' }}>Discuss your requirements <em>before an engagement.</em></h2>
               <p style={{ fontSize: '17px', lineHeight: '1.65', color: 'var(--ink-mute)', marginTop: '24px', maxWidth: '560px' }}>
-                We operate to HIPAA standards across our entire stack — workstations, networks, communications, and access controls. Every team member is BAA-bound, background-checked, and trained on PHI handling before they touch your data.
+                Tell us about your security, privacy, and workflow requirements so we can discuss them during project scoping.
               </p>
-              <Link href="/contact" className="btn btn-ghost" style={{ marginTop: '32px' }}>Ask about security →</Link>
+              <Link href="/contact" className="btn btn-ghost" style={{ marginTop: '32px' }}>Ask about security</Link>
             </div>
             <div className="compliance-badges">
               {[
                 {
                   icon: 'M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z',
-                  title: 'HIPAA Compliant',
-                  desc: 'Full administrative, physical, technical safeguards.'
+                  title: 'Security requirements',
+                  desc: 'Discuss safeguards and access requirements before services begin.'
                 },
                 {
                   icon: 'M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zM9 12l2 2 4-4',
-                  title: 'SOC 2 Aligned',
-                  desc: 'Trust service criteria mapped across operations.'
+                  title: 'Information handling',
+                  desc: 'Define appropriate access and communication workflows.'
                 },
                 {
                   icon: 'M12 1v6m0 6v6M7 12h10M3 12a9 9 0 1118 0 9 9 0 01-18 0z',
-                  title: 'Encrypted End‑to‑End',
-                  desc: 'At rest, in transit, in storage. AES‑256.'
+                  title: 'Project agreements',
+                  desc: 'Review applicable agreement requirements during scoping.'
                 },
                 {
                   icon: 'M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2M20 8v6M23 11h-6M8.5 7a4 4 0 100-8 4 4 0 000 8z',
-                  title: 'Vetted Personnel',
-                  desc: 'Background‑checked. BAA‑bound. Continuously audited.'
+                  title: 'Team onboarding',
+                  desc: 'Discuss training and access needs for your workflows.'
                 }
               ].map((badge, idx) => (
                 <div key={idx} className="badge">
@@ -612,23 +390,23 @@ export default function Home() {
               },
               {
                 summary: 'Which EHRs and PM systems do you work in?',
-                body: 'We\'re EHR-agnostic. Active client work spans Athenahealth, eClinicalWorks, Kareo, AdvancedMD, DrChrono, NextGen, Practice Fusion, Epic, and Cerner. If you\'re on something newer or niche, we\'ll learn it during onboarding.'
+                body: 'Tell us which EHR or practice management system you use so we can discuss fit during project scoping.'
               },
               {
-                summary: 'How fast can a team be live?',
-                body: 'Most engagements go live within 10–14 business days. That includes vetting, EHR access provisioning, SOP intake, BAA execution, and a phased takeover so nothing falls through the cracks during transition.'
+                summary: 'How does onboarding work?',
+                body: 'Onboarding is planned around your workflows, system access, communication preferences, and support needs.'
               },
               {
-                summary: 'How are you HIPAA compliant?',
-                body: 'Every team member operates from a controlled workstation with enforced access policies, end-to-end encryption, no local storage of PHI, and continuous monitoring. We sign a BAA, complete role-based training quarterly, and align our administrative, physical, and technical safeguards to HIPAA and SOC 2 trust criteria.'
+                summary: 'How do you handle security requirements?',
+                body: 'We can discuss project-specific privacy, security, access, and agreement requirements. Please do not share patient health information through this website.'
               },
               {
                 summary: 'What does pricing look like?',
-                body: 'For full Revenue Cycle Management: percentage of net collections (typically 3–7% depending on specialty and volume). For dedicated remote staff (VA, front desk, AR-only): flat monthly per seat. No long-term contracts — we earn renewals month over month.'
+                body: 'Pricing depends on the services selected and the scope of support. Our team can discuss options during an initial conversation.'
               },
               {
                 summary: 'Can we start with just one service?',
-                body: 'Yes. Most clients start with one bottleneck — usually AR recovery or insurance verification — and expand once they see the throughput. You\'re never locked into the full stack.'
+                body: 'Yes. We can discuss an individual service or a broader support arrangement based on your needs.'
               },
               {
                 summary: 'Will the team really feel like ours?',
@@ -651,9 +429,9 @@ export default function Home() {
       <section className="final-cta" id="cta">
         <div className="final-cta-glow"></div>
         <div className="cta-inner">
-          <div className="eyebrow" style={{ justifyContent: 'center', color: 'rgba(250,247,242, 0.82)' }}>Let's talk</div>
+          <div className="eyebrow" style={{ justifyContent: 'center', color: 'rgba(250,247,242, 0.82)' }}>Let&apos;s talk</div>
           <h2 className="display">More patient care. <em>Less administrative burden.</em></h2>
-          <p>Book a 30-minute discovery call. We'll audit your current operations and show you exactly where time and revenue are leaking — no pitch, no obligation.</p>
+          <p>Tell us what support you are looking for and our team will follow up to discuss next steps.</p>
           <div className="actions">
             <Link href="/contact" className="btn btn-light">
               Request a call
@@ -661,7 +439,6 @@ export default function Home() {
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
             </Link>
-            <Link href="/contact" className="btn btn-ghost" style={{ color: 'var(--paper)', borderColor: 'rgba(250,247,242,0.3)' }}>Request an RCM audit</Link>
           </div>
         </div>
       </section>

@@ -109,8 +109,6 @@ export default function PrivacyPolicyPage() {
         .policy-divider { height: 1px; background: var(--paper-line); margin: 40px 0; }
 
         /* Policy Notice */
-        .policy-legal-note { background: rgba(245,158,11,.08); border: 1px solid rgba(245,158,11,.2); border-radius: var(--radius); padding: 20px 24px; margin-top: 48px; }
-        .policy-legal-note p { font-size: 13px; color: var(--amber-deep); line-height: 1.7; }
         .policy-notice { background: var(--signal-pale); border: 1px solid rgba(0,200,150,.2); border-radius: var(--radius-lg); padding: 24px 28px; margin: 24px 0; }
         .policy-notice-label { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--signal-deep); margin-bottom: 10px; }
         .policy-notice p { font-size: 14px; color: var(--ink-soft); line-height: 1.75; }
@@ -168,7 +166,7 @@ export default function PrivacyPolicyPage() {
             </div>
             <h1 className="policy-hero-title">Privacy Policy</h1>
             <p className="policy-hero-sub">Hired Billing Support — hiredbillingsupport.com</p>
-            <p className="policy-date">Effective Date: January 1, 2025 &nbsp;·&nbsp; Last Updated: [Insert Date]</p>
+            <p className="policy-date">Effective Date: January 1, 2025 &nbsp;·&nbsp; Last Updated: November 30, 2026</p>
           </div>
         </div>
       </section>
@@ -189,26 +187,21 @@ export default function PrivacyPolicyPage() {
             <li><Link href="#retention">8. Data Retention</Link></li>
             <li><Link href="#your-choices">9. Your Choices</Link></li>
             <li><Link href="#third-party">10. Third-Party Links</Link></li>
-            <li><Link href="#childrens">11. Children's Privacy</Link></li>
+            <li><Link href="#childrens">11. Children&apos;s Privacy</Link></li>
             <li><Link href="#updates">12. Policy Updates</Link></li>
-        
+            <li><Link href="#contact">13. Contact Information</Link></li>
           </ul>
         </aside>
 
         {/* POLICY CONTENT */}
         <main className="policy-content">
-          {/* Legal Notice */}
-          <div className="policy-legal-note">
-            <p><strong>Important:</strong> This privacy policy is provided for informational purposes. It does not constitute legal advice. Hired Billing Support recommends that legal counsel review this policy before publication to ensure it accurately reflects the company's data practices and complies with applicable law.</p>
-          </div>
-
           {/* SECTION 1: Introduction */}
           <div className="policy-section" id="introduction">
             <h2 className="policy-heading">1. Introduction</h2>
             <p className="policy-text">
-              Hired Billing Support ("HBS," "we," "our," or "us") provides healthcare operations support services to medical practices,
+              Hired Billing Support (&quot;HBS,&quot; &quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) provides healthcare operations support services to medical practices,
               healthcare organizations, and other healthcare industry stakeholders across the United States. We operate the website
-              located at <a href="https://hiredbillingsupport.com" style={{ color: 'var(--signal-deep)' }}>https://hiredbillingsupport.com</a> (the "Website").
+              located at <a href="https://hiredbillingsupport.com" style={{ color: 'var(--signal-deep)' }}>https://hiredbillingsupport.com</a> (the &quot;Website&quot;).
             </p>
             <p className="policy-text">
               We respect the privacy of individuals who visit our Website or submit information to us through our inquiry forms,
@@ -228,23 +221,16 @@ export default function PrivacyPolicyPage() {
             <ul className="policy-list">
               <li>Name and contact information (email address, phone number)</li>
               <li>Business or practice name</li>
-              <li>Job title or professional role</li>
-              <li>Service interest or inquiry category</li>
-              <li>Message or inquiry details submitted through contact or consultation forms</li>
-              <li>Documents or files uploaded through any file-upload features on the Website</li>
-              <li>Consultation scheduling preferences or communication preferences</li>
+              <li>Service interest and message details submitted through the contact form</li>
+              <li>Messages submitted through the website chatbot and, if provided, name, organization, email, phone, state, and service interest</li>
             </ul>
 
             <h3 className="policy-subheading">Information Collected Automatically</h3>
             <p className="policy-text">When you visit the Website, we or our service providers may automatically collect certain technical and usage information, including:</p>
             <ul className="policy-list">
-              <li>IP address and approximate geographic location</li>
-              <li>Browser type and version</li>
-              <li>Device type and operating system</li>
-              <li>Pages visited on the Website and time spent on each page</li>
-              <li>Referring website or source</li>
-              <li>Actions taken on the Website (clicks, form interactions)</li>
-              <li>Cookie identifiers and similar tracking data (see Section 6)</li>
+              <li>IP address used by the contact endpoint for abuse prevention and rate limiting</li>
+              <li>Website usage information collected by the Ahrefs analytics script</li>
+              <li>Advertising click identifiers, campaign parameters, landing page, and referrer when present in the page URL (see Section 6)</li>
             </ul>
 
             <h3 className="policy-subheading">Information From Business Communications</h3>
@@ -258,13 +244,9 @@ export default function PrivacyPolicyPage() {
             <p className="policy-text">We use the information we collect for the following purposes:</p>
             <ul className="policy-list">
               <li>Responding to inquiries, consultation requests, or service interest submissions</li>
-              <li>Scheduling and conducting consultations or service conversations</li>
-              <li>Providing information about HBS services, capabilities, and resources</li>
-              <li>Evaluating service fit and preparing service recommendations</li>
-              <li>Communicating with prospective or current clients about services, updates, and relevant information</li>
-              <li>Sending service-related communications and, where applicable, marketing information (subject to your preferences)</li>
-              <li>Improving our Website content, structure, and user experience</li>
-              <li>Conducting internal business analytics and performance reporting</li>
+              <li>Operating the website chatbot and responding to messages submitted through it</li>
+              <li>Providing information about HBS services</li>
+              <li>Understanding website usage through the existing analytics service</li>
               <li>Protecting against fraud, unauthorized use, or security incidents</li>
               <li>Complying with applicable legal obligations</li>
             </ul>
@@ -324,10 +306,10 @@ export default function PrivacyPolicyPage() {
 
             <h3 className="policy-subheading">Service Providers</h3>
             <p className="policy-text">
-              We work with third-party vendors and service providers who assist us in operating the Website and running our business,
-              including web hosting providers, email communication platforms, scheduling tools, customer relationship management (CRM)
-              systems, and analytics services. These providers may access information as necessary to perform services on our behalf and
-              are required to handle it appropriately.
+              Contact form submissions are delivered through the Website&apos;s configured SMTP email service. The website chatbot sends
+              messages to Groq to generate replies and uses Pinecone to retrieve relevant website information. When the chatbot captures
+              a lead, the lead details and conversation are sent through the existing Resend email endpoint. Ahrefs provides website
+              analytics. These services may process information needed to provide their respective functions.
             </p>
 
             <h3 className="policy-subheading">Legal and Regulatory Purposes</h3>
@@ -354,24 +336,17 @@ export default function PrivacyPolicyPage() {
           <div className="policy-section" id="cookies">
             <h2 className="policy-heading">6. Cookies and Tracking Technologies</h2>
             <p className="policy-text">
-              Our Website may use cookies, web beacons, and similar tracking technologies to understand how visitors use the Website,
-              remember preferences, and improve the overall experience.
+              The Website stores an `hbs_attribution` cookie for up to 90 days when attribution information is available. It may contain
+              advertising click identifiers, campaign parameters, the landing page, and the referrer so that information can accompany
+              a contact form submission.
             </p>
 
-            <h3 className="policy-subheading">Types of Cookies We May Use</h3>
-            <ul className="policy-list">
-              <li><strong>Strictly necessary cookies:</strong> Required for basic Website functionality, such as form submissions and page navigation</li>
-              <li><strong>Analytics cookies:</strong> Used to collect aggregate information about how visitors use the Website, including which pages are visited most frequently (for example, Google Analytics)</li>
-              <li><strong>Preference cookies:</strong> Used to remember settings or preferences that improve your experience on the Website</li>
-            </ul>
+            <p className="policy-text">The Website also loads the existing Ahrefs analytics script. It does not use Google Analytics or Google Tag Manager.</p>
 
             <h3 className="policy-subheading">Managing Cookies</h3>
             <p className="policy-text">
-              Most web browsers allow you to control cookies through browser settings. You can typically refuse cookies, delete existing
-              cookies, or receive notification before cookies are placed. Note that disabling certain cookies may affect the functionality
-              of some features on this Website.
+              You can remove cookies through your browser settings. Blocking the attribution cookie will not prevent the contact form from working.
             </p>
-            <p className="policy-text">We do not currently respond to browser "Do Not Track" signals, as there is no industry-standard protocol for such signals at this time.</p>
           </div>
           <div className="policy-divider"></div>
 
@@ -448,7 +423,7 @@ export default function PrivacyPolicyPage() {
 
           {/* SECTION 11: Children's Privacy */}
           <div className="policy-section" id="childrens">
-            <h2 className="policy-heading">11. Children's Privacy</h2>
+            <h2 className="policy-heading">11. Children&apos;s Privacy</h2>
             <p className="policy-text">
               This Website is intended for use by business professionals in the healthcare industry and is not directed to, and does not
               knowingly collect personal information from, children under the age of 13 (or under the applicable age of digital consent
@@ -467,7 +442,7 @@ export default function PrivacyPolicyPage() {
             <h2 className="policy-heading">12. Updates to This Policy</h2>
             <p className="policy-text">
               We may update this Privacy Policy from time to time to reflect changes in our practices, the Website, or applicable law.
-              When we update this policy, we will revise the "Last Updated" date at the top of this page.
+              When we update this policy, we will revise the &quot;Last Updated&quot; date at the top of this page.
             </p>
             <p className="policy-text">
               We encourage you to review this Privacy Policy periodically to stay informed about how we handle information. Your continued
@@ -480,7 +455,19 @@ export default function PrivacyPolicyPage() {
           </div>
           <div className="policy-divider"></div>
 
-          
+          {/* SECTION 13: Contact Information */}
+          <div className="policy-section" id="contact">
+            <h2 className="policy-heading">13. Contact Information</h2>
+            <p className="policy-text">
+              For questions about this Privacy Policy or to make a privacy-related request, contact Hired Billing Support:
+            </p>
+            <div className="policy-contact-card">
+              <h4>Hired Billing Support</h4>
+              <p><a href="mailto:hello@hiredbillingsupport.com">hello@hiredbillingsupport.com</a></p>
+              <p><a href="tel:+16072601528">+1 (607) 260-1528</a></p>
+              <p>30 Bridge Road, Nanuet, NY 10954, United States</p>
+            </div>
+          </div>
         </main>
       </div>
 

@@ -96,6 +96,18 @@ export default function Navigation() {
   const [searchOpen, setSearchOpen] = useState(false);
   // MOBILE-ONLY: track viewport width so the mega-menu content can stay fully mounted on desktop but only render on mobile when explicitly active.
   const [isMobileViewport, setIsMobileViewport] = useState(false);
+  const [previousPathname, setPreviousPathname] = useState(pathname);
+
+  if (previousPathname !== pathname) {
+    setPreviousPathname(pathname);
+    setActiveDropdown(null);
+    setMobileMenuOpen(false);
+    setExpandedIndex(null);
+    setMobileOpenSection(null);
+    setMobileOpenSubsection(null);
+    setMobileSearchQuery('');
+    setSearchOpen(false);
+  }
 
   // Inject phone ringing animation styles
   useEffect(() => {
@@ -123,17 +135,6 @@ export default function Navigation() {
       mediaQuery.removeEventListener('change', updateViewport);
     };
   }, []);
-
-  // Close dropdowns and mobile menu on route change
-  useEffect(() => {
-    setActiveDropdown(null);
-    setMobileMenuOpen(false);
-    setExpandedIndex(null);
-    setMobileOpenSection(null);
-    setMobileOpenSubsection(null);
-    setMobileSearchQuery('');
-    setSearchOpen(false);
-  }, [pathname]);
 
   const menuItems = [
     {

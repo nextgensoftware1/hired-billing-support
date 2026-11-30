@@ -1,7 +1,24 @@
 import { NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
 
-const submissions = new Map();
+const requestsByIp = new Map();
+const completedSubmissions = new Map();
+const inFlightSubmissions = new Map();
+const RATE_LIMIT_WINDOW_MS = 60 * 1000;
+const RATE_LIMIT_MAX_REQUESTS = 5;
+const SUBMISSION_DEDUPE_TTL_MS = 24 * 60 * 60 * 1000;
+
+function pruneRequestState(now) {
+  for (const [ip, timestamps] of requestsByIp) {
+    const recent = timestamps.filter((timestamp) => timestamp > now - RATE_LIMIT_WINDOW_MS);
+    if (recent.length) requestsByIp.set(ip, recent);
+    else requestsByIp.delete(ip);
+  }
+
+  for (const [key, timestamp] of completedSubmissions) {
+    if (timestamp <= now - SUBMISSION_DEDUPE_TTL_MS) completedSubmissions.delete(key);
+  }
+}
 
 function escapeHtml(value) {
   return String(value || '')
@@ -14,7 +31,22 @@ function escapeHtml(value) {
 
 export async function POST(request) {
   try {
-    const body = await request.json();
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json(
+        { success: false, error: 'Please submit a valid contact request.' },
+        { status: 400 }
+      );
+    }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return NextResponse.json(
+        { success: false, error: 'Please submit a valid contact request.' },
+        { status: 400 }
+      );
+    }
+
     const {
       name,
       email,
@@ -40,7 +72,14 @@ export async function POST(request) {
       return NextResponse.json({ success: true });
     }
 
-    if (!name?.trim() || !email?.trim() || !message?.trim()) {
+    if (
+      typeof name !== 'string' ||
+      typeof email !== 'string' ||
+      typeof message !== 'string' ||
+      !name.trim() ||
+      !email.trim() ||
+      !message.trim()
+    ) {
       return NextResponse.json(
         { success: false, error: 'Name, email, and message are required.' },
         { status: 400 }
@@ -48,7 +87,15 @@ export async function POST(request) {
     }
 
     const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailPattern.test(email.trim()) || name.trim().length > 100 || message.trim().length > 5000) {
+    if (
+      !emailPattern.test(email.trim()) ||
+      name.trim().length > 100 ||
+      email.trim().length > 254 ||
+      message.trim().length > 5000 ||
+      (phone != null && (typeof phone !== 'string' || phone.length > 50)) ||
+      (practiceName != null && (typeof practiceName !== 'string' || practiceName.length > 150)) ||
+      (companyName != null && (typeof companyName !== 'string' || companyName.length > 150))
+    ) {
       return NextResponse.json(
         { success: false, error: 'Please check the name, email, and message fields.' },
         { status: 400 }
@@ -58,24 +105,32 @@ export async function POST(request) {
     const forwarded = request.headers.get('x-forwarded-for');
     const ip = (forwarded || request.headers.get('x-real-ip') || 'unknown').split(',')[0].trim();
     const now = Date.now();
-    const windowStart = now - 60 * 1000;
-    const recent = (submissions.get(ip) || []).filter((timestamp) => timestamp > windowStart);
-    if (recent.length >= 5) {
+    pruneRequestState(now);
+
+    const validSubmissionId =
+      typeof submissionId === 'string' && submissionId.length > 0 && submissionId.length <= 100
+        ? submissionId
+        : null;
+    const dedupeKey = validSubmissionId ? `${ip}:${validSubmissionId}` : null;
+
+    if (dedupeKey && completedSubmissions.has(dedupeKey)) {
+      return NextResponse.json({ success: true });
+    }
+
+    if (dedupeKey && inFlightSubmissions.has(dedupeKey)) {
+      await inFlightSubmissions.get(dedupeKey);
+      return NextResponse.json({ success: true });
+    }
+
+    const recent = requestsByIp.get(ip) || [];
+    if (recent.length >= RATE_LIMIT_MAX_REQUESTS) {
       return NextResponse.json(
         { success: false, error: 'Too many requests. Please try again shortly.' },
         { status: 429 }
       );
     }
     recent.push(now);
-    submissions.set(ip, recent);
-
-    if (submissionId) {
-      const dedupeKey = `${ip}:${submissionId}`;
-      if (submissions.has(dedupeKey)) {
-        return NextResponse.json({ success: true });
-      }
-      submissions.set(dedupeKey, [now]);
-    }
+    requestsByIp.set(ip, recent);
 
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
@@ -124,14 +179,30 @@ export async function POST(request) {
       </div>
     `;
 
-    await transporter.sendMail({
+    const mailOptions = {
       from: process.env.SMTP_FROM || 'hello@hiredbillingsupport.com',
       to: toEmail,
       replyTo: email,
-      subject: `New Contact Request from ${name}`,
+      subject: `New Contact Request from ${name.trim().replace(/[\r\n]/g, ' ')}`,
       html,
       text: `Name: ${name}\nEmail: ${email}\nPhone: ${phone || '—'}\nPractice Name: ${practiceName || '—'}\nCompany Name: ${companyName || '—'}\n\nMessage:\n${message}`,
-    });
+    };
+
+    if (dedupeKey) {
+      const delivery = Promise.resolve()
+        .then(() => transporter.sendMail(mailOptions))
+        .then(() => {
+          completedSubmissions.set(dedupeKey, Date.now());
+        });
+      inFlightSubmissions.set(dedupeKey, delivery);
+      try {
+        await delivery;
+      } finally {
+        inFlightSubmissions.delete(dedupeKey);
+      }
+    } else {
+      await transporter.sendMail(mailOptions);
+    }
 
     return NextResponse.json({ success: true });
   } catch (error) {

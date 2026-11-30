@@ -49,7 +49,7 @@ export default function Footer() {
                 </svg>
               </a>
               <a
-                href="https://www.instagram.com/hiredbillingsupport?igsh=MTU3YTVwMHg3ZWcycw%3D%3D&utm_source=qr"
+                href="https://www.instagram.com/hiredbillingsupport"
                 aria-label="Instagram"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -68,8 +68,8 @@ export default function Footer() {
               <li><Link href="/solutions/rcm-management">Revenue Cycle Management</Link></li>
               <li><Link href="/solutions/ar-management">AR Recovery</Link></li>
               <li><Link href="/solutions/medical-billing-rcm">Medical Billing</Link></li>
-              <li><Link href="/solutions/provider-credential">Prior Authorization</Link></li>
-              <li><Link href="/solutions/payer-insurer-enrollment">Insurance Verification</Link></li>
+              <li><Link href="/solutions/provider-credential">Provider Credentialing</Link></li>
+              <li><Link href="/solutions/payer-insurer-enrollment">Payer Enrollment</Link></li>
               <li><Link href="/medical">Virtual Medical Assistants</Link></li>
               <li><Link href="/dental">Front Desk Support</Link></li>
             </ul>
@@ -82,7 +82,7 @@ export default function Footer() {
               <li><Link href="/who-we-serve/start-ups">Start-Up Practices</Link></li>
               <li><Link href="/who-we-serve/small-medical-practices">Small Medical Practices</Link></li>
               <li><Link href="/who-we-serve/medium-large-medical-practices">Medium &amp; Large Medical Practices</Link></li>
-              <li><Link href="/who-we-serve/fqhc">Article 28 Facilities</Link></li>
+              <li><Link href="/who-we-serve/fqhc">Federally Qualified Health Centers</Link></li>
               <li><Link href="/who-we-serve/enterprise-medical-operation">Enterprise Medical Operations</Link></li>
             </ul>
           </div>
@@ -107,7 +107,7 @@ export default function Footer() {
               <li><Link href="/hipaa">HIPAA Compliance</Link></li>
               <li><Link href="/baa">BAA Agreement</Link></li> */}
               <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-              <li><Link href="/article-28-facilities">Article 28 Facilities</Link></li>
+              <li><Link href="/who-we-serve/fqhc">Federally Qualified Health Centers</Link></li>
              
             </ul>
           </div>

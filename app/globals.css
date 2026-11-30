@@ -360,7 +360,7 @@ nav.top.scrolled {
     margin: 0;
     color: #1B2942;
     text-decoration: none;
-    font-family: 'Inter Tight', -apple-system, sans-serif;
+    font-family: var(--font-inter-tight), -apple-system, sans-serif;
     font-size: 13.5px;
     font-weight: 500;
     line-height: 1.2;
@@ -3393,7 +3393,6 @@ section.block.dark {
    ink / paper / signal palette
    ================================================================ */
 
-/* @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500;9..144,600&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap'); */
 
 /* ── TOKENS ── */
 :root {
@@ -6742,7 +6741,7 @@ nav.top.scrolled {
 
     border-radius: 4px;
 
-    font-family: "Inter Tight", sans-serif;
+    font-family: var(--font-inter-tight), sans-serif;
     font-size: 11px;
     font-weight: 500;
     letter-spacing: .08em;
@@ -6756,7 +6755,7 @@ nav.top.scrolled {
     align-items: center;
     gap: 10px;
 
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-jetbrains-mono), monospace;
     font-size: 10px;
     text-transform: uppercase;
     letter-spacing: .18em;
@@ -6778,7 +6777,7 @@ nav.top.scrolled {
 
     color: #0A1628;
 
-    font-family: "Fraunces", serif;
+    font-family: var(--font-fraunces), serif;
     font-size: 50px;
     font-weight: 400;
     line-height: 1.15;
@@ -6799,7 +6798,7 @@ nav.top.scrolled {
 
     color: #1B2942;
 
-    font-family: "Inter Tight", sans-serif;
+    font-family: var(--font-inter-tight), sans-serif;
     font-size: 17px;
     font-weight: 600;
     line-height: 1.7;
@@ -6824,7 +6823,7 @@ nav.top.scrolled {
 .stat-number {
     color: #00C896;
 
-    font-family: "Fraunces", serif;
+    font-family: var(--font-fraunces), serif;
     font-size: 42px;
     font-weight: 400;
     line-height: 1;
@@ -6836,7 +6835,7 @@ nav.top.scrolled {
 
     color: #64748B;
 
-    font-family: "JetBrains Mono", monospace;
+    font-family: var(--font-jetbrains-mono), monospace;
     font-size: 9px;
     text-transform: uppercase;
     letter-spacing: .12em;
@@ -6849,7 +6848,7 @@ nav.top.scrolled {
 .stat-description {
     color: #3D4F66;
 
-    font-family: "Inter Tight", sans-serif;
+    font-family: var(--font-inter-tight), sans-serif;
     font-size: 15.5px;
     font-weight: 400;
     line-height: 1.75;
@@ -6860,7 +6859,7 @@ nav.top.scrolled {
 
     color: #64748B;
 
-    font-family: "Inter Tight", sans-serif;
+    font-family: var(--font-inter-tight), sans-serif;
     font-size: 14px;
     font-weight: 400;
     line-height: 1.8;
@@ -6884,7 +6883,7 @@ nav.top.scrolled {
 
     border-radius: 4px;
 
-    font-family: "Inter Tight", sans-serif;
+    font-family: var(--font-inter-tight), sans-serif;
     font-size: 14px;
     font-weight: 500;
 
@@ -6922,35 +6921,35 @@ nav.top.scrolled {
 .gbg { position: absolute; inset: 0; opacity: 0.04; background-image: repeating-linear-gradient(0deg, transparent, transparent 47px, #0A1628 47px, #0A1628 48px), repeating-linear-gradient(90deg, transparent, transparent 47px, #0A1628 47px, #0A1628 48px); pointer-events: none; }
 .left { position: relative; z-index: 2; }
 .right { position: relative; z-index: 2; }
-.ey { font-family: 'JetBrains Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #64748B; display: flex; align-items: center; gap: 10px; }
+.ey { font-family: var(--font-jetbrains-mono), monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.18em; color: #64748B; display: flex; align-items: center; gap: 10px; }
 .ey::before { content: ''; width: 20px; height: 1px; background: #64748B; }
-.dash { background: #0A1628; border-radius: 10px; padding: 16px 18px; color: #F1EFE8; font-family: 'Inter Tight', sans-serif; }
-.dash-hdr { font-family: 'JetBrains Mono', monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #64748B; }
-.dash-big { font-family: 'Fraunces', serif; font-size: 28px; color: #00C896; font-weight: 400; line-height: 1; margin-top: 8px; }
+.dash { background: #0A1628; border-radius: 10px; padding: 16px 18px; color: #F1EFE8; font-family: var(--font-inter-tight), sans-serif; }
+.dash-hdr { font-family: var(--font-jetbrains-mono), monospace; font-size: 9px; letter-spacing: 0.14em; text-transform: uppercase; color: #64748B; }
+.dash-big { font-family: var(--font-fraunces), serif; font-size: 28px; color: #00C896; font-weight: 400; line-height: 1; margin-top: 8px; }
 .dash-unit { font-size: 11px; color: #8B9DB5; margin-left: 4px; }
 .dash-sub { font-size: 9px; color: #5A6A7E; margin-top: 4px; }
 .dash-trend { display: inline-flex; align-items: center; gap: 4px; font-size: 10px; color: #00C896; background: #0F2E1E; padding: 3px 8px; border-radius: 4px; margin-left: 8px; }
 .dash-row { display: flex; align-items: baseline; margin-top: 8px; }
 .dash-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: #1B2D44; margin-top: 14px; border-radius: 6px; overflow: hidden; }
 .dash-cell { background: #0E1A2E; padding: 10px 12px; }
-.dash-cl { font-family: 'JetBrains Mono', monospace; font-size: 8px; text-transform: uppercase; letter-spacing: 0.1em; color: #5A6A7E; }
+.dash-cl { font-family: var(--font-jetbrains-mono), monospace; font-size: 8px; text-transform: uppercase; letter-spacing: 0.1em; color: #5A6A7E; }
 .dash-cv { font-size: 14px; font-weight: 500; color: #00C896; margin-top: 4px; }
 .dash-cv.amb { color: #EF9F27; }
 .dash-bar { height: 2px; background: #1B2D44; margin-top: 6px; border-radius: 1px; }
 .dash-bar-fill { height: 100%; border-radius: 1px; }
 .dash-q { margin-top: 14px; }
-.dash-qt { font-family: 'JetBrains Mono', monospace; font-size: 8px; text-transform: uppercase; letter-spacing: 0.1em; color: #5A6A7E; }
+.dash-qt { font-family: var(--font-jetbrains-mono), monospace; font-size: 8px; text-transform: uppercase; letter-spacing: 0.1em; color: #5A6A7E; }
 .dash-qr { display: flex; align-items: center; gap: 8px; padding: 5px 0; font-size: 11px; color: #C0CAD8; }
 .dash-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
 .dash-ql { flex: 1; }
-.dash-qb { font-family: 'JetBrains Mono', monospace; font-size: 9px; padding: 2px 6px; border-radius: 3px; white-space: nowrap; }
+.dash-qb { font-family: var(--font-jetbrains-mono), monospace; font-size: 9px; padding: 2px 6px; border-radius: 3px; white-space: nowrap; }
 .bok { background: #0A2E1E; color: #00C896; }
 .bwarn { background: #2E2410; color: #EF9F27; }
 .dash-ft { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; padding-top: 10px; border-top: 1px solid #1B2D44; font-size: 10px; color: #5A6A7E; }
 .dash-pulse { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #00C896; margin-right: 5px; }
-.cta { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 4px; font-family: 'Inter Tight', sans-serif; font-size: 14px; font-weight: 500; color: #FAF7F2; background: #0A1628; }
+.cta { display: inline-flex; align-items: center; gap: 8px; padding: 13px 24px; border-radius: 4px; font-family: var(--font-inter-tight), sans-serif; font-size: 14px; font-weight: 500; color: #FAF7F2; background: #0A1628; }
 .reasons { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; border-top: 1px solid #E8E2D5; }
-.reason { padding: 20px 18px; border-right: 1px solid #E8E2D5; font-family: 'Inter Tight', sans-serif; }
+.reason { padding: 20px 18px; border-right: 1px solid #E8E2D5; font-family: var(--font-inter-tight), sans-serif; }
 .reason:last-child { border-right: none; }
 .rn { font-size: 11px; font-weight: 500; color: #085041; margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
 .rd { font-size: 12px; line-height: 1.6; color: #5A6A7E; }

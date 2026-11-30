@@ -17,7 +17,7 @@ const HeroProviderCredential = ({ solution }: HeroProps) => {
     }
 
     .provider-cred-hero-card h4 {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: 0.15em;
@@ -70,7 +70,7 @@ const HeroProviderCredential = ({ solution }: HeroProps) => {
     }
 
     .status-value {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       font-weight: 500;
       display: flex;
@@ -95,7 +95,7 @@ const HeroProviderCredential = ({ solution }: HeroProps) => {
     }
 
     .status-pill {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 9px;
       letter-spacing: 0.1em;
       padding: 2px 8px;
@@ -137,7 +137,7 @@ const HeroProviderCredential = ({ solution }: HeroProps) => {
     }
 
     .dash-stat-num {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 1.25rem;
       color: #00C896;
       display: block;
@@ -146,7 +146,7 @@ const HeroProviderCredential = ({ solution }: HeroProps) => {
     }
 
     .dash-stat-label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 8px;
       color: rgba(250, 247, 242, 0.82);
       text-transform: uppercase;
@@ -162,7 +162,7 @@ const HeroProviderCredential = ({ solution }: HeroProps) => {
     }
 
     .gc-lbl {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       letter-spacing: 0.1em;
       color: #00C896;
@@ -170,7 +170,7 @@ const HeroProviderCredential = ({ solution }: HeroProps) => {
     }
 
     .gc-val {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 22px;
       font-weight: 500;
       color: var(--paper);

@@ -54,7 +54,7 @@ export default function HeroPayers({ solution }: HeroProps) {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: .16em;
@@ -67,7 +67,7 @@ export default function HeroPayers({ solution }: HeroProps) {
     }
 
     .who-hero-title {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: clamp(2.6rem, 5.5vw, 4.2rem);
       font-weight: 400;
       letter-spacing: -.025em;
@@ -111,7 +111,7 @@ export default function HeroPayers({ solution }: HeroProps) {
       gap: 8px;
       padding: 11px 22px;
       border-radius: 4px;
-      font-family: 'Inter Tight', sans-serif;
+      font-family: var(--font-inter-tight), sans-serif;
       font-size: 14px;
       font-weight: 600;
       cursor: pointer;
@@ -175,7 +175,7 @@ export default function HeroPayers({ solution }: HeroProps) {
     }
 
     .cp-header-label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 9px;
       letter-spacing: .18em;
       text-transform: uppercase;
@@ -191,7 +191,7 @@ export default function HeroPayers({ solution }: HeroProps) {
     }
 
     .cp-big {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 2.6rem;
       color: #00C896;
       line-height: 1;
@@ -209,7 +209,7 @@ export default function HeroPayers({ solution }: HeroProps) {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 9px;
       letter-spacing: .1em;
       color: #00C896;
@@ -227,7 +227,7 @@ export default function HeroPayers({ solution }: HeroProps) {
     }
 
     .cp-header-sub {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 9px;
       color: rgba(250, 247, 242, 0.82);
       letter-spacing: .08em;
@@ -260,7 +260,7 @@ export default function HeroPayers({ solution }: HeroProps) {
     }
 
     .cp-m-label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 8px;
       text-transform: uppercase;
       letter-spacing: .12em;
@@ -317,7 +317,7 @@ export default function HeroPayers({ solution }: HeroProps) {
     }
 
     .cp-queue-title {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 8px;
       text-transform: uppercase;
       letter-spacing: .14em;
@@ -352,7 +352,7 @@ export default function HeroPayers({ solution }: HeroProps) {
     }
 
     .cp-q-badge {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 8px;
       letter-spacing: .08em;
       padding: 2px 9px;
@@ -387,7 +387,7 @@ export default function HeroPayers({ solution }: HeroProps) {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 9px;
       letter-spacing: .1em;
       color: #00C896;
@@ -401,7 +401,7 @@ export default function HeroPayers({ solution }: HeroProps) {
     }
 
     .cp-footer-right {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 9px;
       color: rgba(250, 247, 242, 0.82);
       letter-spacing: .08em;

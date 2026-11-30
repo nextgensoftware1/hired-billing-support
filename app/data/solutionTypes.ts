@@ -10,7 +10,7 @@ export interface SolutionData {
     description: string;
     card?: {
       title: string;
-      [key: string]: any;
+      [key: string]: unknown;
     };
   };
   sections?: {

@@ -39,7 +39,7 @@ export default function AboutPage() {
         /* ── RESET & TOKENS ── */
         *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
         html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; font-size: 16px; }
-        body { font-family: 'Inter Tight', -apple-system, sans-serif; background: #FAF7F2; color: #0A1628; line-height: 1.5; overflow-x: hidden; }
+        body { font-family: var(--font-inter-tight), -apple-system, sans-serif; background: #FAF7F2; color: #0A1628; line-height: 1.5; overflow-x: hidden; }
         ::selection { background: #0A1628; color: #FAF7F2; }
         a { color: inherit; text-decoration: none; }
         :root {
@@ -282,7 +282,7 @@ export default function AboutPage() {
             </Link>
           </div>
           <div className="hero-ticker">
-            <div className="ticker-track">
+            <div className="ticker-track" aria-hidden="true">
               <span className="ticker-item">Medical Billing & RCM</span>
               <span className="ticker-item">AR Management</span>
               <span className="ticker-item">Denial Management</span>

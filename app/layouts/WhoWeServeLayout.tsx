@@ -25,7 +25,7 @@ interface WhoWeServeLayoutProps {
 }
 
 // Map slugs to hero components
-const heroComponentMap: { [key: string]: React.FC<any> } = {
+const heroComponentMap: Record<string, React.ComponentType<{ solution: SolutionData }>> = {
   'start-ups': HeroStartupPractices,
   'small-medical-practices': HeroSmallMedicalPractices,
   'member-centric-care': HeroMemberCentricCare,
@@ -1402,7 +1402,7 @@ const WhoWeServeLayout = ({ solution, slug }: WhoWeServeLayoutProps) => {
                 return (
                   <div key={service.num} className="service-fit-card">
                     {service.category && (
-                      <span className="service-category" style={{ color: categoryColor, fontFamily: 'JetBrains Mono, monospace', fontSize: '13px', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: '12px', display: 'inline-block', fontWeight: 500 }}>
+                      <span className="service-category" style={{ color: categoryColor, fontFamily: 'var(--font-jetbrains-mono), monospace', fontSize: '13px', letterSpacing: '0.16em', textTransform: 'uppercase', marginBottom: '12px', display: 'inline-block', fontWeight: 500 }}>
                         {service.category}
                       </span>
                     )}
@@ -1526,12 +1526,12 @@ const WhoWeServeLayout = ({ solution, slug }: WhoWeServeLayoutProps) => {
               ))}
             </div>
             {solution.sections.workflow.codeBlock && (
-              <div className="code-block fade-in" style={{ marginTop: '48px', background: '#FAF7F2', border: '1px solid #E8E2D5', borderRadius: '8px', padding: '28px', fontFamily: 'JetBrains Mono, monospace', fontSize: '13px', lineHeight: '1.8', color: '#0A1628', overflowX: 'auto' }}>
-                <div style={{ color: '#00876B', marginBottom: '14px' }}>// Healthcare workflow context — what documentation misses</div>
+              <div className="code-block fade-in" style={{ marginTop: '48px', background: '#FAF7F2', border: '1px solid #E8E2D5', borderRadius: '8px', padding: '28px', fontFamily: 'var(--font-jetbrains-mono), monospace', fontSize: '13px', lineHeight: '1.8', color: '#0A1628', overflowX: 'auto' }}>
+                <div style={{ color: '#00876B', marginBottom: '14px' }}>{'// Healthcare workflow context — what documentation misses'}</div>
                 {solution.sections.workflow.codeBlock.map((item, idx) => (
-                  <div key={idx}>{item.label} = "{item.value}"</div>
+                  <div key={idx}>{item.label} = &quot;{item.value}&quot;</div>
                 ))}
-                <div style={{ color: '#00876B', marginTop: '14px' }}>// HBS provides the operational context your spec does not</div>
+                <div style={{ color: '#00876B', marginTop: '14px' }}>{'// HBS provides the operational context your spec does not'}</div>
               </div>
             )}
           </div>

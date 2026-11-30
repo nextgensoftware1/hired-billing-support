@@ -415,7 +415,7 @@ export default function ExplorePartnershipPage() {
                         <div className="monologue fade-in">
                             <p>Most healthcare organizations that have had a poor vendor experience describe it the same way. The vendor had a process. The organization had a different process. The vendor did not adapt. The workflow conflicts created rework, exceptions, and communication breakdowns. The organization spent more time managing the vendor relationship than the vendor saved them in operational overhead.</p>
                             <p>A healthcare operations partnership that does not start with understanding your actual workflow, your specific payer mix, your current systems, and your particular pressure points is not a partnership — it is a service contract applied to a situation the vendor never fully understood.</p>
-                            <p className="highlight">"The right support model starts with understanding your organization, not forcing your team into a prebuilt package. That is what the consultation is for."</p>
+                            <p className="highlight">&quot;The right support model starts with understanding your organization, not forcing your team into a prebuilt package. That is what the consultation is for.&quot;</p>
                             <p>Before any recommendation is made, HBS starts by understanding what your organization actually needs — which operational functions are creating the most pressure, which systems you use, which payers you work with, and what your team is capable of managing internally versus where external support would genuinely help.</p>
                         </div>
                     </div>
@@ -471,7 +471,7 @@ export default function ExplorePartnershipPage() {
                     <div className="container">
                         <div className="section-header fade-in">
                             <div className="eyebrow">Partnership models HBS can support</div>
-                            <h2 className="section-title">Every model adapted to <em>your organization's actual operational structure.</em></h2>
+                            <h2 className="section-title">Every model adapted to <em>your organization&apos;s actual operational structure.</em></h2>
                             <p className="section-subtitle">These are not fixed packages. They are partnership structures that can be combined, scoped, and adapted based on the consultation.</p>
                         </div>
                         <div className="pathway-grid fade-in" style={{ marginTop: 0 }}>
@@ -571,7 +571,7 @@ export default function ExplorePartnershipPage() {
                             </div>
                         </div>
                         <div className="pull-quote fade-in">
-                            "A consultation that recommends the same service regardless of what you say is not a consultation — it is a sales pitch with extra steps. The value of a real operational consultation is that it might tell you to start somewhere different than you expected, or that you do not need what you thought you needed."
+                            &quot;A consultation that recommends the same service regardless of what you say is not a consultation — it is a sales pitch with extra steps. The value of a real operational consultation is that it might tell you to start somewhere different than you expected, or that you do not need what you thought you needed.&quot;
                         </div>
                     </div>
                 </section>

@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import StructuredData from '@/app/components/StructuredData';
 
 export const metadata = {
   title: 'Medical Staffing Services | Hired Billing Support',
@@ -8,6 +9,26 @@ export const metadata = {
 export default function medical() {
   return (
  <section>
+  <StructuredData
+    data={{
+      '@context': 'https://schema.org',
+      '@type': 'Service',
+      name: 'Medical billing and operations support',
+      description: metadata.description,
+      provider: { '@id': 'https://hiredbillingsupport.com/#organization' },
+      url: 'https://hiredbillingsupport.com/medical',
+    }}
+  />
+  <StructuredData
+    data={{
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hiredbillingsupport.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Medical', item: 'https://hiredbillingsupport.com/medical' },
+      ],
+    }}
+  />
   <section className="hero">
     <div className="hero-bg">
       <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
@@ -23,9 +44,9 @@ export default function medical() {
     <div className="hero-inner">
       <div>
         <div className="eyebrow reveal reveal-1">For primary care, urgent care &amp; specialty practices</div>
-        <h1 className="display reveal reveal-2">It's 9:47 PM and you're still in the EHR. <em><span className="ul">Again</span>.</em></h1>
-        <p className="sub reveal reveal-3" >The clinic closed five hours ago. The kids are asleep. You're not catching up on
-          charts because you love medicine. You're catching up because there was no other time today  and there won't
+        <h1 className="display reveal reveal-2">It&apos;s 9:47 PM and you&apos;re still in the EHR. <em><span className="ul">Again</span>.</em></h1>
+        <p className="sub reveal reveal-3" >The clinic closed five hours ago. The kids are asleep. You&apos;re not catching up on
+          charts because you love medicine. You&apos;re catching up because there was no other time today  and there won&apos;t
           be tomorrow either.</p>
         <p className="lede reveal reveal-3 " >Hired Billing Support is the remote team that takes back the operational layer
           of your practice. RCM, prior auths, AR follow-up, charting support, message triage, insurance verification 
@@ -47,8 +68,8 @@ export default function medical() {
           <div className="inbox-row"><span>Denied claims unfiled</span><span className="cnt red">18</span></div>
           <div className="inbox-row"><span>Charts to close from today</span><span className="cnt red">9</span></div>
           <div className="card-divider" />
-          <div className="inbox-row"><span>Tomorrow's schedule verified</span><span className="cnt green">0 of 24</span></div>
-          <div className="time-pill"><span className="live-dot-pill" /> You've been in the EHR for 1 hr 23 min</div>
+          <div className="inbox-row"><span>Tomorrow&apos;s schedule verified</span><span className="cnt green">0 of 24</span></div>
+          <div className="time-pill"><span className="live-dot-pill" /> You&apos;ve been in the EHR for 1 hr 23 min</div>
         </div>
       </div>
     </div>
@@ -61,27 +82,27 @@ export default function medical() {
         <h2 className="display">You already know how this <em>goes.</em></h2>
       </div>
       <div className="monologue fade-in">
-        <p>You opened the laptop at 9 PM thinking it'd take 30 minutes. It's been an hour.</p>
-        <p>You still haven't responded to the patient asking about her labs. The prior auth for Mrs. Johnson's MRI is
-          sitting in a draft, half-finished — you needed five more minutes with her chart and you didn't have it. There
+        <p>You opened the laptop at 9 PM thinking it&apos;d take 30 minutes. It&apos;s been an hour.</p>
+        <p>You still haven&apos;t responded to the patient asking about her labs. The prior auth for Mrs. Johnson&apos;s MRI is
+          sitting in a draft, half-finished — you needed five more minutes with her chart and you didn&apos;t have it. There
           are seven medication refills in your inbox. Three messages from the front desk. Two from your MA. One from a
-          payer about a denied claim you didn't even know was denied.</p>
-        <p>You'll get to it tomorrow. Except tomorrow has 24 patients on the schedule, three new starts, and a
+          payer about a denied claim you didn&apos;t even know was denied.</p>
+        <p>You&apos;ll get to it tomorrow. Except tomorrow has 24 patients on the schedule, three new starts, and a
           peer-to-peer at lunch.</p>
-        <p><em>You went to medical school. You didn't go to admin school.</em></p>
+        <p><em>You went to medical school. You didn&apos;t go to admin school.</em></p>
       </div>
       <div className="pain-ledger fade-in">
         <div className="pain-row">
           <div className="pn">01</div>
-          <div className="ptitle">You're charting after hours.</div>
+          <div className="ptitle">You&apos;re charting after hours.</div>
           <div className="pdesc">The average PCP spends nearly 2 hours on the EHR for every hour of patient care. Your
-            evenings aren't yours anymore.</div>
+            evenings aren&apos;t yours anymore.</div>
           <div className="pstat">2 hrs/day lost</div>
         </div>
         <div className="pain-row">
           <div className="pn">02</div>
           <div className="ptitle">Prior auths are eating your day.</div>
-          <div className="pdesc">Each prior auth takes 16-23 minutes of staff time. You do 30+ a week. That's a full-time
+          <div className="pdesc">Each prior auth takes 16-23 minutes of staff time. You do 30+ a week. That&apos;s a full-time
             person buried in hold music.</div>
           <div className="pstat">~10 hrs/week</div>
         </div>
@@ -95,8 +116,8 @@ export default function medical() {
         <div className="pain-row">
           <div className="pn">04</div>
           <div className="ptitle">Your MA is doing too much.</div>
-          <div className="pdesc">She's rooming patients, calling pharmacies, triaging messages, scrubbing claims, and
-            verifying insurance. She's about to quit. You know it.</div>
+          <div className="pdesc">She&apos;s rooming patients, calling pharmacies, triaging messages, scrubbing claims, and
+            verifying insurance. She&apos;s about to quit. You know it.</div>
           <div className="pstat">burnout risk</div>
         </div>
         <div className="pain-row">
@@ -110,13 +131,13 @@ export default function medical() {
           <div className="pn">06</div>
           <div className="ptitle">Hiring is broken.</div>
           <div className="pdesc">You posted for a biller in March. Filled it in June. Trained until November. They left in
-            February. You're hiring again.</div>
+            February. You&apos;re hiring again.</div>
           <div className="pstat">14-mo tenure</div>
         </div>
         <div className="pain-row">
           <div className="pn">07</div>
-          <div className="ptitle">You're not "burned out." You're always behind.</div>
-          <div className="pdesc">You don't need yoga. You don't need a wellness app. You need 20 hours of administrative
+          <div className="ptitle">You&apos;re not &quot;burned out.&quot; You&apos;re always behind.</div>
+          <div className="pdesc">You don&apos;t need yoga. You don&apos;t need a wellness app. You need 20 hours of administrative
             time off your plate every week.</div>
           <div className="pstat">20 hrs/week</div>
         </div>
@@ -127,16 +148,16 @@ export default function medical() {
   <section className="block warm">
     <div className="container">
       <div className="block-head fade-in">
-        <div className="eyebrow">What's actually happening behind the scenes</div>
-        <h2 className="display">You don't need a better EHR. <em>You need an operational layer.</em></h2>
+        <div className="eyebrow">What&apos;s actually happening behind the scenes</div>
+        <h2 className="display">You don&apos;t need a better EHR. <em>You need an operational layer.</em></h2>
       </div>
       <div className="bts-data fade-in">
         <div className="lhs">
           <p>You think you have a scheduling problem. You think you need to see fewer patients. You think you need a
             better EHR.</p>
-          <p>You don't. <strong>You have an operational layer that hasn't kept up with the practice you've
+          <p>You don&apos;t. <strong>You have an operational layer that hasn&apos;t kept up with the practice you&apos;ve
               built.</strong> Every system is running at 110% of capacity. When something slips, everything slips.</p>
-          <p>Here's what it looks like inside a typical 3-provider practice:</p>
+          <p>Here&apos;s what it looks like inside a typical 3-provider practice:</p>
         </div>
         <ul className="bts-list">
           <li><span>Provider time lost to EHR and admin per day</span><span className="stat">~2 hours</span></li>
@@ -147,7 +168,7 @@ export default function medical() {
           <li><span>Annual admin-role turnover</span><span className="stat">~30%</span></li>
         </ul>
       </div>
-      <div className="insight fade-in" style={{marginTop: 48}}>That's not a staffing budget problem. <em>That's an
+      <div className="insight fade-in" style={{marginTop: 48}}>That&apos;s not a staffing budget problem. <em>That&apos;s an
           operational design problem.</em></div>
     </div>
   </section>
@@ -157,15 +178,15 @@ export default function medical() {
       <div className="solution-card fade-in">
         <div className="solution-glow" />
         <div className="eyebrow" style={{color: 'var(--signal)'}}>— Our model</div>
-        <h2 className="display" style={{marginTop: 20}}>We're the operational layer <em>your practice has been
+        <h2 className="display" style={{marginTop: 20}}>We&apos;re the operational layer <em>your practice has been
             missing.</em></h2>
         <p>Hired Billing Support gives you a healthcare-trained remote team that lives inside your EHR — Athena, eCW,
-          Kareo, AdvancedMD, NextGen, DrChrono, Epic, Cerner — and runs the work that's drowning your in-house staff.
+          Kareo, AdvancedMD, NextGen, DrChrono, Epic, Cerner — and runs the work that&apos;s drowning your in-house staff.
         </p>
-        <p>You'll have named team members. They'll learn your providers, your payers, your specialty workflows, your
-          patients. They'll feel like staff. Because in every operational sense — they are.</p>
+        <p>You&apos;ll have named team members. They&apos;ll learn your providers, your payers, your specialty workflows, your
+          patients. They&apos;ll feel like staff. Because in every operational sense — they are.</p>
         <p style={{fontFamily: 'var(--serif)', fontStyle: 'italic', fontSize: 22, color: 'var(--paper)', marginTop: 32, maxWidth: 680}}>
-          The difference: you didn't have to hire them, train them for six months, or replace them when they leave for a
+          The difference: you didn&apos;t have to hire them, train them for six months, or replace them when they leave for a
           $5 raise across town.</p>
       </div>
     </div>
@@ -229,7 +250,7 @@ export default function medical() {
       <div className="steps fade-in">
         <div className="step"><span className="num">— 01</span>
           <h4>We log into your EHR.</h4>
-          <p>Athena, eCW, Kareo, AdvancedMD, DrChrono, NextGen, Epic, Cerner. Whatever you use, that's where we work. No
+          <p>Athena, eCW, Kareo, AdvancedMD, DrChrono, NextGen, Epic, Cerner. Whatever you use, that&apos;s where we work. No
             exports. No portals.</p>
         </div>
         <div className="step"><span className="num">— 02</span>
@@ -261,11 +282,11 @@ export default function medical() {
             accurate, never tired.</p>
           <p>Payer escalations, complex appeals, peer-to-peer prep, patient conversations about balances — those go to a
             trained human every time.</p>
-          <p>You don't want an AI agent calling United about a $4,200 denied claim. You don't want a chatbot explaining
+          <p>You don&apos;t want an AI agent calling United about a $4,200 denied claim. You don&apos;t want a chatbot explaining
             a balance to a worried patient. You want speed where speed wins, and a real person where it actually
             matters.</p>
           <p style={{color: 'var(--paper)', fontStyle: 'italic', fontFamily: 'var(--serif)', fontSize: 20, marginTop: 24}}>
-            That's the model. Boring to describe. Powerful to run.</p>
+            That&apos;s the model. Boring to describe. Powerful to run.</p>
         </div>
         <div className="ledger">
           <div className="ledger-row head">
@@ -340,7 +361,7 @@ export default function medical() {
       <div className="block-head fade-in">
         <div className="eyebrow">The honest comparison</div>
         <h2 className="display">Why not just hire another biller, MA, <em>or office manager?</em></h2>
-        <p>You've done the math before. Let's do it again with the actual numbers.</p>
+        <p>You&apos;ve done the math before. Let&apos;s do it again with the actual numbers.</p>
       </div>
       <div className="compare fade-in">
         <div className="compare-row-old head">
@@ -377,7 +398,7 @@ export default function medical() {
         </div>
       </div>
       <div className="insight fade-in">And the cost nobody adds to the spreadsheet: <em>your time recruiting, interviewing,
-          onboarding, and re-hiring.</em> That's the most expensive line item — because it comes out of your evenings.
+          onboarding, and re-hiring.</em> That&apos;s the most expensive line item — because it comes out of your evenings.
       </div>
     </div>
   </section>
@@ -385,12 +406,12 @@ export default function medical() {
   <section className="final-cta" id="cta">
     <div className="final-cta-glow" />
     <div className="cta-inner">
-      <div className="eyebrow" style={{justifyContent: 'center', color: 'rgba(250,247,242, 0.82)'}}>Let's look at the actual numbers
+      <div className="eyebrow" style={{justifyContent: 'center', color: 'rgba(250,247,242, 0.82)'}}>Let&apos;s look at the actual numbers
       </div>
-      <h2 className="display">Send us a denial report. <em>We'll show you what's recoverable.</em></h2>
-      <p>Send us a recent AR aging summary and a denial report. Within 5 business days, we'll come back with a free RCM
-        audit showing exactly where revenue is leaking — and what we'd do about it. If the audit shows you're already
-        running clean, we'll say so.</p>
+      <h2 className="display">Send us a denial report. <em>We&apos;ll show you what&apos;s recoverable.</em></h2>
+      <p>Send us a recent AR aging summary and a denial report. Within 5 business days, we&apos;ll come back with a free RCM
+        audit showing exactly where revenue is leaking — and what we&apos;d do about it. If the audit shows you&apos;re already
+        running clean, we&apos;ll say so.</p>
       <div className="actions">
         <a href="/contact" className="btn btn-light">Request a call <svg className="arrow" width={14} height={14} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2}>
             <path d="M5 12h14M13 5l7 7-7 7" />

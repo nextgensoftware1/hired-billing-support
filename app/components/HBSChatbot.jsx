@@ -24,8 +24,11 @@ export default function HBSChatbot() {
   const [loading, setLoading]   = useState(false);
   const [leadSent, setLeadSent] = useState(false);
   const [leadAlert, setLeadAlert] = useState(false);
+  const [leadError, setLeadError] = useState(false);
   const bottomRef = useRef(null);
   const inputRef  = useRef(null);
+  const leadSubmissionId = useRef(null);
+  const sending = useRef(false);
 
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: "smooth" }); }, [messages, loading]);
   useEffect(() => { if (open && !minimized) inputRef.current?.focus(); }, [open, minimized]);
@@ -39,7 +42,8 @@ export default function HBSChatbot() {
 
   const send = useCallback(async (override) => {
     const text = (override ?? input).trim();
-    if (!text || loading) return;
+    if (!text || loading || sending.current) return;
+    sending.current = true;
 
     const userMsg = { role: "user", content: text };
     const next    = [...messages, userMsg];
@@ -53,6 +57,7 @@ export default function HBSChatbot() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ messages: next }),
       });
+      if (!res.ok) throw new Error("Chat service unavailable");
       const data = await res.json();
       const reply = data.message || "Something went wrong — please try again.";
 
@@ -60,20 +65,33 @@ export default function HBSChatbot() {
 
       // Auto send lead email
       if (data.leadData && !leadSent) {
-        setLeadSent(true);
-        setLeadAlert(true);
-        setTimeout(() => setLeadAlert(false), 5000);
-        fetch("/api/lead", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            ...data.leadData,
-            conversation: next
-              .slice(-10)
-              .map((m) => `${m.role === "user" ? "Visitor" : "HBS Bot"}: ${m.content}`)
-              .join("\n"),
-          }),
-        }).catch(console.error);
+        setLeadError(false);
+        leadSubmissionId.current ||= crypto.randomUUID();
+        try {
+          const leadResponse = await fetch("/api/lead", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              ...data.leadData,
+              submissionId: leadSubmissionId.current,
+              conversation: next
+                .slice(-10)
+                .map((m) => `${m.role === "user" ? "Visitor" : "HBS Bot"}: ${m.content}`)
+                .join("\n"),
+            }),
+          });
+          const leadResult = await leadResponse.json();
+          if (!leadResponse.ok || !leadResult?.success) {
+            throw new Error(leadResult?.error || "Lead email could not be sent.");
+          }
+          leadSubmissionId.current = null;
+          setLeadSent(true);
+          setLeadAlert(true);
+          setTimeout(() => setLeadAlert(false), 5000);
+        } catch (error) {
+          console.error("Chatbot lead delivery error:", error);
+          setLeadError(true);
+        }
       }
     } catch {
       setMessages((prev) => [
@@ -81,16 +99,22 @@ export default function HBSChatbot() {
         { role: "assistant", content: "Connection issue — please try again or email us at hello@hiredbillingsupport.com" },
       ]);
     } finally {
+      sending.current = false;
       setLoading(false);
     }
   }, [input, messages, loading, leadSent]);
 
-  const reset = () => { setMessages([WELCOME]); setInput(""); setLeadSent(false); };
+  const reset = () => {
+    setMessages([WELCOME]);
+    setInput("");
+    setLeadSent(false);
+    setLeadError(false);
+    leadSubmissionId.current = null;
+  };
 
   return (
     <>
       <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
         .hc *{box-sizing:border-box;font-family:var(--sans, 'Inter', sans-serif)}
 
         /* Launcher */
@@ -249,11 +273,16 @@ export default function HBSChatbot() {
               <>
                 {/* Lead captured alert */}
                 {leadAlert && (
-                  <div className="hc-lead-alert">
+                  <div className="hc-lead-alert" role="status">
                     <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
                       <path d="M20 4H4C2.9 4 2 4.9 2 6V18C2 19.1 2.9 20 4 20H20C21.1 20 22 19.1 22 18V6C22 4.9 21.1 4 20 4ZM20 8L12 13L4 8V6L12 11L20 6V8Z"/>
                     </svg>
                     Lead sent to hello@hiredbillingsupport.com ✓
+                  </div>
+                )}
+                {leadError && (
+                  <div className="hc-lead-alert" role="alert">
+                    We couldn&apos;t send your request. Please try again or email hello@hiredbillingsupport.com.
                   </div>
                 )}
 

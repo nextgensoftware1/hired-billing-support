@@ -1,6 +1,8 @@
 import type { Metadata } from 'next';
 import { getSolution, getSolutionSlugs, getWhoWeServeUrl } from '@/app/data/who-we-serve';
 import WhoWeServeLayout from '@/app/layouts/WhoWeServeLayout';
+import { notFound } from 'next/navigation';
+import StructuredData from '@/app/components/StructuredData';
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -40,15 +42,18 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       },
     },
     openGraph: {
+      siteName: 'Hired Billing Support',
       title: solution.title,
       description: solution.description,
       url: canonicalUrl,
       type: 'website',
+      images: ['/logo.png'],
     },
     twitter: {
       card: 'summary_large_image',
       title: solution.title,
       description: solution.description,
+      images: ['/logo.png'],
     },
   };
 }
@@ -58,13 +63,24 @@ export default async function WhoWeServePage({ params }: PageProps) {
   const solution = getSolution(slug);
 
   if (!solution) {
-    return (
-      <div style={{ padding: '120px 20px', textAlign: 'center' }}>
-        <h1>Page Not Found</h1>
-        <p>This solution does not exist.</p>
-      </div>
-    );
+    notFound();
   }
 
-  return <WhoWeServeLayout solution={solution} slug={slug} />;
+  const canonicalUrl = getWhoWeServeUrl(slug);
+
+  return (
+    <>
+      <StructuredData
+        data={{
+          '@context': 'https://schema.org',
+          '@type': 'BreadcrumbList',
+          itemListElement: [
+            { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hiredbillingsupport.com/' },
+            { '@type': 'ListItem', position: 2, name: solution.title.replace(/\s*\|\s*HBS$/, ''), item: canonicalUrl },
+          ],
+        }}
+      />
+      <WhoWeServeLayout solution={solution} slug={slug} />
+    </>
+  );
 }

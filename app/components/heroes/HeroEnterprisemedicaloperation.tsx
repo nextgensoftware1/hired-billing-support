@@ -27,7 +27,7 @@ export default function HeroEnterprisemedicaloperation({ solution }: HeroProps) 
     }
 
     .org-dash-title {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       text-transform: uppercase;
       letter-spacing: .18em;
@@ -83,7 +83,7 @@ export default function HeroEnterprisemedicaloperation({ solution }: HeroProps) 
     }
 
     .kpi-val {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 10px;
       font-weight: 500;
       min-width: 44px;
@@ -122,7 +122,7 @@ export default function HeroEnterprisemedicaloperation({ solution }: HeroProps) 
     }
 
     .dash-stat-num {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 1.25rem;
       color: #006B55;
       display: block;
@@ -131,7 +131,7 @@ export default function HeroEnterprisemedicaloperation({ solution }: HeroProps) 
     }
 
     .dash-stat-label {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 8px;
       color: #475569;
       text-transform: uppercase;
@@ -147,7 +147,7 @@ export default function HeroEnterprisemedicaloperation({ solution }: HeroProps) 
     }
 
     .gc-lbl {
-      font-family: 'JetBrains Mono', monospace;
+      font-family: var(--font-jetbrains-mono), monospace;
       font-size: 9px;
       letter-spacing: .15em;
       text-transform: uppercase;
@@ -156,7 +156,7 @@ export default function HeroEnterprisemedicaloperation({ solution }: HeroProps) 
     }
 
     .gc-val {
-      font-family: 'Fraunces', serif;
+      font-family: var(--font-fraunces), serif;
       font-size: 14px;
       color: #FAF7F2;
     }
@@ -293,7 +293,7 @@ export default function HeroEnterprisemedicaloperation({ solution }: HeroProps) 
                 </div>
 
                 <div className="gap-callout">
-                  <div className="gc-lbl">— This quarter's priority</div>
+                  <div className="gc-lbl">— This quarter&apos;s priority</div>
                   <div className="gc-val">Denial rate 1.2% above benchmark — root cause analysis in progress.</div>
                 </div>
               </div>

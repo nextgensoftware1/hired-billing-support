@@ -1,7 +1,41 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
+
+const attributionFields = [
+  'gclid',
+  'gbraid',
+  'wbraid',
+  'utm_source',
+  'utm_medium',
+  'utm_campaign',
+  'utm_term',
+  'utm_content',
+  'landing_page',
+  'referrer',
+] as const;
+
+function readAttributionCookie(): Record<string, string> {
+  const cookie = document.cookie
+    .split('; ')
+    .find((entry) => entry.startsWith('hbs_attribution='));
+  if (!cookie) return {};
+
+  try {
+    const parsed: unknown = JSON.parse(decodeURIComponent(cookie.slice('hbs_attribution='.length)));
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) return {};
+
+    const values = parsed as Record<string, unknown>;
+    const attribution: Record<string, string> = {};
+    for (const field of attributionFields) {
+      if (typeof values[field] === 'string') attribution[field] = values[field];
+    }
+    return attribution;
+  } catch {
+    return {};
+  }
+}
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -18,19 +52,8 @@ export default function ContactPage() {
   const [fieldErrors, setFieldErrors] = useState<Record<string, string>>({});
   const [honeypot, setHoneypot] = useState('');
   const firstErrorRef = useRef<HTMLInputElement | HTMLTextAreaElement | null>(null);
-  const [attribution, setAttribution] = useState<Record<string, string>>({});
-
-  useEffect(() => {
-    const cookie = document.cookie
-      .split('; ')
-      .find((entry) => entry.startsWith('hbs_attribution='));
-    if (!cookie) return;
-    try {
-      setAttribution(JSON.parse(decodeURIComponent(cookie.slice('hbs_attribution='.length))));
-    } catch {
-      setAttribution({});
-    }
-  }, []);
+  const submissionInProgress = useRef(false);
+  const submissionIdRef = useRef<string | null>(null);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -42,10 +65,14 @@ export default function ContactPage() {
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (submissionInProgress.current) return;
     firstErrorRef.current = null;
     const nextErrors: Record<string, string> = {};
     if (!formData.name.trim()) nextErrors.name = 'Full name is required.';
     if (!formData.email.trim()) nextErrors.email = 'Email address is required.';
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email.trim())) {
+      nextErrors.email = 'Enter a valid email address.';
+    }
     if (!formData.message.trim()) nextErrors.message = 'Please tell us how we can help.';
     if (Object.keys(nextErrors).length) {
       setFieldErrors(nextErrors);
@@ -53,14 +80,15 @@ export default function ContactPage() {
       window.requestAnimationFrame(() => firstErrorRef.current?.focus());
       return;
     }
+    submissionInProgress.current = true;
     setLoading(true);
     setError('');
     setFieldErrors({});
 
     try {
-      const submissionId =
-        sessionStorage.getItem('hbs_contact_submission') || crypto.randomUUID();
-      sessionStorage.setItem('hbs_contact_submission', submissionId);
+      const submissionId = submissionIdRef.current || crypto.randomUUID();
+      const attribution = readAttributionCookie();
+      submissionIdRef.current = submissionId;
       const response = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -81,6 +109,7 @@ export default function ContactPage() {
       }
 
       setFormData({ name: '', email: '', phone: '', practiceName: '', companyName: '', message: '' });
+      submissionIdRef.current = null;
       setSubmitted(true);
       try {
         const fired = sessionStorage.getItem(`hbs_lead_fired_${submissionId}`);
@@ -98,6 +127,7 @@ export default function ContactPage() {
     } catch (err) {
       setError(err instanceof Error ? err.message : 'Unable to send your message.');
     } finally {
+      submissionInProgress.current = false;
       setLoading(false);
     }
   };
@@ -676,10 +706,10 @@ export default function ContactPage() {
           <div className="contact-hero-inner">
             <span className="eyebrow eyebrow-light reveal reveal-1">— Contact Us</span>
             <h1 className="display display-light reveal reveal-2">
-              Let's Talk About Your <em>Billing Needs</em>
+              Let&apos;s Talk About Your <em>Billing Needs</em>
             </h1>
             <p className="sub sub-light reveal reveal-3">
-              Whether you're a solo practice or a large medical group, our billing specialists respond within 1 business day.
+              Whether you&apos;re a solo practice or a large medical group, our billing specialists respond within 1 business day.
             </p>
             <div className="hero-actions reveal reveal-4">
               <a href="#contact-form" className="btn btn-primary btn-lg">
@@ -715,7 +745,7 @@ export default function ContactPage() {
               <>
                 <div className="card-mono-label">— Free Consultation Request</div>
                 <h2 className="card-title">Get in Touch</h2>
-                <p className="card-sub">Fill out the form and we'll get back to you within 1 business day.</p>
+                <p className="card-sub">Fill out the form and we&apos;ll get back to you within 1 business day.</p>
 
                 <form onSubmit={handleSubmit} noValidate>
                   <input
@@ -728,29 +758,6 @@ export default function ContactPage() {
                     aria-hidden="true"
                     style={{ position: 'absolute', left: '-10000px' }}
                   />
-                    {[
-                      'gclid',
-                      'gbraid',
-                      'wbraid',
-                      'utm_source',
-                      'utm_medium',
-                      'utm_campaign',
-                      'utm_term',
-                      'utm_content',
-                      'landing_page',
-                      'referrer',
-                    ].map((key) => (
-                      <input
-                        key={key}
-                        type="hidden"
-                        name={key}
-                        value={
-                          key === 'landing_page'
-                            ? (attribution[key] || `${typeof window !== 'undefined' ? window.location.pathname : ''}`)
-                            : (attribution[key] || '')
-                        }
-                      />
-                    ))}
                 <div className="form-grid-2">
                   <div className="form-group">
                     <label htmlFor="contact-name">Full Name<em>*</em></label>
@@ -770,7 +777,7 @@ export default function ContactPage() {
                     <input id="contact-phone" type="tel" name="phone" placeholder="e.g. +1 (607) 260-1528" value={formData.phone} onChange={handleChange} />
                   </div>
                   <div className="form-group">
-                    <label htmlFor="contact-practice">I'm Interested In</label>
+                    <label htmlFor="contact-practice">I&apos;m Interested In</label>
                     <input id="contact-practice" type="text" name="practiceName" placeholder="e.g. Medicine/Dental/Enterprise/MSO" value={formData.practiceName} onChange={handleChange} />
                   </div>
                 </div>
@@ -797,7 +804,7 @@ export default function ContactPage() {
                 </div>
 
                   <p className="form-note">
-                    For business inquiries only. Please don't include patient names, claim numbers or medical records.
+                    For business inquiries only. Please don&apos;t include patient names, claim numbers or medical records.
                     {' '}<Link href="/privacy-policy">Privacy policy</Link>
                   </p>
                   <div className="form-actions">
@@ -865,12 +872,6 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div className="stats-grid">
-                <div className="stat-item">
-                  <div className="stat-num" style={{ color: 'var(--accent)' }}>1</div>
-                  <div className="stat-label">Business day response</div>
-                </div>
-              </div>
             </div>
 
             <div className="light-card reveal reveal-4">
@@ -891,32 +892,11 @@ export default function ContactPage() {
           </div>
         </div>
 
-        {/* MAP */}
-        <section className="map-section" id="map-section" style={{ display: 'none' }} aria-hidden="true">
-          <div className="map-inner">
-            <div className="map-header reveal reveal-2">
-              <span className="eyebrow eyebrow-dark">— Our Location</span>
-              <h2>Find Us on the Map</h2>
-              <p className="map-address">30 Bridge Road, Nanuet, NY 10954, United States</p>
-            </div>
-            <div className="map-frame reveal reveal-3">
-              <iframe
-                src="https://www.google.com/maps?q=30%20Bridge%20Road%2C%20Nanuet%2C%20NY%2010954%2C%20United%20States&output=embed"
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title="Office Location"
-              />
-            </div>
-          </div>
-        </section>
-
         {/* TRUST STRIP */}
         <div className="trust-strip">
           <div className="trust-strip-inner">
             {[
-              { label: 'HIPAA Compliant', path: <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" /> },
-              { label: '1 Business Day Response', path: <><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></> },
+              { label: '1 business day response', path: <><circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" /></> },
               { label: 'Free Consultation', path: <polyline points="20 6 9 17 4 12" /> },
             ].map((t, i) => (
               <div className="trust-item" key={i}>

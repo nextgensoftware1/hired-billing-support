@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import StructuredData from '@/app/components/StructuredData';
 
 export const metadata = {
   title: 'Enterprise Billing Staffing | Hired Billing Support',
@@ -8,6 +9,26 @@ export const metadata = {
 export default function enterprise() {
   return (
 <section>
+<StructuredData
+  data={{
+    '@context': 'https://schema.org',
+    '@type': 'Service',
+    name: 'Enterprise healthcare operations support',
+    description: 'Healthcare billing and operations support for enterprise organizations.',
+    provider: { '@id': 'https://hiredbillingsupport.com/#organization' },
+    url: 'https://hiredbillingsupport.com/enterprise',
+  }}
+/>
+<StructuredData
+  data={{
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://hiredbillingsupport.com/' },
+      { '@type': 'ListItem', position: 2, name: 'Enterprise', item: 'https://hiredbillingsupport.com/enterprise' },
+    ],
+  }}
+/>
 <div>
   {/* ════ HERO ════ */}
   <section className="ent-hero">

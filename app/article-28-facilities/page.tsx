@@ -211,7 +211,7 @@ export default function Article28Page() {
 
           {/* Section 5: Common Denials */}
           <div className="article-section" id="denials">
-            <h2 className="article-heading">Common Reimbursement Denials Under New York's No-Fault Laws</h2>
+            <h2 className="article-heading">Common Reimbursement Denials Under New York&apos;s No-Fault Laws</h2>
             <p className="article-text">
               However, in some cases the insurance companies are reluctant to pay out these bills. However, there can be
               many reasons why they will deny your No-Fault claim and the most common reasons are as follows:
@@ -227,7 +227,7 @@ export default function Article28Page() {
                 <h4>Lack of Medical Necessity</h4>
                 <p>
                   The most common denial is that the insurer simply says the treatment provided by your facility was not
-                  "reasonable and necessary" and therefore, it is not covered under the No-Fault law. The insurers will
+                  &quot;reasonable and necessary&quot; and therefore, it is not covered under the No-Fault law. The insurers will
                   collaborate with an independent physician to generate a peer review-based medical denial claiming the
                   care was unnecessary.
                 </p>
@@ -241,8 +241,8 @@ export default function Article28Page() {
                 </div>
                 <h4>Independent Medical Exam Findings</h4>
                 <p>
-                  An IME (Independent Medical Exam) is another way insurance companies "verify" a patient's condition
-                  before paying your claims. The examining physician might rule that the patient's recovery is complete or
+                  An IME (Independent Medical Exam) is another way insurance companies &quot;verify&quot; a patient&apos;s condition
+                  before paying your claims. The examining physician might rule that the patient&apos;s recovery is complete or
                   minimize injuries. Insurance companies will deny claims referring to that opinion.
                 </p>
               </div>
@@ -267,7 +267,7 @@ export default function Article28Page() {
           <div className="article-cta">
             <h3 className="article-cta-title">Need Expert Help with Article 28 Claims?</h3>
             <p className="article-cta-text">
-              Our team has the specialized knowledge to navigate New York's complex No-Fault reimbursement landscape.
+              Our team has the specialized knowledge to navigate New York&apos;s complex No-Fault reimbursement landscape.
               Let us help you maximize your reimbursements and reduce denials.
             </p>
             <div className="article-cta-actions">

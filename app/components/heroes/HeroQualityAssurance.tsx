@@ -205,7 +205,7 @@ marginTop:'20px'
 
 <div className="gc-lbl">
 
-— This month's finding
+— This month&apos;s finding
 
 </div>
 

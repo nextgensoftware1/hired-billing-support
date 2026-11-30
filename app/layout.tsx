@@ -1,7 +1,6 @@
 // app/layout.tsx
 import type { Metadata } from 'next';
 import Script from 'next/script';
-import { Suspense } from 'react';
 import { Fraunces, Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
@@ -9,6 +8,7 @@ import ScrollAnimations from './components/ScrollAnimations';
 import ScrollEffects from "./components/ScrollEffects";
 import ScrollToTop from './components/ScrollToTop';
 import CanonicalTags from './components/CanonicalTags';
+import StructuredData from './components/StructuredData';
 import './globals.css';
 import './accessibility.css'; // readability layer — must stay after globals.css
 import HBSChatbot from "./components/HBSChatbot";
@@ -41,10 +41,47 @@ const jetBrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+const organizationStructuredData: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://hiredbillingsupport.com/#organization',
+  name: 'Hired Billing Support',
+  url: 'https://hiredbillingsupport.com',
+  logo: 'https://hiredbillingsupport.com/logo.png',
+  email: 'hello@hiredbillingsupport.com',
+  telephone: '+1-607-260-1528',
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '30 Bridge Road',
+    addressLocality: 'Nanuet',
+    addressRegion: 'NY',
+    postalCode: '10954',
+    addressCountry: 'US',
+  },
+  sameAs: [
+    'https://linkedin.com/company/hiredbillingsupport',
+    'https://www.facebook.com/hiredbillingsupport',
+    'https://www.instagram.com/hiredbillingsupport',
+  ],
+};
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://hiredbillingsupport.com'),
   title: 'Medical & Dental Billing Services | Hired Billing Support',
   description: 'Embedded healthcare billing, RCM, AR, credentialing, and operations support that helps practices reduce burden and protect revenue.',
+  openGraph: {
+    type: 'website',
+    siteName: 'Hired Billing Support',
+    title: 'Medical & Dental Billing Services | Hired Billing Support',
+    description: 'Embedded healthcare billing, RCM, AR, credentialing, and operations support that helps practices reduce burden and protect revenue.',
+    images: ['/logo.png'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Medical & Dental Billing Services | Hired Billing Support',
+    description: 'Embedded healthcare billing, RCM, AR, credentialing, and operations support that helps practices reduce burden and protect revenue.',
+    images: ['/logo.png'],
+  },
   robots: {
     index: true,
     follow: true,
@@ -80,9 +117,8 @@ export default function RootLayout({
       </head>
       <body>
         <AttributionCapture />
-        <Suspense fallback={null}>
-          <CanonicalTags />
-        </Suspense>
+        <StructuredData data={organizationStructuredData} />
+        <CanonicalTags />
         <ScrollToTop />
         <Navigation />
         <main className="page-wrapper">
