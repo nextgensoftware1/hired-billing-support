@@ -242,7 +242,7 @@ export default function HBSChatbot() {
                 </svg>
               </div>
               <div className="hc-hdr-info">
-                <div className="hc-name">HBS Support Agent</div>
+                <div className="hc-name">HBS Support</div>
                 {/* <div className="hc-sub">
                   <span className="hc-dot"/>
                   <span className="hc-online">Online · Hired Billing Support</span>

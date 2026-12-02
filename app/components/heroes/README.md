@@ -6,7 +6,7 @@ Each solution has its own unique Hero component that can be completely customize
 
 ```
 app/components/heroes/
-├── HeroArDenialFixation.tsx      (Denial Management & Fixation)
+├── HeroArDenialFixation.tsx      (Denial Management & Appeals)
 ├── HERO_TEMPLATE.tsx              (Template for new heroes)
 └── index.ts                        (Exports all heroes)
 

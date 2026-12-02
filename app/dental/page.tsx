@@ -74,8 +74,9 @@ export default function dental() {
       </h1>
 
       <p className="hero-description">
-        Missed calls, unverified insurance, aging claims, and treatment
-        follow-up gaps can make day-to-day operations harder.
+        HBS supports dental billing and revenue cycle operations—from CDT-coded
+        claims and benefit verification to PPO fee schedule review and aging-claim
+        follow-up—alongside the administrative work that keeps a practice moving.
       </p>
 
       <div className="stat-section">
@@ -306,23 +307,23 @@ export default function dental() {
       </div>
       <div className="service-card">
         <div className="service-card-tag tag-rcm">RCM</div>
-        <h4>Dental RCM Support</h4>
+        <h4>Dental Billing &amp; Revenue Cycle Management</h4>
         <div className="pain">Pain: Claims sitting, AR growing, collections lagging</div>
-        <p>CDT-coded claim submission, claim follow-up, payment posting, denial management, PPO write-off review, underpayment appeals and insurance aging review, with clear production-to-collection visibility.</p>
+        <p>HBS supports CDT coding and dental claim submission, claim-status follow-up, and payment posting. PPO contract and fee schedule review can identify write-off discrepancies and potential underpayments; denials are categorized and appealed when appropriate. Crown, bridge, and implant claims follow the same plan-specific coverage and documentation checks.</p>
         <div className="outcome">→ Steady cash flow. Collections match production.</div>
       </div>
       <div className="service-card">
         <div className="service-card-tag tag-insurance">Insurance</div>
         <h4>Insurance Verification</h4>
         <div className="pain">Pain: Unverified patients, cost surprises, claim delays</div>
-        <p>Eligibility checks, benefit breakdowns, PPO plan verification, deductibles, co-pays, annual maximums, frequency limits, waiting periods and pre-authorization support, all documented in your chart before the visit.</p>
+        <p>Eligibility checks and benefit breakdowns cover deductibles, co-insurance, annual maximums, frequency limits, waiting periods, missing-tooth clauses, and PPO fee schedule details. We flag dental pre-authorization requirements and document treatment-specific coverage—including for crown, bridge, and implant procedures—before the visit.</p>
         <div className="outcome">→ Cleaner treatment plans. Fewer surprised patients.</div>
       </div>
       <div className="service-card">
         <div className="service-card-tag tag-ar">AR &amp; Claims</div>
-        <h4>AR &amp; Claim Follow-Up</h4>
+        <h4>Dental AR &amp; Denial Management</h4>
         <div className="pain">Pain: Aging AR, untouched 90+ buckets, slow recovery</div>
-        <p>We work every aging bucket: 30, 60, 90 and 120+ days. Payer calls, resubmissions, narrative appeals, denial categorization and payment resolution are all covered.</p>
+        <p>Dental accounts receivable is tracked across 30, 60, 90, and 120+ days. HBS follows up with payers, resubmits claims, categorizes denials, and prepares narrative appeals where appropriate, then tracks payment resolution.</p>
         <div className="outcome">→ Faster payments, smaller buckets, more revenue.</div>
       </div>
       <div className="service-card">
@@ -572,11 +573,11 @@ export default function dental() {
           <p>One doctor, small team, wearing every hat</p>
         </div>
         <div className="audience-card">
-          <h4>General Dental Clinics</h4>
+          <h4>General Dentistry</h4>
           <p>Multi-provider practices with growing volume</p>
         </div>
         <div className="audience-card">
-          <h4>Cosmetic Dentists</h4>
+          <h4>Cosmetic Dentistry</h4>
           <p>High-value cases, complex treatment plans</p>
         </div>
         <div className="audience-card">
@@ -592,15 +593,19 @@ export default function dental() {
           <p>High patient volume, parent communication</p>
         </div>
         <div className="audience-card">
-          <h4>Oral Surgery Practices</h4>
+          <h4>Oral Surgery</h4>
           <p>Pre-authorization, medical cross-coding</p>
+        </div>
+        <div className="audience-card">
+          <h4>Dental Implant Practices</h4>
+          <p>Procedure-specific coverage and claim follow-up</p>
         </div>
         <div className="audience-card">
           <h4>Periodontics &amp; Specialty</h4>
           <p>Frequency limitations, complex payer rules</p>
         </div>
         <div className="audience-card">
-          <h4>Multi-Location Groups</h4>
+          <h4>Multi-location Dental Practices</h4>
           <p>Centralized billing, distributed operations</p>
         </div>
       </div>

@@ -75,13 +75,20 @@ export const metadata: Metadata = {
     siteName: 'Hired Billing Support',
     title: 'Medical & Dental Billing Services | Hired Billing Support',
     description: 'Embedded healthcare billing, RCM, AR, credentialing, and operations support that helps practices reduce burden and protect revenue.',
-    images: ['/logo.png'],
+    images: [
+      {
+        url: 'https://hiredbillingsupport.com/social-sharing-banner.png',
+        width: 1200,
+        height: 630,
+        type: 'image/png',
+      },
+    ],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Medical & Dental Billing Services | Hired Billing Support',
     description: 'Embedded healthcare billing, RCM, AR, credentialing, and operations support that helps practices reduce burden and protect revenue.',
-    images: ['/logo.png'],
+    images: ['https://hiredbillingsupport.com/social-sharing-banner.png'],
   },
   robots: {
     index: true,

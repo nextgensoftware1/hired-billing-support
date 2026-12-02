@@ -70,8 +70,8 @@ export default function Footer() {
               <li><Link href="/solutions/medical-billing-rcm">Medical Billing</Link></li>
               <li><Link href="/solutions/provider-credential">Provider Credentialing</Link></li>
               <li><Link href="/solutions/payer-insurer-enrollment">Payer Enrollment</Link></li>
-              <li><Link href="/medical">Virtual Medical Assistants</Link></li>
-              <li><Link href="/dental">Front Desk Support</Link></li>
+              <li><Link href="/solutions/virtual-healthcare-solutions">Virtual Medical Assistants</Link></li>
+              <li><Link href="/solutions/marketing-patient-engagement">Front Desk Support</Link></li>
             </ul>
           </div>
 
@@ -107,7 +107,7 @@ export default function Footer() {
               <li><Link href="/hipaa">HIPAA Compliance</Link></li>
               <li><Link href="/baa">BAA Agreement</Link></li> */}
               <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-              <li><Link href="/who-we-serve/fqhc">Federally Qualified Health Centers</Link></li>
+              <li><Link href="/solutions/compliance-reporting">Compliance Reporting</Link></li>
              
             </ul>
           </div>

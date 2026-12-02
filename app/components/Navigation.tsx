@@ -206,7 +206,7 @@ export default function Navigation() {
             { label: 'Revenue Cycle Management', href: '/solutions/rcm-management' },
             { label: 'Medical Billing & RCM', href: '/solutions/medical-billing-rcm' },
             { label: 'AR Management', href: '/solutions/ar-management' },
-            { label: 'Denial Management & Fixation', href: '/solutions/ar-denial-fixation' },
+            { label: 'Denial Management & Appeals', href: '/solutions/ar-denial-fixation' },
             { label: 'Old & Aging AR Recovery', href: '/solutions/old-aging-ar' },
           ],
         },
@@ -224,7 +224,7 @@ export default function Navigation() {
           id: 'practice-management',
           title: 'Practice Management',
           links: [
-            { label: 'Provider Credential', href: '/solutions/provider-credential' },
+            { label: 'Provider Credentialing', href: '/solutions/provider-credential' },
             { label: 'Payer & Insurer Enrollment', href: '/solutions/payer-insurer-enrollment' },
             { label: 'Practice Launch', href: '/solutions/practice-launch' },
             { label: 'Operations Management', href: '/solutions/operations-management' },
@@ -249,14 +249,25 @@ export default function Navigation() {
           id: 'provider-organizations',
           title: 'Provider Organizations',
           links: [
-            { label: 'Startups Practices', href: '/who-we-serve/start-ups' },
+            { label: 'Startup Practices', href: '/who-we-serve/start-ups' },
             { label: 'Small Medical Practices', href: '/who-we-serve/small-medical-practices' },
             { label: 'Medium & Large Medical Groups', href: '/who-we-serve/medium-large-medical-practices' },
-            { label: 'Enterprise Medical Operation', href: '/who-we-serve/enterprise-medical-operation' },
+            { label: 'Enterprise Medical Operations', href: '/who-we-serve/enterprise-medical-operation' },
             { label: 'Federally Qualified Health Centers', href: '/who-we-serve/fqhc' },
             { label: 'Member Centric Care', href: '/who-we-serve/member-centric-care' },
           ],
         },
+        // {
+        //   id: 'dental-practices',
+        //   title: 'Dental Practices',
+        //   links: [
+        //     { label: 'General Dentistry', href: '/dental' },
+        //     { label: 'Cosmetic Dentistry', href: '/dental' },
+        //     { label: 'Oral Surgery', href: '/dental' },
+        //     { label: 'Dental Implant Practices', href: '/dental' },
+        //     { label: 'Multi-location Dental Practices', href: '/dental' },
+        //   ],
+        // },
         {
           id: 'medical-specialties',
           title: 'Medical Specialties',
@@ -264,7 +275,7 @@ export default function Navigation() {
             { label: 'Psychiatry', href: '/who-we-serve/psychiatry' },
             { label: 'Orthopedic', href: '/who-we-serve/orthopedic' },
             { label: 'Cardiology', href: '/who-we-serve/cardiology' },
-            { label: 'Obgyn', href: '/who-we-serve/obgyn' },
+            { label: 'OB/GYN', href: '/who-we-serve/obgyn' },
             { label: 'Endocrinology', href: '/who-we-serve/endocrinology' },
             { label: 'Neurology', href: '/who-we-serve/neurology' },
           ],
@@ -583,8 +594,8 @@ export default function Navigation() {
             <span />
             <span />
           </button>
-          <Link href="/" className="logo">
-            <img src="/logo.png" alt="Hired Billing Support" style={{ height: '90px', width: 'auto', maxWidth: '100%', objectFit: 'contain' }} />
+          <Link href="/" className="logo" aria-label="Hired Billing Support - Home">
+            <img src="/logo.png" alt="HBS - Hired Billing Support" style={{ height: '72px', width: 'auto', maxWidth: '260px', objectFit: 'contain' }} />
           </Link>
           {/* MOBILE-ONLY: add the new search trigger beside the hamburger in the mobile header. */}
           {isMobileViewport && (
@@ -681,7 +692,7 @@ export default function Navigation() {
                         <Link href="/solutions/rcm-management" onClick={handleLinkClick}>Revenue Cycle Management</Link>
                         <Link href="/solutions/medical-billing-rcm" onClick={handleLinkClick}>Medical Billing & RCM</Link>
                         <Link href="/solutions/ar-management" onClick={handleLinkClick}>AR Management</Link>
-                        <Link href="/solutions/ar-denial-fixation" onClick={handleLinkClick}>Denial Management & Fixation</Link>
+                        <Link href="/solutions/ar-denial-fixation" onClick={handleLinkClick}>Denial Management & Appeals</Link>
                         <Link href="/solutions/old-aging-ar" onClick={handleLinkClick}>Old & Aging AR Recovery</Link>
                       </div>
                       <div className="dropdown-column">
@@ -693,7 +704,7 @@ export default function Navigation() {
                       </div>
                       <div className="dropdown-column">
                         <div className="column-header">PRACTICE MANAGEMENT</div>
-                        <Link href="/solutions/provider-credential" onClick={handleLinkClick}>Provider Credential</Link>
+                        <Link href="/solutions/provider-credential" onClick={handleLinkClick}>Provider Credentialing</Link>
                         <Link href="/solutions/payer-insurer-enrollment" onClick={handleLinkClick}>Payer & Insurer Enrollment</Link>
                         <Link href="/solutions/practice-launch" onClick={handleLinkClick}>Practice Launch</Link>
                         <Link href="/solutions/operations-management" onClick={handleLinkClick}>Operations Management</Link>
@@ -717,7 +728,7 @@ export default function Navigation() {
                 Who We Serve <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
               </button>
               {(isMobileViewport ? (mobileMenuOpen && activeDropdown === 'who-we-serve') : true) && (
-                <div className={`dropdown-menu dropdown-grid-3 ${activeDropdown === 'who-we-serve' ? 'active' : ''}`}>
+                <div className={`dropdown-menu dropdown-grid-4 ${activeDropdown === 'who-we-serve' ? 'active' : ''}`}>
                   {isMobileViewport ? (
                     <div className="mobile-accordion">
                       {mobileNavigationSections.find((section) => section.key === 'who-we-serve')?.groups.map((group) => {
@@ -750,19 +761,27 @@ export default function Navigation() {
                     <>
                       <div className="dropdown-column">
                         <div className="column-header">Provider Organizations</div>
-                        <Link href="/who-we-serve/start-ups" onClick={handleLinkClick}>Startups Practices</Link>
+                        <Link href="/who-we-serve/start-ups" onClick={handleLinkClick}>Startup Practices</Link>
                         <Link href="/who-we-serve/small-medical-practices" onClick={handleLinkClick}>Small Medical Practices</Link>
                         <Link href="/who-we-serve/medium-large-medical-practices" onClick={handleLinkClick}>Medium & Large Medical Groups</Link>
-                        <Link href="/who-we-serve/enterprise-medical-operation" onClick={handleLinkClick}>Enterprise Medical Operation</Link>
+                        <Link href="/who-we-serve/enterprise-medical-operation" onClick={handleLinkClick}>Enterprise Medical Operations</Link>
                         <Link href="/who-we-serve/fqhc" onClick={handleLinkClick}>Federally Qualified Health Centers</Link>
                         <Link href="/who-we-serve/member-centric-care" onClick={handleLinkClick}>Member Centric Care</Link>
                       </div>
+                      {/* <div className="dropdown-column">
+                        <div className="column-header">Dental Practices</div>
+                        <Link href="/dental" onClick={handleLinkClick}>General Dentistry</Link>
+                        <Link href="/dental" onClick={handleLinkClick}>Cosmetic Dentistry</Link>
+                        <Link href="/dental" onClick={handleLinkClick}>Oral Surgery</Link>
+                        <Link href="/dental" onClick={handleLinkClick}>Dental Implant Practices</Link>
+                        <Link href="/dental" onClick={handleLinkClick}>Multi-location Dental Practices</Link>
+                      </div> */}
                       <div className="dropdown-column">
                         <div className="column-header">Medical Specialties</div>
                         <Link href="/who-we-serve/psychiatry" onClick={handleLinkClick}>Psychiatry</Link>
                         <Link href="/who-we-serve/orthopedic" onClick={handleLinkClick}>Orthopedic</Link>
                         <Link href="/who-we-serve/cardiology" onClick={handleLinkClick}>Cardiology</Link>
-                        <Link href="/who-we-serve/obgyn" onClick={handleLinkClick}>Obgyn</Link>
+                        <Link href="/who-we-serve/obgyn" onClick={handleLinkClick}>OB/GYN</Link>
                         <Link href="/who-we-serve/endocrinology" onClick={handleLinkClick}>Endocrinology</Link>
                         <Link href="/who-we-serve/neurology" onClick={handleLinkClick}>Neurology</Link>
                       </div>

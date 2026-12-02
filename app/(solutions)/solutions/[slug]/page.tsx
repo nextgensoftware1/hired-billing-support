@@ -45,13 +45,20 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       description: solution.description,
       url: canonicalUrl,
       type: 'website',
-      images: ['/logo.png'],
+      images: [
+        {
+          url: 'https://hiredbillingsupport.com/social-sharing-banner.png',
+          width: 1200,
+          height: 630,
+          type: 'image/png',
+        },
+      ],
     },
     twitter: {
       card: 'summary_large_image',
       title: solution.title,
       description: solution.description,
-      images: ['/logo.png'],
+      images: ['https://hiredbillingsupport.com/social-sharing-banner.png'],
     },
   };
 }
