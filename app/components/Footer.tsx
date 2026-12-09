@@ -67,7 +67,7 @@ export default function Footer() {
             <ul>
               <li><Link href="/solutions/rcm-management">Revenue Cycle Management</Link></li>
               <li><Link href="/solutions/ar-management">AR Recovery</Link></li>
-              <li><Link href="/solutions/medical-billing-rcm">Medical Billing</Link></li>
+              <li><Link href="/solutions/medical-billing-rcm">Billing Service</Link></li>
               <li><Link href="/solutions/provider-credential">Provider Credentialing</Link></li>
               <li><Link href="/solutions/payer-insurer-enrollment">Payer Enrollment</Link></li>
               <li><Link href="/solutions/virtual-healthcare-solutions">Virtual Medical Assistants</Link></li>
