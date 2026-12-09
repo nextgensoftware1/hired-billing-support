@@ -233,6 +233,9 @@ export default function BlogPage() {
           position: relative;
           min-height: 100vh;
           background: linear-gradient(135deg, #0A1628 0%, #1B2942 50%, #0F1F2F 100%);
+          background-position: 0 32px;
+          background-size: 100% calc(100% - 32px);
+          background-repeat: no-repeat;
         }
         .blog-hero {
           position: relative;
@@ -501,6 +504,12 @@ export default function BlogPage() {
           .section-head__text { max-width: none; }
           .posts-grid { grid-template-columns: 1fr; }
           .card-footer { flex-direction: column; align-items: flex-start; }
+        }
+        @media (max-width: 768px) {
+          .blog-page {
+            background-position: 0 0;
+            background-size: 100% 100%;
+          }
         }
       `}</style>
     </div>
