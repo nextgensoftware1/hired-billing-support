@@ -5877,8 +5877,8 @@ nav.top.scrolled {
     gap: 8px;
     color: var(--ink-soft);
     text-decoration: none;
-    font-size: 12px;
-    font-weight: 500;
+    font-size: 14px;
+    font-weight: 700;
     transition: color 0.3s var(--ease);
 }
 
