@@ -26,6 +26,7 @@ const staticRoutes: SitemapRoute[] = [
   // Main service hubs (were missing)
   { url: `${baseUrl}/dental`, changeFrequency: 'monthly', priority: 0.9 },
   { url: `${baseUrl}/medical`, changeFrequency: 'monthly', priority: 0.9 },
+  { url: `${baseUrl}/pricing`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${baseUrl}/enterprise`, changeFrequency: 'monthly', priority: 0.9 },
 
   { url: `${baseUrl}/about`, changeFrequency: 'monthly', priority: 0.8 },

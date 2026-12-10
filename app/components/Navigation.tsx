@@ -647,6 +647,7 @@ export default function Navigation() {
                  inside the mobile menu. */}
               <Link href="/dental" className="nav-plain-link nav-link" onClick={handleLinkClick}>Dental</Link>
               <Link href="/medical" className="nav-plain-link nav-link" onClick={handleLinkClick}>Medical</Link>
+              <Link href="/pricing" className="nav-plain-link nav-link" onClick={handleLinkClick}>Pricing</Link>
             {/* Solutions Dropdown */}
             <div className={`nav-dropdown${activeDropdown === 'solutions' ? ' active' : ''}`} onMouseEnter={() => handleMouseEnter('solutions')} onMouseLeave={handleMouseLeaveDropdown}>
               <button className="dropdown-toggle nav-link" onClick={() => toggleDropdown('solutions')}>
