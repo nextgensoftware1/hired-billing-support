@@ -1,9 +1,9 @@
 import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'Pricing — Hired Billing Support',
+  title: 'Medical & Dental Billing Pricing | Hired Billing Support',
   description:
-    'Compare remote healthcare staffing rates, complete RCM pricing, and practice growth support for dental and medical practices.',
+    'Remote medical and dental billing specialists from $7/hour and full RCM at 5% of collections. See your savings by role and get a custom quote.',
 };
 
 export default function PricingLayout({

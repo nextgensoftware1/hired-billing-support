@@ -2,7 +2,7 @@
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import Script from 'next/script';
-import { Fraunces, Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
+import { DM_Serif_Display, Fraunces, Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
 import ScrollAnimations from './components/ScrollAnimations';
@@ -20,6 +20,13 @@ const fraunces = Fraunces({
   subsets: ['latin'],
   axes: ['opsz'],
   variable: '--font-fraunces',
+  display: 'swap',
+});
+
+const dmSerif = DM_Serif_Display({
+  weight: '400',
+  subsets: ['latin'],
+  variable: '--font-dm-serif',
   display: 'swap',
 });
 
@@ -115,7 +122,7 @@ export default async function RootLayout({
   return (
     <html
       lang="en"
-      className={`${fraunces.variable} ${inter.variable} ${interTight.variable} ${jetBrainsMono.variable}`}
+      className={`${fraunces.variable} ${dmSerif.variable} ${inter.variable} ${interTight.variable} ${jetBrainsMono.variable}`}
     >
       <head>
         <meta name="google-site-verification" content="-KfvcGQaWPa3VY7i83rcCBUx_ogHYgtOfugsaaaQpRA" />

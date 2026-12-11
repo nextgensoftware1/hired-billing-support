@@ -1,5 +1,32 @@
 'use client';
 import Link from 'next/link';
+
+const playMutedPreview = (video: HTMLVideoElement) => {
+  video.muted = true;
+  video.loop = true;
+  void video.play().catch((error: unknown) => {
+    console.warn('Unable to play the video preview.', error);
+  });
+};
+
+const resetVideoPreview = (video: HTMLVideoElement) => {
+  video.pause();
+  video.currentTime = 0;
+  video.loop = false;
+};
+
+const playWithSound = (video: HTMLVideoElement, clientY: number) => {
+  const bounds = video.getBoundingClientRect();
+
+  if (clientY >= bounds.bottom - 56) {
+    return;
+  }
+
+  video.muted = false;
+  video.loop = false;
+  void video.play();
+};
+
 export default function CaseStudyPage() {
   const testimonials = [
     {
@@ -202,6 +229,100 @@ export default function CaseStudyPage() {
         .tagline em {
           font-style: italic;
           color: var(--signal-deep);
+        }
+
+        .case-study-videos {
+          background: var(--paper-warm);
+          padding: 80px var(--gutter);
+        }
+
+        .case-study-videos .pricing-testimonial-heading,
+        .case-study-videos .pricing-testimonial-grid {
+          width: 100%;
+          max-width: var(--max);
+          margin-inline: auto;
+        }
+
+        .case-study-videos .pricing-testimonial-heading {
+          margin-bottom: 32px;
+        }
+
+        .case-study-videos .pricing-testimonial-heading h2 {
+          max-width: 720px;
+          line-height: 1.12;
+        }
+
+        .case-study-videos .pricing-testimonial-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 32px;
+        }
+
+        .case-study-videos .case-study-video-card {
+          padding: 0;
+          overflow: hidden;
+          border: 1px solid var(--paper-line);
+          border-radius: var(--radius-lg);
+          background: var(--white);
+          box-shadow: var(--shadow-md);
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+        }
+
+        .case-study-videos .case-study-video-card:hover {
+          transform: translateY(-4px);
+          box-shadow: var(--shadow-lg);
+        }
+
+        .case-study-videos .case-study-video-card video {
+          display: block;
+          width: 100%;
+          height: auto;
+          aspect-ratio: 16 / 9;
+          border-radius: 0;
+          background: var(--ink);
+          object-fit: contain;
+        }
+
+        .case-study-videos .case-study-video-card figcaption {
+          padding: 28px;
+          gap: 18px;
+        }
+
+        .case-study-videos .case-study-video-card blockquote {
+          font-size: clamp(21px, 2vw, 26px);
+          line-height: 1.45;
+          letter-spacing: -0.015em;
+        }
+
+        .case-study-videos .case-study-video-card figcaption > p {
+          font-size: 15px;
+          line-height: 1.6;
+        }
+
+        .case-study-videos .case-study-video-card .pricing-story-button {
+          margin-top: 4px;
+        }
+
+        @media (max-width: 900px) {
+          .case-study-videos .pricing-testimonial-grid {
+            grid-template-columns: 1fr;
+          }
+        }
+
+        @media (max-width: 480px) {
+          .case-study-videos {
+            padding: 64px 20px;
+          }
+
+          .case-study-videos .case-study-video-card figcaption {
+            padding: 22px;
+          }
+
+          .case-study-videos .case-study-video-card blockquote {
+            font-size: 20px;
+          }
         }
 
         /* =========================================
@@ -510,6 +631,87 @@ export default function CaseStudyPage() {
           <h2 className="tagline reveal reveal-2">
             HBS — Driving <em>Growth</em>, <em>Efficiency</em>, and <em>Client Success</em> in Healthcare Billing
           </h2>
+        </section>
+
+        <section className="pricing-testimonials case-study-videos">
+          <div className="pricing-testimonial-heading">
+            <p className="pricing-eyebrow">— VIDEO CASE STUDIES</p>
+            <h2>Hear their stories in their own words</h2>
+          </div>
+
+          <div className="pricing-testimonial-grid">
+            <figure className="case-study-video-card">
+              <video
+                controls
+                controlsList="nodownload"
+                playsInline
+                muted
+                preload="metadata"
+                poster="/pricing/dr-parkin-casestudy-poster.jpg"
+                src="/pricing/Dr_Parkin_casestudy.mp4"
+                aria-label="Dr. Ruth Parkin-Edwin case study"
+                onMouseEnter={(event) => playMutedPreview(event.currentTarget)}
+                onMouseLeave={(event) => resetVideoPreview(event.currentTarget)}
+                onClick={(event) => {
+                  playWithSound(event.currentTarget, event.clientY);
+                }}
+              />
+              <figcaption>
+                <span className="pricing-badge testimonial">
+                  50–60% LESS
+                </span>
+                <blockquote>
+                  “HBS costs approximately 50% or 60% less than the comparable
+                  in-house staffing option we evaluated. The HBS team responds to
+                  claim-related issues within 48 hours.”
+                </blockquote>
+                <p>
+                  <strong>Dr. Ruth Parkin-Edwin, DMD, MS</strong>
+                  <br />
+                  <span>Edwin Dental Specialists</span>
+                </p>
+                <Link href="/case-study/dr-ruth-parkin-edwin" className="pricing-story-button">
+                  Read her full story →
+                </Link>
+              </figcaption>
+            </figure>
+
+            <figure className="case-study-video-card">
+              <video
+                controls
+                controlsList="nodownload"
+                playsInline
+                muted
+                preload="metadata"
+                poster="/pricing/herma-casestudy-poster.jpg"
+                src="/pricing/Herma_casestudy.mp4"
+                aria-label="Herma Thompson case study"
+                onMouseEnter={(event) => playMutedPreview(event.currentTarget)}
+                onMouseLeave={(event) => resetVideoPreview(event.currentTarget)}
+                onClick={(event) => {
+                  playWithSound(event.currentTarget, event.clientY);
+                }}
+              />
+              <figcaption>
+                <span className="pricing-badge blue">
+                  2 YEARS WITH HBS
+                </span>
+                <blockquote>
+                  “My billing is taken care of by professionals who I’m able to reach
+                  out to if I need, and who support me on a daily basis, at a rate
+                  which is just phenomenal.”
+                </blockquote>
+                <p>
+                  <strong>Herma Thompson, PMHNP-BC</strong>
+                  <br />
+                  <span>Psychiatric Nurse Practitioner · Thompson Mental Health</span>
+                </p>
+                <Link href="/case-study/thompson-mental-health" className="pricing-story-button">
+                  Read her full story →
+                </Link>
+              </figcaption>
+            </figure>
+          </div>
         </section>
 
         {/* TESTIMONIALS SECTION */}
