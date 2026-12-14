@@ -647,7 +647,7 @@ export default function CaseStudyPage() {
                 playsInline
                 muted
                 preload="metadata"
-                poster="/pricing/dr-parkin-casestudy-poster.jpg"
+                poster="/pricing/Ruth_fullposter.jpeg"
                 src="/pricing/Dr_Parkin_casestudy.mp4"
                 aria-label="Dr. Ruth Parkin-Edwin case study"
                 onMouseEnter={(event) => playMutedPreview(event.currentTarget)}
@@ -683,7 +683,7 @@ export default function CaseStudyPage() {
                 playsInline
                 muted
                 preload="metadata"
-                poster="/pricing/herma-casestudy-poster.jpg"
+                poster="/pricing/Herma_fullposter.jpeg"
                 src="/pricing/Herma_casestudy.mp4"
                 aria-label="Herma Thompson case study"
                 onMouseEnter={(event) => playMutedPreview(event.currentTarget)}
