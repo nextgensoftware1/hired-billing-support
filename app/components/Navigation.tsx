@@ -2,6 +2,7 @@
 'use client';
 
 import Link from 'next/link';
+import './dental-dropdown.css';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { House, ChevronDown, Search } from "lucide-react";
@@ -79,6 +80,7 @@ function TrustBadgesSection({ onClick }: TrustBadgesSectionProps) {
 export default function Navigation() {
   const router = useRouter();
   const pathname = usePathname();
+  const isDentalRoute = pathname === '/dental' || pathname?.startsWith('/dental/') === true;
   const navRef = useRef<HTMLElement | null>(null);
   const mobileToggleRef = useRef<HTMLButtonElement | null>(null);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
@@ -192,6 +194,36 @@ export default function Navigation() {
   }, []);
 
   const mobileNavigationSections = [
+    {
+      key: 'dental',
+      label: 'Dental',
+      groups: [
+        {
+          id: 'dental-services',
+          title: 'Dental Services',
+          links: [
+            { label: 'All Dental Services', href: '/dental' },
+            { label: 'Insurance Verification', href: '/dental/insurance-verification' },
+            { label: 'Dental Billing & Claims', href: '/dental/billing' },
+            { label: 'AR & Denial Recovery', href: '/dental/ar-denial-management' },
+            { label: 'PPO Fee Schedule Review', href: '/dental/ppo-fee-schedule-review' },
+            { label: 'Calls & Front Desk Support', href: '/dental/front-desk-support' },
+            { label: 'Treatment Plan Follow-Up', href: '/dental/treatment-plan-follow-up' },
+          ],
+        },
+        {
+          id: 'dental-practice-types',
+          title: 'Practice Types',
+          links: [
+            { label: 'Solo & Family Practices', href: '/dental/general-family' },
+            { label: 'Orthodontics', href: '/dental/orthodontics' },
+            { label: 'Oral Surgery & Periodontics', href: '/dental/oral-surgery-periodontics' },
+            { label: 'Multi-location / DSO', href: '/dental/dso' },
+            { label: 'Pediatric Dentistry', href: '/dental/pediatric' },
+          ],
+        },
+      ],
+    },
     {
       key: 'solutions',
       label: 'Solutions',
@@ -405,6 +437,13 @@ export default function Navigation() {
     closeMobileMenu();
   };
 
+  const handleDentalLinkClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
+    event.currentTarget.blur();
+    if (new URL(event.currentTarget.href).pathname === window.location.pathname) {
+      setActiveDropdown(null);
+    }
+  };
+
   // Handle mouse enter for dropdown
   const handleMouseEnter = (dropdownName: string) => {
     if (!isDesktopHoverEnabled() || mobileMenuOpen) {
@@ -559,13 +598,18 @@ export default function Navigation() {
   return (
     <nav className={`top ${scrolled ? 'scrolled' : ''}`} id="nav" ref={navRef}>
       {/* Contact Info Section */}
-      <div className="nav-contact-top" style={{ justifyContent: 'space-between' }}>
+      <div className={`nav-contact-top${isDentalRoute ? ' nav-contact-top--dental' : ''}`} style={{ justifyContent: 'space-between' }}>
         <a href="tel:+16072601528" className="contact-item">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="phone-icon-ringing">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
           </svg>
           <span>+1 607 260 1528</span>
         </a>
+        {isDentalRoute && (
+          <span className="dental-contact-tagline">
+            Billing, insurance and front-desk support for dental practices
+          </span>
+        )}
         <a
           href="mailto:hello@hiredbillingsupport.com"
           className="contact-item"
@@ -656,7 +700,91 @@ export default function Navigation() {
                  that duplicates navigation. Deleted to keep only the canonical links.
                  The `menuItems` array remains in the file but is no longer rendered
                  inside the mobile menu. */}
-              <Link href="/dental" className="nav-plain-link nav-link" onClick={handleLinkClick}>Dental</Link>
+              {/* Dental mega-dropdown: visual system follows the supplied Dental SiteHeader reference. */}
+              <div className={`nav-dropdown dental-reference-dropdown${activeDropdown === 'dental' ? ' active' : ''}`} onMouseEnter={() => handleMouseEnter('dental')} onMouseLeave={handleMouseLeaveDropdown}>
+                {isMobileViewport ? (
+                  <button
+                    type="button"
+                    className="dropdown-toggle nav-link"
+                    onClick={() => toggleDropdown('dental')}
+                    aria-expanded={activeDropdown === 'dental'}
+                  >
+                    Dental <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  </button>
+                ) : (
+                  <Link
+                    href="/dental"
+                    className="dropdown-toggle nav-link"
+                    onClick={handleDentalLinkClick}
+                    aria-expanded={activeDropdown === 'dental'}
+                  >
+                    Dental <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  </Link>
+                )}
+                {(isMobileViewport ? (mobileMenuOpen && activeDropdown === 'dental') : true) && (
+                  <div className={`dental-reference-mega${activeDropdown === 'dental' ? ' active' : ''}`}>
+                    {isMobileViewport ? (
+                      <div className="dental-reference-mobile">
+                        {mobileNavigationSections.find((section) => section.key === 'dental')?.groups.map((group) => {
+                          const subsectionKey = `dental-${group.id}`;
+                          const isGroupOpen = mobileOpenSection === 'dental' && mobileOpenSubsection === subsectionKey;
+                          return (
+                            <div key={group.id} className="dental-reference-mobile-group">
+                              <button
+                                type="button"
+                                className="dental-reference-mobile-trigger"
+                                onClick={() => toggleMobileSubsection('dental', group.id)}
+                                aria-expanded={isGroupOpen}
+                              >
+                                <span>{group.title}</span>
+                                <ChevronDown size={16} />
+                              </button>
+                              <div className={`dental-reference-mobile-links${isGroupOpen ? ' open' : ''}`}>
+                                {group.links.map((link) => (
+                                  <Link key={link.href} href={link.href} onClick={handleLinkClick}>{link.label}</Link>
+                                ))}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="dental-reference-panel">
+                        <div className="dental-reference-column dental-reference-services">
+                          <p className="dental-reference-title">What we take over</p>
+                          <ul className="dental-reference-list">
+                            <li><Link href="/dental/insurance-verification" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>Insurance Verification</strong><span>No more hold time before every visit</span></Link></li>
+                            <li><Link href="/dental/billing" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>Dental Billing &amp; Claims</strong><span>Clean claims, sent the first time</span></Link></li>
+                            <li><Link href="/dental/ar-denial-management" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>AR &amp; Denial Recovery</strong><span>Shrink the 90-day column</span></Link></li>
+                            <li><Link href="/dental/ppo-fee-schedule-review" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>PPO Fee Schedule Review</strong><span>Stop writing off what you're owed</span></Link></li>
+                            <li><Link href="/dental/front-desk-support" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>Calls &amp; Front Desk Support</strong><span>Overflow, lunch, recall, no-shows</span></Link></li>
+                            <li><Link href="/dental/treatment-plan-follow-up" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>Treatment Plan Follow-Up</strong><span>Get unscheduled treatment booked</span></Link></li>
+                          </ul>
+                        </div>
+                        <div className="dental-reference-column dental-reference-types">
+                          <p className="dental-reference-title">Practices like yours</p>
+                          <ul className="dental-reference-list">
+                            <li><Link href="/dental/general-family" className="dental-reference-type" onClick={handleDentalLinkClick}>Solo &amp; Family Practices</Link></li>
+                            <li><Link href="/dental/pediatric" className="dental-reference-type" onClick={handleDentalLinkClick}>Pediatric</Link></li>
+                            <li><Link href="/dental/orthodontics" className="dental-reference-type" onClick={handleDentalLinkClick}>Orthodontics</Link></li>
+                            <li><Link href="/dental/oral-surgery-periodontics" className="dental-reference-type" onClick={handleDentalLinkClick}>Oral Surgery &amp; Periodontics</Link></li>
+                            <li><Link href="/dental/dso" className="dental-reference-type" onClick={handleDentalLinkClick}>Multi-location / DSO</Link></li>
+                          </ul>
+                          <Link href="/dental" className="dental-reference-all" onClick={handleDentalLinkClick}>See the Dental overview →</Link>
+                        </div>
+                        <div className="dental-reference-feature">
+                          <Link href="/dental#dr-ruth" className="dental-reference-video" aria-label="Watch Dr. Ruth's video" onClick={handleDentalLinkClick}>
+                            <span className="dental-reference-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0A1628" /></svg></span>
+                          </Link>
+                          <p>“The support they gave me is priceless.”</p>
+                          <small>Dr. Ruth [Last name], DDS</small>
+                          <Link href="/dental#dr-ruth" className="dental-reference-cta" onClick={handleDentalLinkClick}>Watch her story</Link>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
               <Link href="/medical" className="nav-plain-link nav-link" onClick={handleLinkClick}>Medical</Link>
               <Link href="/pricing" className="nav-plain-link nav-link" onClick={handleLinkClick}>Pricing</Link>
             {/* Solutions Dropdown */}
