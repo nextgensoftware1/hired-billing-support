@@ -120,6 +120,7 @@ nav.top {
 }
 
 nav.top.scrolled {
+  background-color: #fff;
   border-bottom-color: var(--paper-line);
 }
 

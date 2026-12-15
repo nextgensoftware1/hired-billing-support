@@ -13,8 +13,8 @@ export const company = {
 
 /** Calls to action used on every page */
 export const cta = {
-  audit: { label: "Get Free Audit", href: "/free-audit" },
-  hire: { label: "Hire Now", href: "/hire" },
+  audit: { label: "Get Free Audit", href: "/contact" },
+  hire: { label: "Hire Now", href: "/pricing" },
   costComparison: "/pricing#dental",
   ruthVideo: "/dental#dr-ruth",
 };
