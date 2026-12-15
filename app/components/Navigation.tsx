@@ -793,6 +793,7 @@ export default function Navigation() {
                 )}
               </div>
               <Link href="/medical" className="nav-plain-link nav-link" onClick={handleLinkClick}>Medical</Link>
+              <Link href="/practice-growth" className="nav-plain-link nav-link" onClick={handleLinkClick}>Practice Growth</Link>
               <Link href="/pricing" className="nav-plain-link nav-link" onClick={handleLinkClick}>Pricing</Link>
             {/* Solutions Dropdown */}
             <div className={`nav-dropdown${activeDropdown === 'solutions' ? ' active' : ''}`} onMouseEnter={() => handleMouseEnter('solutions')} onMouseLeave={handleMouseLeaveDropdown}>

@@ -57,6 +57,12 @@ body {
     }
 }
 
+@media (min-width: 769px) {
+    .page-wrapper:has(> .pg) {
+        padding-top: 124px;
+    }
+}
+
 ::selection {
     background: var(--ink);
     color: var(--paper);
@@ -7398,6 +7404,44 @@ nav.top.scrolled {
     color:#0A1628;
 }
 
+@media (min-width: 769px) and (max-width: 1439px) {
+  .nav-inner {
+    gap: 12px;
+  }
+
+  .nav-left {
+    padding-right: 0;
+  }
+
+  .nav-right {
+    gap: 8px;
+  }
+
+  .nav-items {
+    gap: 0;
+  }
+
+  .nav-items .nav-link {
+    padding-right: 7px;
+    padding-left: 7px;
+    font-size: 12.5px;
+  }
+
+  .nav-items .nav-plain-link {
+    font-size: 12.5px;
+  }
+
+  .nav-enterprise-link {
+    padding-right: 12px;
+    padding-left: 12px;
+  }
+
+  .nav-cta .btn {
+    padding-right: 20px;
+    padding-left: 20px;
+    font-size: 14px;
+  }
+}
 
 
 
@@ -10181,3 +10225,7 @@ nav.top.scrolled {
     font-size: clamp(38px, 10vw, 54px);
   }
 }
+
+
+
+
