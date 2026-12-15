@@ -227,4 +227,25 @@
   }
   .dental-reference-types { padding-left: 0; border-left: 0; }
   .dental-reference-feature { display: none; }
+
+  .nav-dropdown.dental-reference-dropdown,
+  .dental-reference-mega,
+  .dental-reference-mobile,
+  .dental-reference-mobile-group {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+  }
+  .dental-reference-mobile-trigger {
+    min-height: 44px;
+    padding: 12px 10px;
+    box-sizing: border-box;
+  }
+  .dental-reference-mobile-links { padding: 0 10px 12px; }
+  .dental-reference-mobile-links a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
 }

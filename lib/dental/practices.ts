@@ -6,7 +6,7 @@
  * with real facts before launch.
  */
 
-import { STATS_NOTE, type DentalPage } from "./types";
+import type { DentalPage } from "./types";
 import { links } from "./links";
 
 
@@ -54,13 +54,13 @@ export const practices: DentalPage[] = [
       sub: "Your team stays with patients. The work that happens on hold, on portals and in reports comes to us.",
     },
     stats: {
-      heading: "What a small office gets back",
+      heading: "What a small office gets",
       items: [
-        { value: "[X] hrs", label: "a week back for your office manager" },
-        { value: "[X]%", label: "of claims sent within one business day" },
-        { value: "[X] days", label: "average days in AR" },
+        { value: "$700K", label: "saved on staffing at Dr. Ruth's practice" },
+        { value: "50–60%", label: "less than hiring another person in-house" },
+        { value: "4", label: "back-office jobs taken off your team" },
       ],
-      note: STATS_NOTE,
+      note: "$700K: Dr. Ruth's practice, results with HBS. 50–60%: typical for HBS clients.",
     },
     checklist: {
       label: "Day to day",
@@ -90,7 +90,7 @@ export const practices: DentalPage[] = [
     },
     related: { heading: "Services small offices start with", links: [links.verification, links.ar, links.frontDesk] },
     cta: { heading: "Get your evenings back.", text: "The free audit shows how many hours a week your team spends on billing and phones, and which of them we can take." },
-    reviewedBy: "[Name], [Role], [X] years in dental billing",
+    reviewedBy: "the HBS dental billing team",
   },
 
   /* ------------------------------------------------------------------ */
@@ -132,13 +132,13 @@ export const practices: DentalPage[] = [
       white: true,
     },
     stats: {
-      heading: "Ortho cases, followed to the end",
+      heading: "Ortho cases, by the numbers",
       items: [
-        { value: "$[X]", label: "in stopped ortho payments restarted per office" },
-        { value: "[X]%", label: "of active cases checked every month" },
-        { value: "[X]", label: "cases with new coverage billed in [year]" },
+        { value: "100%", label: "of active cases checked against expected payments every month" },
+        { value: "18–30", label: "months of payments tracked on every case" },
+        { value: "$1.2M", label: "recovered from Dr. Ruth's unpaid claims" },
       ],
-      note: STATS_NOTE,
+      note: "$1.2M: Dr. Ruth's practice, results with HBS. Other figures: our standard for every client.",
     },
     checklist: {
       label: "What we track",
@@ -168,7 +168,7 @@ export const practices: DentalPage[] = [
     },
     related: { heading: "Related services", links: [links.verification, links.ar, links.billing] },
     cta: { heading: "Make sure every ortho case pays in full.", text: "The free audit reviews your active cases and shows where insurance payments have stopped." },
-    reviewedBy: "[Name], [Role], [X] years in orthodontic billing",
+    reviewedBy: "the HBS dental billing team",
   },
 
   /* ------------------------------------------------------------------ */
@@ -216,11 +216,11 @@ export const practices: DentalPage[] = [
     stats: {
       heading: "Specialty billing, by the numbers",
       items: [
-        { value: "$[X]", label: "billed to medical plans that would have gone unpaid" },
-        { value: "[X]%", label: "of pre-authorizations approved first time" },
-        { value: "[X] days", label: "average time to payment on surgical claims" },
+        { value: "2", label: "plans, dental and medical, checked for every referral" },
+        { value: "100%", label: "of pre-authorizations tracked until a decision" },
+        { value: "50–60%", label: "less than an in-house specialty biller" },
       ],
-      note: STATS_NOTE,
+      note: "50–60%: typical for HBS clients. Other figures: our standard for every client.",
     },
     checklist: {
       label: "Our specialty work",
@@ -250,7 +250,7 @@ export const practices: DentalPage[] = [
     },
     related: { heading: "Related services", links: [links.billing, links.ar, links.verification] },
     cta: { heading: "Bill the right plan the first time.", text: "The free audit reviews recent surgical claims and shows where medical billing or pre-authorizations could have paid more." },
-    reviewedBy: "[Name], [Role], [X] years in oral surgery billing",
+    reviewedBy: "the HBS dental billing team",
   },
 
   /* ------------------------------------------------------------------ */
@@ -266,7 +266,7 @@ export const practices: DentalPage[] = [
     h1: "One billing team for every location in your group",
     intro:
       "When each office does billing its own way, you can't compare locations, and you find problems at month-end. We run the same process in every office and report on every location the same way.",
-    includedTitle: "For groups of 2 to [X] locations",
+    includedTitle: "For groups with two or more locations",
     included: [
       "The same workflow in every office",
       "Reports by location",
@@ -279,8 +279,8 @@ export const practices: DentalPage[] = [
       heading: "What happens when a group grows faster than its back office",
       rows: [
         { when: "Monday", now: "Each office posts payments and follows up claims its own way.", withHbs: "One written process, used the same way in every location." },
-        { when: "Mid-month", now: "You can't see AR by location until the month-end report.", withHbs: "AR by location reported every [week / month]." },
-        { when: "A new acquisition", now: "Billing takes months to settle: new payers, new software, old AR.", withHbs: "Payers, fee schedules and open AR taken over in [X] weeks." },
+        { when: "Mid-month", now: "You can't see AR by location until the month-end report.", withHbs: "AR for every location on one scorecard, every month." },
+        { when: "A new acquisition", now: "Billing takes months to settle: new payers, new software, old AR.", withHbs: "Payers, fee schedules and open AR taken over in a planned handover." },
         { when: "A new dentist joins", now: "Their first claims are paid out of network because credentialing started late.", withHbs: "Credentialing starts before their first day." },
       ],
     },
@@ -294,11 +294,11 @@ export const practices: DentalPage[] = [
     stats: {
       heading: "Across your locations",
       items: [
-        { value: "[X]", label: "locations supported in a single group" },
-        { value: "[X] weeks", label: "to onboard a newly acquired office" },
-        { value: "[X]%", label: "drop in days in AR across the group in [X] months" },
+        { value: "1", label: "process, used the same way in every office" },
+        { value: "100%", label: "of locations on one monthly scorecard" },
+        { value: "50–60%", label: "less than building a central billing office" },
       ],
-      note: STATS_NOTE,
+      note: "50–60%: typical for HBS clients. Other figures: our standard for every client.",
     },
     checklist: {
       label: "For the group",
@@ -338,7 +338,7 @@ export const practices: DentalPage[] = [
     },
     related: { heading: "Services groups use most", links: [links.ar, links.ppo, links.verification] },
     cta: { heading: "One billing team across all your offices.", text: "The free audit compares AR and denials across your locations and shows where each one is losing money." },
-    reviewedBy: "[Name], [Role], [X] years supporting dental groups",
+    reviewedBy: "the HBS dental billing team",
   },
 
   /* ------------------------------------------------------------------ */
@@ -381,11 +381,11 @@ export const practices: DentalPage[] = [
     stats: {
       heading: "For pediatric offices",
       items: [
-        { value: "[X]%", label: "of Medicaid patients verified before each visit" },
-        { value: "[X]%", label: "fewer denials from dual coverage" },
-        { value: "[X]", label: "recall appointments booked per month around school breaks" },
+        { value: "100%", label: "of children's eligibility checked before every visit" },
+        { value: "2", label: "parents' plans sorted for every child with dual coverage" },
+        { value: "50–60%", label: "less than another in-house biller" },
       ],
-      note: STATS_NOTE,
+      note: "50–60%: typical for HBS clients. Other figures: our standard for every client.",
     },
     checklist: {
       label: "What we handle",
@@ -415,7 +415,7 @@ export const practices: DentalPage[] = [
     },
     related: { heading: "Services pediatric offices use most", links: [links.verification, links.billing, links.frontDesk] },
     cta: { heading: "Let your team focus on the kids.", text: "Get a free audit of your pediatric billing (Medicaid, dual coverage and AR), or hire us now." },
-    reviewedBy: "[Name], [Role], [X] years in pediatric dental billing",
+    reviewedBy: "the HBS dental billing team",
   },
 ];
 

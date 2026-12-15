@@ -1,4 +1,4 @@
-import { STATS_NOTE, type DentalPage } from "./types";
+import type { DentalPage } from "./types";
 import { links } from "./links";
 
 /** The six dental service pages. Each has its own opening, centrepiece and closing. */
@@ -36,7 +36,7 @@ export const services: DentalPage[] = [
         { when: "Monday, 7:50 am", now: "The first patient arrives. Nobody checked their benefits, so the front desk calls the payer while the patient waits in the lobby.", withHbs: "Verified last Thursday. Maximum, frequencies and clauses are already in the chart." },
         { when: "During the visit", now: "The hygienist takes bitewings. The plan covers one set a year, and they were taken in June at another office.", withHbs: "Frequency history was checked by phone, so the chart says bitewings aren't due until June." },
         { when: "At checkout", now: "The crown estimate is wrong because of a downgrade nobody saw. The patient is upset at the front desk.", withHbs: "Downgrades and missing-tooth clauses are flagged before the visit, so the estimate is right." },
-        { when: "Same-day emergency", now: "A patient in pain is squeezed in and treated with no verification at all.", withHbs: "Same-day add-ons are verified within [X] hours of booking." },
+        { when: "Same-day emergency", now: "A patient in pain is squeezed in and treated with no verification at all.", withHbs: "Same-day add-ons are verified as soon as they're booked." },
       ],
     },
     centrepiece: {
@@ -45,13 +45,13 @@ export const services: DentalPage[] = [
       heading: "This is what your team sees in the patient's chart",
     },
     stats: {
-      heading: "What changes at the front desk",
+      heading: "Verification, by the numbers",
       items: [
-        { value: "[X] hrs", label: "a week of hold time taken off your front desk" },
-        { value: "[X]%", label: "of patients verified before they arrive" },
-        { value: "[X]%", label: "fewer surprise balances at checkout" },
+        { value: "100%", label: "of patients on your schedule verified before they arrive" },
+        { value: "2–3 days", label: "ahead of each appointment, so problems surface early" },
+        { value: "8", label: "benefit details checked for every patient" },
       ],
-      note: STATS_NOTE,
+      note: "Our standard for every HBS dental client.",
     },
     checklist: {
       label: "Every check, every time",
@@ -79,7 +79,7 @@ export const services: DentalPage[] = [
     },
     related: { heading: "Often paired with verification", links: [links.billing, links.treatment, links.frontDesk] },
     cta: { heading: "Hand us tomorrow's schedule.", text: "Get a free audit of how much time your team spends on verification, or hire us now and we'll start with next week's patients." },
-    reviewedBy: "[Name], [Role], [X] years in dental insurance verification",
+    reviewedBy: "the HBS insurance verification team",
   },
 
   /* ------------------------------------------------------------------ */
@@ -109,7 +109,7 @@ export const services: DentalPage[] = [
       rows: [
         { when: "End of the day", now: "Claims wait until someone has a quiet afternoon, usually Friday. Payment waits too.", withHbs: "Every completed procedure is checked, and claims go out the next business day." },
         { when: "Crown claim", now: "Sent without the pre-op X-ray. It comes back denied three weeks later.", withHbs: "Attachments are checked against each procedure before the claim is sent." },
-        { when: "EOB arrives", now: "The paper EOB goes in a tray. The ledger stays wrong for weeks.", withHbs: "ERAs and EOBs are posted within [X] days, with adjustments recorded correctly." },
+        { when: "EOB arrives", now: "The paper EOB goes in a tray. The ledger stays wrong for weeks.", withHbs: "ERAs and EOBs are posted as they come in, with adjustments recorded correctly." },
         { when: "Patient statement", now: "A patient is billed for a balance insurance already paid, and calls upset.", withHbs: "Statements go out only after insurance has paid and the ledger is right." },
       ],
     },
@@ -122,11 +122,11 @@ export const services: DentalPage[] = [
     stats: {
       heading: "Claims, by the numbers",
       items: [
-        { value: "[X]%", label: "clean claim rate on first submission" },
-        { value: "[X] days", label: "average time from treatment to payment" },
-        { value: "[X] hrs", label: "from completed procedure to claim sent" },
+        { value: "24 hrs", label: "or less from completed procedure to claim sent, on business days" },
+        { value: "100%", label: "of claims checked for X-rays, narratives and codes before sending" },
+        { value: "2×", label: "checks on every claim: AI first, then a person" },
       ],
-      note: STATS_NOTE,
+      note: "Our standard for every HBS dental client.",
     },
     checklist: {
       label: "Our daily work",
@@ -154,7 +154,7 @@ export const services: DentalPage[] = [
     },
     related: { heading: "Keep the money moving", links: [links.ar, links.verification, links.ppo] },
     cta: { heading: "See what's holding your claims back.", text: "Our free audit looks at your last 90 days of claims and shows where denials and delays are coming from." },
-    reviewedBy: "[Name], [Role], [X] years in dental billing",
+    reviewedBy: "the HBS dental billing team",
   },
 
   /* ------------------------------------------------------------------ */
@@ -195,13 +195,13 @@ export const services: DentalPage[] = [
       white: true,
     },
     stats: {
-      heading: "What AR recovery looks like",
+      heading: "AR recovery, by the numbers",
       items: [
-        { value: "$[X]", label: "recovered from old AR for dental clients in [year]" },
-        { value: "[X]%", label: "drop in claims over 90 days within [X] months" },
-        { value: "[X] days", label: "average days in AR after six months with us" },
+        { value: "$1.2M", label: "recovered from Dr. Ruth's unpaid claims" },
+        { value: "100%", label: "of open claims tracked against each payer's filing deadline" },
+        { value: "4", label: "aging columns worked, oldest and largest first" },
       ],
-      note: STATS_NOTE,
+      note: "$1.2M: Dr. Ruth's practice, results with HBS. Other figures: our standard for every client.",
     },
     checklist: {
       label: "Recovery work",
@@ -238,7 +238,7 @@ export const services: DentalPage[] = [
     },
     related: { heading: "Stop AR from building up again", links: [links.billing, links.ppo, links.verification] },
     cta: { heading: "Find out what's still recoverable.", text: "Send us your aging report. The free audit shows which claims are worth working and roughly what they add up to." },
-    reviewedBy: "[Name], [Role], [X] years in dental AR",
+    reviewedBy: "the HBS AR recovery team",
   },
 
   /* ------------------------------------------------------------------ */
@@ -279,13 +279,13 @@ export const services: DentalPage[] = [
       white: true,
     },
     stats: {
-      heading: "What a PPO review finds",
+      heading: "The PPO review, by the numbers",
       items: [
-        { value: "$[X]", label: "in underpayments found per office in the first review" },
-        { value: "[X]", label: "outdated fee schedules corrected, on average" },
-        { value: "[X]%", label: "of underpayment appeals paid" },
+        { value: "100%", label: "of EOB lines compared with your contracted fee" },
+        { value: "8", label: "checks for every PPO plan you're in" },
+        { value: "$43.50", label: "the kind of underpayment we catch on a single crown" },
       ],
-      note: STATS_NOTE,
+      note: "$43.50 is an example. Other figures: our standard for every client.",
     },
     checklist: {
       label: "The review",
@@ -313,7 +313,7 @@ export const services: DentalPage[] = [
     },
     related: { heading: "Related to PPO revenue", links: [links.ar, links.billing, links.verification] },
     cta: { heading: "Find out what your PPOs really pay you.", text: "The free audit compares a sample of your EOBs with your contracted fees and shows where payments fall short." },
-    reviewedBy: "[Name], [Role], [X] years in dental PPO billing",
+    reviewedBy: "the HBS PPO review team",
   },
 
   /* ------------------------------------------------------------------ */
@@ -353,13 +353,13 @@ export const services: DentalPage[] = [
       heading: "One Tuesday, handled",
     },
     stats: {
-      heading: "Calls answered, chairs filled",
+      heading: "Calls, by the numbers",
       items: [
-        { value: "[X]%", label: "of overflow and lunch calls answered" },
-        { value: "[X]", label: "new patients booked per office each month" },
-        { value: "[X]", label: "recall appointments booked per office each month" },
+        { value: "+30%", label: "more patients at Dr. Ruth's practice" },
+        { value: "100%", label: "of calls answered by a person, never a bot" },
+        { value: "8", label: "kinds of calls we handle, from overflow to balances" },
       ],
-      note: STATS_NOTE,
+      note: "+30%: Dr. Ruth's practice, results with HBS. Other figures: our standard for every client.",
     },
     checklist: {
       label: "Inbound and outbound",
@@ -399,7 +399,7 @@ export const services: DentalPage[] = [
     },
     related: { heading: "More help for your front desk", links: [links.treatment, links.verification, links.billing] },
     cta: { heading: "Stop sending new patients to voicemail.", text: "The free audit looks at your missed calls and overdue recall list. Or hire us now and we'll start covering lunch next week." },
-    reviewedBy: "[Name], [Role], [X] years in dental front office",
+    reviewedBy: "the HBS front desk team",
   },
 
   /* ------------------------------------------------------------------ */
@@ -445,13 +445,13 @@ export const services: DentalPage[] = [
       white: true,
     },
     stats: {
-      heading: "Plans on paper, turned into appointments",
+      heading: "Follow-up, by the numbers",
       items: [
-        { value: "$[X]", label: "of unscheduled treatment booked per office each month" },
-        { value: "[X]%", label: "of contacted patients scheduled within 30 days" },
-        { value: "[X]", label: "patients reached per office each week" },
+        { value: "100%", label: "of unscheduled treatment reviewed every business day" },
+        { value: "4", label: "calls and texts over 30 days, on a schedule you approve" },
+        { value: "30 days", label: "of follow-up before a plan is marked undecided" },
       ],
-      note: STATS_NOTE,
+      note: "Our standard for every HBS dental client.",
     },
     checklist: {
       label: "Behind the calls",
@@ -479,6 +479,6 @@ export const services: DentalPage[] = [
     },
     related: { heading: "Works well with", links: [links.frontDesk, links.verification, links.billing] },
     cta: { heading: "Turn plans on paper into booked appointments.", text: "The free audit counts the unscheduled treatment sitting in your software right now." },
-    reviewedBy: "[Name], [Role], [X] years in dental patient coordination",
+    reviewedBy: "the HBS patient follow-up team",
   },
 ];

@@ -1,7 +1,7 @@
 /**
  * Dental practice software (PMS / EHR) HBS works in.
  *
- * LOGOS: put each vendor's official logo file in /public/assets/dental/<slug>.svg
+ * LOGOS: put each vendor's official logo file in /public/logos/<slug>.svg
  * (or .png). Get it from the vendor's press or partner kit, and check their
  * trademark guidelines: say "works with", not "partner", unless you are a
  * certified partner. Until a file exists, the product name shows as text.

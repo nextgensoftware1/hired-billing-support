@@ -268,7 +268,7 @@ export function Faq({ heading, items }: { heading: string; items: Item[] }) {
   );
 }
 
-export function Related({ heading, links, reviewedBy }: { heading: string; links: { name: string; href: string }[]; reviewedBy: string }) {
+export function Related({ heading, links }: { heading: string; links: { name: string; href: string }[] }) {
   return (
     <section className="section--sm">
       <div className="wrap">
@@ -281,7 +281,6 @@ export function Related({ heading, links, reviewedBy }: { heading: string; links
             </Link>
           ))}
         </div>
-        <p className="reviewed" style={{ marginTop: 28 }}>Reviewed by {reviewedBy}</p>
       </div>
     </section>
   );

@@ -162,7 +162,7 @@ export default async function DentalSubPage({ params }: Props) {
         heading={p.faq.heading}
         groups={[{ name: x.faqFirstGroup, items: p.faq.items }, ...x.faqMore]}
       />
-      <Related heading={p.related.heading} links={p.related.links} reviewedBy={p.reviewedBy} />
+      <Related heading={p.related.heading} links={p.related.links} />
       <Close {...p.cta} />
     </div>
   );
