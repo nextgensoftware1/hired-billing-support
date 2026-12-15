@@ -5,7 +5,7 @@ import Link from 'next/link';
 import './dental-dropdown.css';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { House, ChevronDown, Search } from "lucide-react";
+import { House, ChevronDown, Search, Lock } from "lucide-react";
 
 const phoneRingingStyles = `
   @keyframes phoneRinging {
@@ -81,6 +81,7 @@ export default function Navigation() {
   const router = useRouter();
   const pathname = usePathname();
   const isDentalRoute = pathname === '/dental' || pathname?.startsWith('/dental/') === true;
+  const isHomeRoute = pathname === '/';
   const navRef = useRef<HTMLElement | null>(null);
   const mobileToggleRef = useRef<HTMLButtonElement | null>(null);
   const mobileMenuRef = useRef<HTMLDivElement | null>(null);
@@ -598,7 +599,7 @@ export default function Navigation() {
   return (
     <nav className={`top ${scrolled ? 'scrolled' : ''}`} id="nav" ref={navRef}>
       {/* Contact Info Section */}
-      <div className={`nav-contact-top${isDentalRoute ? ' nav-contact-top--dental' : ''}`} style={{ justifyContent: 'space-between' }}>
+      <div className={`nav-contact-top${isDentalRoute ? ' nav-contact-top--dental' : ''}${isHomeRoute ? ' nav-contact-top--home' : ''}`} style={{ justifyContent: 'space-between' }}>
         <a href="tel:+16072601528" className="contact-item">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="phone-icon-ringing">
             <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
@@ -608,6 +609,12 @@ export default function Navigation() {
         {isDentalRoute && (
           <span className="dental-contact-tagline">
             Billing, insurance and front-desk support for dental practices
+          </span>
+        )}
+        {isHomeRoute && (
+          <span className="home-contact-tagline">
+            <Lock size={16} aria-hidden="true" />
+            <span>HIPAA Compliant · SOC 2 Aligned</span>
           </span>
         )}
         <a

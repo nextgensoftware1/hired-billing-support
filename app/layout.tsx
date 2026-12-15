@@ -14,6 +14,7 @@ import './globals.css';
 import './accessibility.css'; // readability layer — must stay after globals.css
 import HBSChatbot from "./components/HBSChatbot";
 import AttributionCapture from './components/AttributionCapture';
+import Intro from '@/components/homepage/Intro';
 
 // Load fonts with display: 'swap' to prevent FOIT
 const fraunces = Fraunces({
@@ -142,6 +143,7 @@ export default async function RootLayout({
         <CanonicalTags />
         <ScrollToTop />
         <Navigation />
+        <div className="home-page"><Intro /></div>
         <main className="page-wrapper">
           {children}
           <ScrollAnimations />
