@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { validateConsultation, normalizeUsPhone } from '../../lib/practice-growth/validation.ts';
+import { validateConsultation, normalizeUsPhone } from '../../lib/practice-growth/validation';
 
 const ok = { full_name: 'Jane Doe', business_name: 'Acme Home Care', email: 'jane@acme.com', phone: '(845) 555-0134', organization_type: 'Home care agency', state: 'Texas', services: ['intake_scheduling'], contact_consent: true };
 

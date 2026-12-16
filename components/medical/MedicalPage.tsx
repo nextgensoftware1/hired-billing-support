@@ -132,7 +132,11 @@ export default function MedicalPage({ slug }: { slug: string }) {
             </div>
             <div className="mx-hero__inc">
               <h2>{p.includedTitle}</h2>
-              <ul>{p.included.map((i) => <li key={i}>{i}</li>)}</ul>
+             <ul>
+  {p.included.map((item: string) => (
+    <li key={item}>{item}</li>
+  ))}
+</ul>
             </div>
           </div>
           <div className="mx-hero__tool">{Instrument ? <Instrument /> : null}</div>
