@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -20,7 +20,7 @@ export const page: DentalPage = {
   "eyebrow": "For psychiatry & behavioral health",
   "h1": "Behavioral health billing that respects the session, and the clock",
   "intro": "Mental health claims are paid on minutes, add-on codes and telehealth rules that change by payer. A 52-minute session billed as 53 is a denial; an E/M billed without its add-on is lost money. We know where the lines are.",
-  "includedTitle": "What we handle for you",
+  "includedTitle": "Built around the 50-minute hour",
   "included": [
     "Psychotherapy and E/M add-on coding",
     "Telehealth place of service and modifiers",
@@ -138,8 +138,8 @@ export const page: DentalPage = {
     "note": "Results HBS reports across its medical clients. Other figures: our standard for every client."
   },
   "checklist": {
-    "label": "Day to day",
-    "heading": "What we handle for behavioral health practices",
+    "label": "Session to payment",
+    "heading": "From intake to the last session of the year",
     "items": [
       {
         "title": "Session coding",
@@ -197,7 +197,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Services behavioral health practices use most",
+    "heading": "Where behavioral health practices start",
     "links": [
       {
         "name": "Medical Billing & RCM",

@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -20,7 +20,7 @@ export const page: DentalPage = {
   "eyebrow": "For cardiology practices",
   "h1": "Cardiology billing that knows which half of the test you did",
   "intro": "Cardiology billing splits most tests in two: the technical part and the reading. Bill the whole test when you only read it, or read it in the office without billing the technical part, and the claim is wrong either way. We sort it by site, test and payer.",
-  "includedTitle": "Built for cardiology",
+  "includedTitle": "Office, hospital and remote",
   "included": [
     "Professional and technical components",
     "Echo, stress tests, ECG and monitoring",
@@ -113,8 +113,8 @@ export const page: DentalPage = {
     "note": "Results HBS reports across its medical clients. Other figures: our standard for every client."
   },
   "checklist": {
-    "label": "For cardiology practices",
-    "heading": "What we take off your team",
+    "label": "Both halves of every test",
+    "heading": "Reads, tests and devices, all accounted for",
     "items": [
       {
         "title": "Component billing",
@@ -172,7 +172,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Services cardiology practices use most",
+    "heading": "Cardiology teams also use",
     "links": [
       {
         "name": "Prior Authorization & Eligibility",

@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -20,7 +20,7 @@ export const page: DentalPage = {
   "eyebrow": "For FQHCs & community health centers",
   "h1": "FQHC billing has its own rules. Most billing companies don't know them.",
   "intro": "Health centers are paid by encounter, not by line item. Medicaid managed care plans may owe you a wraparound payment. Sliding fee discounts need proof. Generic billing gets these wrong, and every mistake is money that should have gone to patient care.",
-  "includedTitle": "Built for health centers",
+  "includedTitle": "For every payer a health center sees",
   "included": [
     "PPS encounter billing",
     "Medicaid managed care and wraparound",
@@ -139,8 +139,8 @@ export const page: DentalPage = {
     "note": "Results HBS reports across its medical clients. Other figures: our standard for every client."
   },
   "checklist": {
-    "label": "For health centers",
-    "heading": "What we take off your team",
+    "label": "Health center billing",
+    "heading": "Encounters, wraparound and the reports after",
     "items": [
       {
         "title": "Encounter billing",
@@ -198,7 +198,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Services health centers use most",
+    "heading": "Health centers also ask about",
     "links": [
       {
         "name": "Medical Billing & RCM",

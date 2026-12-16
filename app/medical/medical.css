@@ -1,3 +1,6 @@
+@import "../../components/medical/medical.css";
+
+/* Preserved HBS medical-hub styling from the original site. */
 .medical-page {
   /* Brand tokens (from the HBS design system) */
   --ink: #0a1628;          /* deep navy: headings, body text */

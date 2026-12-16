@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -121,8 +121,8 @@ export const page: DentalPage = {
     "note": "Typical timelines from HBS launch projects. Payer processing times vary."
   },
   "checklist": {
-    "label": "Launch support",
-    "heading": "What we set up for you",
+    "label": "Before and after opening",
+    "heading": "Set up once, set up right",
     "items": [
       {
         "title": "Credentialing",
@@ -197,7 +197,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Services new practices use first",
+    "heading": "What comes after opening",
     "links": [
       {
         "name": "Credentialing & Payer Enrollment",

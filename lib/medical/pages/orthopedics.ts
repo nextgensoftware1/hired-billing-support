@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -20,7 +20,7 @@ export const page: DentalPage = {
   "eyebrow": "For orthopedic practices",
   "h1": "Orthopedic billing that knows where every global period ends",
   "intro": "Orthopedics lives on surgical global periods, modifiers and injections, plus workers' comp and auto claims that follow their own rules. Miss a modifier inside a global period and the visit isn't paid. We track every surgery from the decision to the last follow-up.",
-  "includedTitle": "Built for orthopedics",
+  "includedTitle": "From the OR to the last follow-up",
   "included": [
     "Surgical global period tracking",
     "Modifiers 24, 25, 57, 58, 78, 79",
@@ -116,8 +116,8 @@ export const page: DentalPage = {
     "note": "Results HBS reports across its medical clients. Other figures: our standard for every client."
   },
   "checklist": {
-    "label": "For ortho practices",
-    "heading": "What we take off your team",
+    "label": "Surgery season, every season",
+    "heading": "Every procedure, every follow-up, every carrier",
     "items": [
       {
         "title": "Surgical coding",
@@ -175,7 +175,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Services ortho practices use most",
+    "heading": "Pairs well with ortho billing",
     "links": [
       {
         "name": "Prior Authorization & Eligibility",

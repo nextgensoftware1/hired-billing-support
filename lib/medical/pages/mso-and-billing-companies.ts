@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -111,7 +111,7 @@ export const page: DentalPage = {
     "note": "Figures HBS reports from its work with MSOs and billing companies."
   },
   "checklist": {
-    "label": "What we can take",
+    "label": "Inside your operation",
     "heading": "Work we do inside your operation",
     "items": [
       {
@@ -170,7 +170,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Work billing companies send us most",
+    "heading": "Queues billing companies hand us most",
     "links": [
       {
         "name": "AR & Denial Management",

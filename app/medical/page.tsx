@@ -1,16 +1,16 @@
 // Medical main page: https://hiredbillingsupport.com/medical
 // Words on this page: lib/medical/medical-main-page.ts
+import HermaVideo from "@/components/medical/HermaVideo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { medicalHub as hub } from "@/lib/medical/medical-main-page";
-import { company, cta, SITE_URL } from "@/lib/dental/site";
-import { medicalOrganizations, medicalPracticeTypes, medicalSpecialties } from "@/lib/medical/navigation";
-import { medicalSoftware } from "@/lib/medical/software";
-import HeroBoard from "@/components/dental/hub/MedicalHeroBoard";
-import DayTabs from "@/components/dental/hub/DayTabs";
-import MedicalBento from "@/components/medical/MedicalBento";
-import SavingsCalculator from "@/components/dental/hub/SavingsCalculator";
-import { AiTable, Close, FaqGroups } from "@/components/dental/blocks";
+import { company, cta, medicalOrganizations, medicalPracticeTypes, medicalSpecialties, SITE_URL } from "@/lib/site";
+import { medicalSoftware } from "@/lib/software";
+import HeroBoard from "@/components/hub/HeroBoard";
+import DayTabs from "@/components/hub/DayTabs";
+import MedicalBento from "@/components/hub/MedicalBento";
+import SavingsCalculator from "@/components/hub/SavingsCalculator";
+import { AiTable, Close, FaqGroups } from "@/components/blocks";
 import MedicalSoftwareStrip from "@/components/medical/MedicalSoftwareStrip";
 
 export const metadata: Metadata = {
@@ -123,6 +123,8 @@ export default function MedicalHub() {
       <AiTable heading={hub.ai.heading} intro={hub.ai.intro} rows={hub.ai.rows} privacy={hub.ai.privacy} />
 
       {/* 6. Client voices */}
+      <HermaVideo intro="A psychiatric nurse practitioner who works with HBS, in her own words." />
+
       <section id="stories" className="hub-voices" aria-labelledby="voices-heading">
         <div className="wrap">
           <h2 id="voices-heading">In their words</h2>

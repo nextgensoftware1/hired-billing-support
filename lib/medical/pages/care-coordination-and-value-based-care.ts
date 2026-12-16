@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -20,7 +20,7 @@ export const page: DentalPage = {
   "eyebrow": "For care coordination & value-based care teams",
   "h1": "Care coordination only works when nobody falls through the gaps",
   "intro": "A coordinator with 45 members can't track every referral, authorization and follow-up call by hand. Something gets missed, and in value-based care a missed follow-up costs twice: once in the patient's health, once in your quality scores. We take the tracking and outreach so your coordinators can coordinate.",
-  "includedTitle": "What we take on",
+  "includedTitle": "The tracking behind good care",
   "included": [
     "Member outreach and reminders",
     "Referral tracking to completion",
@@ -115,8 +115,8 @@ export const page: DentalPage = {
     "note": "Our standard for every HBS medical client."
   },
   "checklist": {
-    "label": "For care teams",
-    "heading": "What we handle for your coordinators",
+    "label": "Behind your coordinators",
+    "heading": "The follow-up nobody has time for",
     "items": [
       {
         "title": "Outreach",
@@ -174,7 +174,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Services care teams use most",
+    "heading": "Care teams also use",
     "links": [
       {
         "name": "Prior Authorization & Eligibility",

@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -20,7 +20,7 @@ export const page: DentalPage = {
   "eyebrow": "For neurology practices",
   "h1": "Neurology billing, down to the last nerve and the last unit",
   "intro": "Neurology tests are billed by the number of nerves studied, the hours of EEG recorded and the units of drug injected. Each detail has a rule, and each rule is a place for a claim to fail. We code from the report, count everything, and get the authorizations approved first.",
-  "includedTitle": "Built for neurology",
+  "includedTitle": "Counted from the report",
   "included": [
     "EEG, including long-term monitoring",
     "EMG and nerve conduction studies",
@@ -132,8 +132,8 @@ export const page: DentalPage = {
     "note": "Results HBS reports across its medical clients. Other figures: our standard for every client."
   },
   "checklist": {
-    "label": "For neurology practices",
-    "heading": "What we take off your team",
+    "label": "Tests, drugs and approvals",
+    "heading": "Studies counted, drugs billed, approvals in hand",
     "items": [
       {
         "title": "Diagnostic testing",
@@ -191,7 +191,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Services neurology practices use most",
+    "heading": "Neurology practices also lean on",
     "links": [
       {
         "name": "Prior Authorization & Eligibility",

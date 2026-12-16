@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -20,7 +20,7 @@ export const page: DentalPage = {
   "eyebrow": "For OB/GYN practices",
   "h1": "OB/GYN billing for a pregnancy that lasts longer than an insurance plan",
   "intro": "A pregnancy is billed as one global package, paid after delivery. But patients change insurance, transfer care, or deliver somewhere else. When that happens, the global has to be split, and most practices lose money in the gaps. We track every pregnancy from the first visit.",
-  "includedTitle": "Built for OB/GYN",
+  "includedTitle": "For the pregnancy and everything around it",
   "included": [
     "Global maternity billing",
     "Split billing when care or insurance changes",
@@ -116,8 +116,8 @@ export const page: DentalPage = {
     "note": "Results HBS reports across its medical clients. Other figures: our standard for every client."
   },
   "checklist": {
-    "label": "For OB/GYN practices",
-    "heading": "What we take off your team",
+    "label": "From first visit to postpartum",
+    "heading": "Nine months, billed in full",
     "items": [
       {
         "title": "Pregnancy tracking",
@@ -175,7 +175,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Services OB/GYN practices use most",
+    "heading": "Also useful for women's health practices",
     "links": [
       {
         "name": "Medical Billing & RCM",

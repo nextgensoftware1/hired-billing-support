@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -20,7 +20,7 @@ export const page: DentalPage = {
   "eyebrow": "For endocrinology practices",
   "h1": "Endocrinology billing for the paperwork between visits",
   "intro": "Endocrinology has plenty of billable work outside the visit itself: CGM data reviews, diabetes education, thyroid biopsies. It also has a steady stream of prior authorizations for medications and devices. We make sure the work is billed and the authorizations don't hold up treatment.",
-  "includedTitle": "Built for endocrinology",
+  "includedTitle": "The work between visits",
   "included": [
     "CGM placement and data interpretation",
     "Thyroid ultrasound and fine-needle aspiration",
@@ -137,8 +137,8 @@ export const page: DentalPage = {
     "note": "Results HBS reports across its medical clients. Other figures: our standard for every client."
   },
   "checklist": {
-    "label": "For endocrinology practices",
-    "heading": "What we take off your team",
+    "label": "Chronic care paperwork",
+    "heading": "Medications, devices and the visits in between",
     "items": [
       {
         "title": "Visit and procedure coding",
@@ -196,7 +196,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Services endocrinology practices use most",
+    "heading": "Where endocrinology practices lose the most time",
     "links": [
       {
         "name": "Prior Authorization & Eligibility",

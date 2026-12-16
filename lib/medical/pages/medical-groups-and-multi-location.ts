@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -20,7 +20,7 @@ export const page: DentalPage = {
   "eyebrow": "For medical groups & multi-location organizations",
   "h1": "Twelve locations shouldn't mean twelve ways of billing",
   "intro": "As a group grows, each site keeps its own habits: different checks, different follow-up, different reports. Problems hide in the averages. We bring every location onto one workflow and show you each site's numbers separately.",
-  "includedTitle": "Built for groups",
+  "includedTitle": "One standard for every site",
   "included": [
     "One workflow across every location",
     "Reporting by site, provider and payer",
@@ -115,7 +115,7 @@ export const page: DentalPage = {
     "note": "Results HBS has published from its enterprise work. Onboarding time: our standard."
   },
   "checklist": {
-    "label": "For groups",
+    "label": "Across your locations",
     "heading": "What we run across your sites",
     "items": [
       {
@@ -174,7 +174,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Services groups use most",
+    "heading": "Group-wide services",
     "links": [
       {
         "name": "Medical Billing & RCM",

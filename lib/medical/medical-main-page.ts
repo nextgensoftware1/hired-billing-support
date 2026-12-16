@@ -6,8 +6,8 @@
  * Results figures (+27%, 47 → 22 days, 98%, 2+ hours) are the ones HBS already
  * publishes on its current /medical page. Confirm they're still accurate.
  */
-import type { DayRow, Item, Stat } from "./types";
-import type { AiRow } from "../dental/extras";
+import type { DayRow, Item, Stat } from "../types";
+import type { AiRow } from "../extras";
 
 export const medicalHub = {
   metaTitle: "Medical Billing, RCM & Virtual Medical Assistants | HBS",

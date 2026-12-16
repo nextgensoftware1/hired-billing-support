@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -20,7 +20,7 @@ export const page: DentalPage = {
   "eyebrow": "For labs & imaging centers",
   "h1": "Most lab and imaging denials start with the order, not the claim",
   "intro": "An order arrives without a diagnosis code. The insurance on file is old. The authorization was never requested. The test is done anyway, and the denial shows up weeks later. We check every order when it arrives, so problems are fixed before the test.",
-  "includedTitle": "What we check and handle",
+  "includedTitle": "Fixed at intake, not at denial",
   "included": [
     "Order completeness review",
     "Follow-up with referring offices",
@@ -115,8 +115,8 @@ export const page: DentalPage = {
     "note": "Results HBS reports across its medical clients. Other figures: our standard for every client."
   },
   "checklist": {
-    "label": "For labs & imaging centers",
-    "heading": "What we take off your team",
+    "label": "Order to claim",
+    "heading": "Every order, checked before the test",
     "items": [
       {
         "title": "Order review",
@@ -174,7 +174,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Services labs and imaging centers use most",
+    "heading": "Before and after the order",
     "links": [
       {
         "name": "Prior Authorization & Eligibility",

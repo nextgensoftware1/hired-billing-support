@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -20,7 +20,7 @@ export const page: DentalPage = {
   "eyebrow": "For New York Article 28 facilities",
   "h1": "Article 28 claims get a closer look. Yours should be ready for it.",
   "intro": "New York licenses hospitals, diagnostic and treatment centers and surgery centers under Article 28 of the Public Health Law. Their claims cost insurers more, so No-Fault carriers check them harder. A missing record or a weak necessity argument turns into a denial. We build the file before the claim goes out.",
-  "includedTitle": "Built for Article 28 billing",
+  "includedTitle": "Facility claims and No-Fault",
   "included": [
     "Facility and professional claims",
     "No-Fault claims and deadlines",
@@ -116,8 +116,8 @@ export const page: DentalPage = {
     "note": "Our standard for every HBS medical client."
   },
   "checklist": {
-    "label": "For Article 28 facilities",
-    "heading": "What we take off your team",
+    "label": "Facility billing",
+    "heading": "Claims insurers can't easily deny",
     "items": [
       {
         "title": "Facility and professional billing",
@@ -175,7 +175,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Services Article 28 facilities use most",
+    "heading": "Also for New York facilities",
     "links": [
       {
         "name": "AR & Denial Management",

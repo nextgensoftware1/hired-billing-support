@@ -5,8 +5,8 @@
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
  * Text in [square brackets] needs a real fact before launch.
  */
-import type { DentalPage } from "../types";
-import type { Extras } from "../../dental/extras";
+import type { DentalPage } from "../../types";
+import type { Extras } from "../../extras";
 
 /** The page: headline, day-to-day problems, checklist, numbers, FAQ, closing. */
 export const page: DentalPage = {
@@ -20,7 +20,7 @@ export const page: DentalPage = {
   "eyebrow": "Credentialing & payer enrollment",
   "h1": "Credentialing that's done before your new provider starts",
   "intro": "A new provider who isn't enrolled can't be billed, or is billed out of network. Credentialing often takes months, and most of that time is waiting for someone to follow up. We start early and chase every application to an effective date.",
-  "includedTitle": "What we take on",
+  "includedTitle": "From application to first payment",
   "included": [
     "CAQH profile set-up and upkeep",
     "Medicare, Medicaid and commercial applications",
@@ -187,7 +187,7 @@ export const page: DentalPage = {
     ]
   },
   "related": {
-    "heading": "Related services",
+    "heading": "Once you're enrolled",
     "links": [
       {
         "name": "Medical Billing & RCM",
