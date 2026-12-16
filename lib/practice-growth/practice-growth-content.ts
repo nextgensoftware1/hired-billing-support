@@ -102,12 +102,12 @@ export const JOURNEY = [
   { label: 'Referral development', href: '#svc-referral' },
   { label: 'Patient marketing', href: '#svc-acquisition' },
   { label: 'Patient intake', href: '#svc-intake' },
-  { label: 'Insurance verification', href: `${SITE.url}/solutions/virtual-healthcare-solutions`, rcm: true },
+  { label: 'Insurance verification', href: `${SITE.url}/medical/virtual-medical-assistants`, rcm: true },
   { label: 'Appointment scheduling', href: '#svc-intake' },
-  { label: 'Medical billing', href: `${SITE.url}/solutions/medical-billing-rcm`, rcm: true },
-  { label: 'Denial management', href: `${SITE.url}/solutions/ar-denial-fixation`, rcm: true },
-  { label: 'Accounts receivable', href: `${SITE.url}/solutions/ar-management`, rcm: true },
-  { label: 'Payment collection', href: `${SITE.url}/solutions/rcm-management`, rcm: true },
+  { label: 'Medical billing', href: `${SITE.url}/medical/billing-rcm`, rcm: true },
+  { label: 'Denial management', href: `${SITE.url}/medical/ar-denial-management`, rcm: true },
+  { label: 'Accounts receivable', href: `${SITE.url}/medical/ar-denial-management`, rcm: true },
+  { label: 'Payment collection', href: `${SITE.url}/medical/billing-rcm`, rcm: true },
 ];
 
 export const PRICING_POINTS = [

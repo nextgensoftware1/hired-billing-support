@@ -3,9 +3,11 @@
 
 import Link from 'next/link';
 import './dental-dropdown.css';
+import './medical-dropdown.css';
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
-import { House, ChevronDown, Search, Lock } from "lucide-react";
+import { ChevronDown, Search, Lock } from "lucide-react";
+import { medicalOrganizations, medicalPracticeTypes, medicalRoles, medicalSpecialties } from '@/lib/medical/navigation';
 
 const phoneRingingStyles = `
   @keyframes phoneRinging {
@@ -37,45 +39,6 @@ const phoneRingingStyles = `
     animation: phoneRinging 0.6s ease-in-out infinite;
   }
 `;
-
-type TrustBadgesSectionProps = {
-  onClick: () => void;
-};
-
-function TrustBadgesSection({ onClick }: TrustBadgesSectionProps) {
-  return (
-    <div className="dropdown-trust-badges" aria-label="Trust badges">
-      <button
-        type="button"
-        className="dropdown-trust-badge"
-        aria-label="HIPAA Compliant"
-        onClick={onClick}
-      >
-        <span className="dropdown-trust-badge-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-            <path d="M12 3 5 6v5c0 4.2 2.7 7.8 7 10 4.3-2.2 7-5.8 7-10V6l-7-3Z" />
-            <path d="m9.5 12 1.7 1.7 3.3-3.4" />
-          </svg>
-        </span>
-        <span className="dropdown-trust-badge-label">HIPAA Compliant</span>
-      </button>
-      <button
-        type="button"
-        className="dropdown-trust-badge"
-        aria-label="SOC 2 Aligned"
-        onClick={onClick}
-      >
-        <span className="dropdown-trust-badge-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
-            <path d="M12 3 5 6v5c0 4.2 2.7 7.8 7 10 4.3-2.2 7-5.8 7-10V6l-7-3Z" />
-            <path d="m9 12 2 2 4-4" />
-          </svg>
-        </span>
-        <span className="dropdown-trust-badge-label">SOC 2 Aligned</span>
-      </button>
-    </div>
-  );
-}
 
 export default function Navigation() {
   const router = useRouter();
@@ -226,101 +189,40 @@ export default function Navigation() {
       ],
     },
     {
-      key: 'solutions',
-      label: 'Solutions',
-      groups: [
-        {
-          id: 'billing-services',
-          title: 'Billing Services',
-          links: [
-            { label: 'Revenue Cycle Management', href: '/solutions/rcm-management' },
-            { label: 'Medical Billing & RCM', href: '/solutions/medical-billing-rcm' },
-            { label: 'AR Management', href: '/solutions/ar-management' },
-            { label: 'Denial Management & Appeals', href: '/solutions/ar-denial-fixation' },
-            { label: 'Old & Aging AR Recovery', href: '/solutions/old-aging-ar' },
-          ],
-        },
-        {
-          id: 'coding-compliance',
-          title: 'Coding & Compliance',
-          links: [
-            { label: 'Medical Coding', href: '/solutions/medical-coding' },
-            { label: 'Medical Auditing', href: '/solutions/medical-auditing' },
-            { label: 'Compliance & Reporting', href: '/solutions/compliance-reporting' },
-            { label: 'Quality Assurance', href: '/solutions/quality-assurance' },
-          ],
-        },
-        {
-          id: 'practice-management',
-          title: 'Practice Management',
-          links: [
-            { label: 'Provider Credentialing', href: '/solutions/provider-credential' },
-            { label: 'Payer & Insurer Enrollment', href: '/solutions/payer-insurer-enrollment' },
-            { label: 'Practice Launch', href: '/solutions/practice-launch' },
-            { label: 'Operations Management', href: '/solutions/operations-management' },
-          ],
-        },
-        {
-          id: 'advanced-solutions',
-          title: 'Advanced Solutions',
-          links: [
-            { label: 'Marketing & Patient Engagement', href: '/solutions/marketing-patient-engagement' },
-            { label: 'Virtual Healthcare Solutions', href: '/solutions/virtual-healthcare-solutions' },
-            { label: 'Analytics & Reporting', href: '/solutions/analytics-reporting' },
-          ],
-        },
-      ],
-    },
-    {
       key: 'who-we-serve',
-      label: 'Who We Serve',
+      label: 'Medical',
       groups: [
-        {
-          id: 'provider-organizations',
-          title: 'Provider Organizations',
-          links: [
-            { label: 'Startup Practices', href: '/who-we-serve/start-ups' },
-            { label: 'Small Medical Practices', href: '/who-we-serve/small-medical-practices' },
-            { label: 'Medium & Large Medical Groups', href: '/who-we-serve/medium-large-medical-practices' },
-            { label: 'Enterprise Medical Operations', href: '/who-we-serve/enterprise-medical-operation' },
-            { label: 'Federally Qualified Health Centers', href: '/who-we-serve/fqhc' },
-            { label: 'Member Centric Care', href: '/who-we-serve/member-centric-care' },
-          ],
-        },
-        // {
-        //   id: 'dental-practices',
-        //   title: 'Dental Practices',
-        //   links: [
-        //     { label: 'General Dentistry', href: '/dental' },
-        //     { label: 'Cosmetic Dentistry', href: '/dental' },
-        //     { label: 'Oral Surgery', href: '/dental' },
-        //     { label: 'Dental Implant Practices', href: '/dental' },
-        //     { label: 'Multi-location Dental Practices', href: '/dental' },
-        //   ],
-        // },
-        {
-          id: 'medical-specialties',
-          title: 'Medical Specialties',
-          links: [
-            { label: 'Psychiatry', href: '/who-we-serve/psychiatry' },
-            { label: 'Orthopedic', href: '/who-we-serve/orthopedic' },
-            { label: 'Cardiology', href: '/who-we-serve/cardiology' },
-            { label: 'OB/GYN', href: '/who-we-serve/obgyn' },
-            { label: 'Endocrinology', href: '/who-we-serve/endocrinology' },
-            { label: 'Neurology', href: '/who-we-serve/neurology' },
-          ],
-        },
-        {
-          id: 'organizations-partners',
-          title: 'Organizations & Partners',
-          links: [
-            { label: 'Medical Payers', href: '/who-we-serve/payers' },
-            { label: 'Medical Order Transmission', href: '/who-we-serve/medical-order-transmission' },
-            { label: 'Marketing Partners', href: '/who-we-serve/hbs-marketing' },
-            { label: 'Developer', href: '/who-we-serve/developer-portal' },
-            { label: 'MSO / Payer Partners', href: '/who-we-serve/mso' },
-          ],
-        },
+        { id: 'medical-services', title: 'Medical Services', links: [
+          { label: 'Medical Overview', href: '/medical' },
+          { label: 'Medical Billing & RCM', href: '/medical/billing-rcm' },
+          { label: 'Coding & Audits', href: '/medical/coding-audits' },
+          { label: 'AR & Denial Management', href: '/medical/ar-denial-management' },
+          { label: 'Credentialing', href: '/medical/credentialing' },
+          { label: 'Prior Authorization & Eligibility', href: '/medical/prior-authorization' },
+          { label: 'MIPS Reporting', href: '/medical/mips' },
+          { label: 'Virtual Medical Assistants', href: '/medical/virtual-medical-assistants' },
+        ] },
+        { id: 'medical-specialties', title: 'Specialties', links: [
+          { label: 'Psychiatry & Behavioral Health', href: '/medical/psychiatry' },
+          { label: 'Orthopedics', href: '/medical/orthopedics' },
+          { label: 'Cardiology', href: '/medical/cardiology' },
+          { label: 'OB/GYN', href: '/medical/ob-gyn' },
+          { label: 'Endocrinology', href: '/medical/endocrinology' },
+          { label: 'Neurology', href: '/medical/neurology' },
+        ] },
+        { id: 'medical-practices', title: 'Practices', links: [
+          { label: 'New & Start-up Practices', href: '/medical/new-practices' },
+          { label: 'Small Practices (1–5 Providers)', href: '/medical/small-practices' },
+          { label: 'Medical Groups & Multi-location', href: '/medical/medical-groups' },
+          { label: 'FQHCs & Health Centers', href: '/medical/fqhc' },
+          { label: 'Article 28 Facilities', href: '/medical/article-28-facilities' },
+        ] },
+        { id: 'medical-organizations', title: 'Organizations', links: [
+          { label: 'MSOs & Billing Companies', href: '/medical/mso-and-billing-companies' },
+          { label: 'Care Coordination Teams', href: '/medical/care-coordination' },
+          { label: 'Labs & Imaging Centers', href: '/medical/labs-and-imaging' },
+          { label: 'Health Plans & Payers', href: '/medical/payers' },
+        ] },
       ],
     },
     {
@@ -328,7 +230,7 @@ export default function Navigation() {
       label: 'Resources',
       groups: [
         {
-          id: 'calculator-and-cases',
+          id: 'resources',
           title: 'Resources',
           links: [
             { label: 'Cost & ROI Calculator', href: '/CostROIcalculator' },
@@ -347,15 +249,15 @@ export default function Navigation() {
           title: 'About',
           links: [
             { label: 'About Us', href: '/about' },
-            { label: 'Article 28 Facilities', href: '/article-28-facilities' },
+            { label: 'Article 28 Facilities', href: '/medical/article-28-facilities' },
           ],
         },
         {
           id: 'consultation-company',
           title: 'Consultation',
           links: [
-            { label: 'Explore Partnership', href: '/explore-partnership' },
-            { label: 'Find Service', href: '/find-service' },
+            { label: 'Explore Partnership', href: '/hire' },
+            { label: 'Get Free Audit', href: '/free-audit' },
             { label: 'Contact', href: '/contact' },
             { label: 'Privacy Policy', href: '/privacy-policy' },
           ],
@@ -374,7 +276,9 @@ export default function Navigation() {
     const directPages = [
       { label: 'Dental', href: '/dental' },
       { label: 'Medical', href: '/medical' },
-      { label: 'Enterprise', href: '/enterprise' },
+      { label: 'Pricing', href: '/pricing' },
+      { label: 'Practice Growth', href: '/practice-growth' },
+      { label: 'Success Stories', href: '/case-study' },
       { label: 'Contact', href: '/contact' },
       { label: 'About Us', href: '/about' },
     ];
@@ -763,7 +667,7 @@ export default function Navigation() {
                             <li><Link href="/dental/insurance-verification" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>Insurance Verification</strong><span>No more hold time before every visit</span></Link></li>
                             <li><Link href="/dental/billing" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>Dental Billing &amp; Claims</strong><span>Clean claims, sent the first time</span></Link></li>
                             <li><Link href="/dental/ar-denial-management" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>AR &amp; Denial Recovery</strong><span>Shrink the 90-day column</span></Link></li>
-                            <li><Link href="/dental/ppo-fee-schedule-review" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>PPO Fee Schedule Review</strong><span>Stop writing off what you're owed</span></Link></li>
+                            <li><Link href="/dental/ppo-fee-schedule-review" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>PPO Fee Schedule Review</strong><span>Stop writing off what you&apos;re owed</span></Link></li>
                             <li><Link href="/dental/front-desk-support" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>Calls &amp; Front Desk Support</strong><span>Overflow, lunch, recall, no-shows</span></Link></li>
                             <li><Link href="/dental/treatment-plan-follow-up" className="dental-reference-service" onClick={handleDentalLinkClick}><strong>Treatment Plan Follow-Up</strong><span>Get unscheduled treatment booked</span></Link></li>
                           </ul>
@@ -792,232 +696,177 @@ export default function Navigation() {
                   </div>
                 )}
               </div>
-              <Link href="/medical" className="nav-plain-link nav-link" onClick={handleLinkClick}>Medical</Link>
-              <Link href="/practice-growth" className="nav-plain-link nav-link" onClick={handleLinkClick}>Practice Growth</Link>
+              <div className={`nav-dropdown medical-reference-dropdown${activeDropdown === 'who-we-serve' ? ' active' : ''}`} onMouseEnter={() => handleMouseEnter('who-we-serve')} onMouseLeave={handleMouseLeaveDropdown}>
+                {isMobileViewport ? (
+                  <button
+                    type="button"
+                    className="dropdown-toggle nav-link"
+                    onClick={() => toggleDropdown('who-we-serve')}
+                    aria-expanded={activeDropdown === 'who-we-serve'}
+                  >
+                    Medical <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  </button>
+                ) : (
+                  <Link
+                    href="/medical"
+                    className="dropdown-toggle nav-link"
+                    onClick={handleDentalLinkClick}
+                    aria-current={pathname === '/medical' ? 'page' : undefined}
+                    aria-expanded={activeDropdown === 'who-we-serve'}
+                  >
+                    Medical <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                  </Link>
+                )}
+                {(isMobileViewport ? (mobileMenuOpen && activeDropdown === 'who-we-serve') : true) && (
+                  <div id="medical-reference-menu" className={`medical-reference-mega${activeDropdown === 'who-we-serve' ? ' active' : ''}`}>
+                    {isMobileViewport ? (
+                      <div className="mobile-accordion">
+                        {mobileNavigationSections.find((section) => section.key === 'who-we-serve')?.groups.map((group) => {
+                          const subsectionKey = `who-we-serve-${group.id}`;
+                          const isGroupOpen = mobileOpenSection === 'who-we-serve' && mobileOpenSubsection === subsectionKey;
+
+                          return (
+                            <div key={group.id} className="mobile-accordion-group">
+                              <button
+                                type="button"
+                                className="mobile-accordion-trigger"
+                                onClick={() => toggleMobileSubsection('who-we-serve', group.id)}
+                                aria-expanded={isGroupOpen}
+                              >
+                                <span>{group.title}</span>
+                                <ChevronDown size={16} />
+                              </button>
+                              <div className={`mobile-accordion-content${isGroupOpen ? ' open' : ''}`}>
+                                {group.links.map((link) => (
+                                  <Link key={link.href} href={link.href} onClick={handleLinkClick}>
+                                    {link.label}
+                                  </Link>
+                                ))}
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    ) : (
+                      <div className="medical-reference-panel mega__panel--medical">
+                        <div className="mega__col mega__col--roles">
+                          <p className="mega__title">The roles our team fills</p>
+                          <ul className="mega__roles">
+                            {medicalRoles.map((role) => (
+                              <li key={role.href}>
+                                <Link href={role.href} className="mega__role" aria-current={pathname === role.href ? 'page' : undefined} onClick={handleDentalLinkClick}>
+                                  <strong>{role.role}</strong>
+                                  <span className="mega__role-service">{role.service}</span>
+                                  <span className="mega__role-blurb">{role.blurb}</span>
+                                </Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="mega__col mega__col--types">
+                          <p className="mega__title">Specialties</p>
+                          <ul className="mega__list">
+                            {medicalSpecialties.map((item) => (
+                              <li key={item.href}>
+                                <Link href={item.href} className="mega__type" aria-current={pathname === item.href ? 'page' : undefined} onClick={handleDentalLinkClick}>{item.name}</Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="mega__col mega__col--types">
+                          <p className="mega__title">Practices</p>
+                          <ul className="mega__list">
+                            {medicalPracticeTypes.map((item) => (
+                              <li key={item.href}>
+                                <Link href={item.href} className="mega__type" aria-current={pathname === item.href ? 'page' : undefined} onClick={handleDentalLinkClick}>{item.name}</Link>
+                              </li>
+                            ))}
+                          </ul>
+                          <p className="mega__title mega__title--gap">Organizations</p>
+                          <ul className="mega__list">
+                            {medicalOrganizations.map((item) => (
+                              <li key={item.href}>
+                                <Link href={item.href} className="mega__type" aria-current={pathname === item.href ? 'page' : undefined} onClick={handleDentalLinkClick}>{item.name}</Link>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="mega__feature mega__feature--numbers">
+                          <p className="mega__big">+27%</p>
+                          <small>average monthly collections for HBS medical clients</small>
+                          <p className="mega__big">47 → 22</p>
+                          <small>days in AR, on average</small>
+                          <Link href="/medical" className="medical-reference-cta" onClick={handleDentalLinkClick}>See the Medical overview</Link>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                )}
+              </div>
               <Link href="/pricing" className="nav-plain-link nav-link" onClick={handleLinkClick}>Pricing</Link>
-            {/* Solutions Dropdown */}
-            <div className={`nav-dropdown${activeDropdown === 'solutions' ? ' active' : ''}`} onMouseEnter={() => handleMouseEnter('solutions')} onMouseLeave={handleMouseLeaveDropdown}>
-              <button className="dropdown-toggle nav-link" onClick={() => toggleDropdown('solutions')}>
-                Solutions <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-              </button>
-              {(isMobileViewport ? (mobileMenuOpen && activeDropdown === 'solutions') : true) && (
-                <div className={`dropdown-menu dropdown-grid-4 ${activeDropdown === 'solutions' ? 'active' : ''}`}>
-                  {isMobileViewport ? (
-                    <div className="mobile-accordion">
-                      {mobileNavigationSections.find((section) => section.key === 'solutions')?.groups.map((group) => {
-                        const subsectionKey = `solutions-${group.id}`;
-                        const isGroupOpen = mobileOpenSection === 'solutions' && mobileOpenSubsection === subsectionKey;
+              <Link href="/practice-growth" className="nav-plain-link nav-link" onClick={handleLinkClick}>Practice Growth</Link>
+              <Link href="/case-study" className="nav-plain-link nav-link" onClick={handleLinkClick}>Success Stories</Link>
 
-                        return (
-                          <div key={group.id} className="mobile-accordion-group">
-                            <button
-                              type="button"
-                              className="mobile-accordion-trigger"
-                              onClick={() => toggleMobileSubsection('solutions', group.id)}
-                              aria-expanded={isGroupOpen}
-                            >
-                              <span>{group.title}</span>
-                              <ChevronDown size={16} />
-                            </button>
-                            <div className={`mobile-accordion-content${isGroupOpen ? ' open' : ''}`}>
-                              {group.links.map((link) => (
-                                <Link key={link.href} href={link.href} onClick={handleLinkClick}>
-                                  {link.label}
-                                </Link>
-                              ))}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <>
-                      <div className="dropdown-column">
-                        <div className="column-header">BILLING SERVICES</div>
-                        <Link href="/solutions/rcm-management" onClick={handleLinkClick}>Revenue Cycle Management</Link>
-                        <Link href="/solutions/medical-billing-rcm" onClick={handleLinkClick}>Medical Billing & RCM</Link>
-                        <Link href="/solutions/ar-management" onClick={handleLinkClick}>AR Management</Link>
-                        <Link href="/solutions/ar-denial-fixation" onClick={handleLinkClick}>Denial Management & Appeals</Link>
-                        <Link href="/solutions/old-aging-ar" onClick={handleLinkClick}>Old & Aging AR Recovery</Link>
+              <div className={`nav-dropdown${activeDropdown === 'resources' ? ' active' : ''}`} onMouseEnter={() => handleMouseEnter('resources')} onMouseLeave={handleMouseLeaveDropdown}>
+                <button type="button" className="dropdown-toggle nav-link" onClick={() => toggleDropdown('resources')} aria-expanded={activeDropdown === 'resources'}>
+                  Resources <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                </button>
+                {(isMobileViewport ? (mobileMenuOpen && activeDropdown === 'resources') : true) && (
+                  <div className={`dropdown-menu dropdown-grid-2 ${activeDropdown === 'resources' ? 'active' : ''}`}>
+                    {isMobileViewport ? (
+                      <div className="mobile-direct-links">
+                        {mobileNavigationSections.find((section) => section.key === 'resources')?.groups
+                          .flatMap((group) => group.links)
+                          .map((link) => (
+                            <Link key={link.href} href={link.href} onClick={handleLinkClick}>{link.label}</Link>
+                          ))}
                       </div>
-                      <div className="dropdown-column">
-                        <div className="column-header">CODING & COMPLIANCE</div>
-                        <Link href="/solutions/medical-coding" onClick={handleLinkClick}>Medical Coding</Link>
-                        <Link href="/solutions/medical-auditing" onClick={handleLinkClick}>Medical Auditing</Link>
-                        <Link href="/solutions/compliance-reporting" onClick={handleLinkClick}>Compliance & Reporting</Link>
-                        <Link href="/solutions/quality-assurance" onClick={handleLinkClick}>Quality Assurance</Link>
-                      </div>
-                      <div className="dropdown-column">
-                        <div className="column-header">PRACTICE MANAGEMENT</div>
-                        <Link href="/solutions/provider-credential" onClick={handleLinkClick}>Provider Credentialing</Link>
-                        <Link href="/solutions/payer-insurer-enrollment" onClick={handleLinkClick}>Payer & Insurer Enrollment</Link>
-                        <Link href="/solutions/practice-launch" onClick={handleLinkClick}>Practice Launch</Link>
-                        <Link href="/solutions/operations-management" onClick={handleLinkClick}>Operations Management</Link>
-                      </div>
-                      <div className="dropdown-column">
-                        <div className="column-header">ADVANCED SOLUTIONS</div>
-                        <Link href="/solutions/marketing-patient-engagement" onClick={handleLinkClick}>Marketing & Patient Engagement</Link>
-                        <Link href="/solutions/virtual-healthcare-solutions" onClick={handleLinkClick}>Virtual Healthcare Solutions</Link>
-                        <Link href="/solutions/analytics-reporting" onClick={handleLinkClick}>Analytics & Reporting</Link>
-                      </div>
-                    </>
-                  )}
-                  <TrustBadgesSection onClick={handleLinkClick} />
-                </div>
-              )}
-            </div>
+                    ) : (
+                      <>
+                        <div className="dropdown-column">
+                          <div className="column-header">Resources</div>
+                          <Link href="/CostROIcalculator" onClick={handleLinkClick}>Cost &amp; ROI Calculator</Link>
+                          <Link href="/case-study" onClick={handleLinkClick}>Case Studies</Link>
+                          <Link href="/blog" onClick={handleLinkClick}>Blog</Link>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
 
-            {/* Who We Serve Dropdown */}
-            <div className={`nav-dropdown${activeDropdown === 'who-we-serve' ? ' active' : ''}`} onMouseEnter={() => handleMouseEnter('who-we-serve')} onMouseLeave={handleMouseLeaveDropdown}>
-              <button className="dropdown-toggle nav-link" onClick={() => toggleDropdown('who-we-serve')}>
-                Who We Serve <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-              </button>
-              {(isMobileViewport ? (mobileMenuOpen && activeDropdown === 'who-we-serve') : true) && (
-                <div className={`dropdown-menu dropdown-grid-4 ${activeDropdown === 'who-we-serve' ? 'active' : ''}`}>
-                  {isMobileViewport ? (
-                    <div className="mobile-accordion">
-                      {mobileNavigationSections.find((section) => section.key === 'who-we-serve')?.groups.map((group) => {
-                        const subsectionKey = `who-we-serve-${group.id}`;
-                        const isGroupOpen = mobileOpenSection === 'who-we-serve' && mobileOpenSubsection === subsectionKey;
-
-                        return (
-                          <div key={group.id} className="mobile-accordion-group">
-                            <button
-                              type="button"
-                              className="mobile-accordion-trigger"
-                              onClick={() => toggleMobileSubsection('who-we-serve', group.id)}
-                              aria-expanded={isGroupOpen}
-                            >
-                              <span>{group.title}</span>
-                              <ChevronDown size={16} />
-                            </button>
-                            <div className={`mobile-accordion-content${isGroupOpen ? ' open' : ''}`}>
-                              {group.links.map((link) => (
-                                <Link key={link.href} href={link.href} onClick={handleLinkClick}>
-                                  {link.label}
-                                </Link>
-                              ))}
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  ) : (
-                    <>
-                      <div className="dropdown-column">
-                        <div className="column-header">Provider Organizations</div>
-                        <Link href="/who-we-serve/start-ups" onClick={handleLinkClick}>Startup Practices</Link>
-                        <Link href="/who-we-serve/small-medical-practices" onClick={handleLinkClick}>Small Medical Practices</Link>
-                        <Link href="/who-we-serve/medium-large-medical-practices" onClick={handleLinkClick}>Medium & Large Medical Groups</Link>
-                        <Link href="/who-we-serve/enterprise-medical-operation" onClick={handleLinkClick}>Enterprise Medical Operations</Link>
-                        <Link href="/who-we-serve/fqhc" onClick={handleLinkClick}>Federally Qualified Health Centers</Link>
-                        <Link href="/who-we-serve/member-centric-care" onClick={handleLinkClick}>Member Centric Care</Link>
+              <div className={`nav-dropdown${activeDropdown === 'company' ? ' active' : ''}`} onMouseEnter={() => handleMouseEnter('company')} onMouseLeave={handleMouseLeaveDropdown}>
+                <button type="button" className="dropdown-toggle nav-link" onClick={() => toggleDropdown('company')} aria-expanded={activeDropdown === 'company'}>
+                  Company <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
+                </button>
+                {(isMobileViewport ? (mobileMenuOpen && activeDropdown === 'company') : true) && (
+                  <div className={`dropdown-menu dropdown-grid-2 ${activeDropdown === 'company' ? 'active' : ''}`}>
+                    {isMobileViewport ? (
+                      <div className="mobile-direct-links">
+                        {mobileNavigationSections.find((section) => section.key === 'company')?.groups
+                          .flatMap((group) => group.links)
+                          .map((link) => (
+                            <Link key={link.href} href={link.href} onClick={handleLinkClick}>{link.label}</Link>
+                          ))}
                       </div>
-                      {/* <div className="dropdown-column">
-                        <div className="column-header">Dental Practices</div>
-                        <Link href="/dental" onClick={handleLinkClick}>General Dentistry</Link>
-                        <Link href="/dental" onClick={handleLinkClick}>Cosmetic Dentistry</Link>
-                        <Link href="/dental" onClick={handleLinkClick}>Oral Surgery</Link>
-                        <Link href="/dental" onClick={handleLinkClick}>Dental Implant Practices</Link>
-                        <Link href="/dental" onClick={handleLinkClick}>Multi-location Dental Practices</Link>
-                      </div> */}
-                      <div className="dropdown-column">
-                        <div className="column-header">Medical Specialties</div>
-                        <Link href="/who-we-serve/psychiatry" onClick={handleLinkClick}>Psychiatry</Link>
-                        <Link href="/who-we-serve/orthopedic" onClick={handleLinkClick}>Orthopedic</Link>
-                        <Link href="/who-we-serve/cardiology" onClick={handleLinkClick}>Cardiology</Link>
-                        <Link href="/who-we-serve/obgyn" onClick={handleLinkClick}>OB/GYN</Link>
-                        <Link href="/who-we-serve/endocrinology" onClick={handleLinkClick}>Endocrinology</Link>
-                        <Link href="/who-we-serve/neurology" onClick={handleLinkClick}>Neurology</Link>
-                      </div>
-                      <div className="dropdown-column">
-                        <div className="column-header">Organizations & Partners</div>
-                        <Link href="/who-we-serve/payers" onClick={handleLinkClick}>Medical Payers</Link>
-                        <Link href="/who-we-serve/medical-order-transmission" onClick={handleLinkClick}>
-                          Medical Order Transmission
-                        </Link>
-                        <Link href="/who-we-serve/hbs-marketing" onClick={handleLinkClick}>Marketing Partners</Link>
-                        <Link href="/who-we-serve/developer-portal" onClick={handleLinkClick}>Developer</Link>
-                        <Link href="/who-we-serve/mso" onClick={handleLinkClick}>MSO / Payer Partners</Link>
-                      </div>
-                    </>
-                  )}
-                  <TrustBadgesSection onClick={handleLinkClick} />
-                </div>
-              )}
-            </div>
-
-            {/* Resources Dropdown */}
-            <div className={`nav-dropdown${activeDropdown === 'resources' ? ' active' : ''}`} onMouseEnter={() => handleMouseEnter('resources')} onMouseLeave={handleMouseLeaveDropdown}>
-              <button className="dropdown-toggle nav-link" onClick={() => toggleDropdown('resources')}>
-                Resources <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-              </button>
-              {(isMobileViewport ? (mobileMenuOpen && activeDropdown === 'resources') : true) && (
-                <div className={`dropdown-menu dropdown-grid-2 ${activeDropdown === 'resources' ? 'active' : ''}`}>
-                  {isMobileViewport ? (
-                    <div className="mobile-direct-links">
-                      {mobileNavigationSections
-                        .find((section) => section.key === 'resources')
-                        ?.groups.flatMap((group) => group.links)
-                        .map((link) => (
-                          <Link key={link.href} href={link.href} onClick={handleLinkClick}>
-                            {link.label}
-                          </Link>
-                        ))}
-                    </div>
-                  ) : (
-                    <>
-                      <div className="dropdown-column">
-                        <div className="column-header">Case Studies</div>
-                        <Link href="/case-study" onClick={handleLinkClick}>Case Studies</Link>
-                      </div>
-                      <div className="dropdown-column">
-                        <div className="column-header">Blog</div>
-                        <Link href="/blog" onClick={handleLinkClick}>Blog</Link>
-                      </div>
-                    </>
-                  )}
-                  <TrustBadgesSection onClick={handleLinkClick} />
-                </div>
-              )}
-            </div>
-
-            {/* Company Dropdown */}
-            <div className={`nav-dropdown${activeDropdown === 'company' ? ' active' : ''}`} onMouseEnter={() => handleMouseEnter('company')} onMouseLeave={handleMouseLeaveDropdown}>
-              <button className="dropdown-toggle nav-link" onClick={() => toggleDropdown('company')}>
-                Company <svg className="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true"><path d="M6 9l6 6 6-6" /></svg>
-              </button>
-              {(isMobileViewport ? (mobileMenuOpen && activeDropdown === 'company') : true) && (
-                <div className={`dropdown-menu dropdown-grid-2 ${activeDropdown === 'company' ? 'active' : ''}`}>
-                  {isMobileViewport ? (
-                    <div className="mobile-direct-links">
-                      {mobileNavigationSections
-                        .find((section) => section.key === 'company')
-                        ?.groups.flatMap((group) => group.links)
-                        .map((link) => (
-                          <Link key={link.href} href={link.href} onClick={handleLinkClick}>
-                            {link.label}
-                          </Link>
-                        ))}
-                    </div>
-                  ) : (
-                    <>
-                      <div className="dropdown-column">
-                        <div className="column-header">ABOUT</div>
-                        <Link href="/about" onClick={handleLinkClick}>About Us</Link>
-                        <Link href="/article-28-facilities" onClick={handleLinkClick}>Article 28 Facilities</Link>
-                      </div>
-                      <div className="dropdown-column">
-                        <div className="column-header">Consultation</div>
-                        <Link href="/explore-partnership" onClick={handleLinkClick}>Explore Partnership</Link>
-                        <Link href="/find-service" onClick={handleLinkClick}>Find Service</Link>
-                      </div>
-                    </>
-                  )}
-                  <TrustBadgesSection onClick={handleLinkClick} />
-                </div>
-              )}
-            </div>
+                    ) : (
+                      <>
+                        <div className="dropdown-column">
+                          <div className="column-header">About</div>
+                          <Link href="/about" onClick={handleLinkClick}>About Us</Link>
+                          <Link href="/medical/article-28-facilities" onClick={handleLinkClick}>Article 28 Facilities</Link>
+                        </div>
+                        <div className="dropdown-column">
+                          <div className="column-header">Consultation</div>
+                          <Link href="/hire" onClick={handleLinkClick}>Explore Partnership</Link>
+                          <Link href="/free-audit" onClick={handleLinkClick}>Get Free Audit</Link>
+                          <Link href="/contact" onClick={handleLinkClick}>Contact</Link>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+              </div>
 
             {isMobileViewport && (
               <Link
@@ -1043,22 +892,14 @@ export default function Navigation() {
         </div>
 
         <div className="nav-right">
-          <Link
-            href="/enterprise"
-            className="nav-enterprise-link"
-            onClick={handleLinkClick}
-          >
-            <House size={16} strokeWidth={1.8} />
-            <span>Enterprise</span>
-          </Link>
           <div className="nav-menu-footer">
             <div className="nav-cta">
               <Link
-                href="/contact"
+                href="/free-audit"
                 className="btn btn-primary"
                 onClick={closeMobileMenu}
               >
-                Consultation
+                Get Free Audit
                 <svg
                   className="arrow"
                   width="14"

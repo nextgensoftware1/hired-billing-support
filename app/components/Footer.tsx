@@ -61,40 +61,60 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Services */}
+          {/* Medical services */}
           <div className="footer-col">
-            <h6>Services</h6>
+            <h6>Medical Services</h6>
             <ul>
-              <li><Link href="/solutions/rcm-management">Revenue Cycle Management</Link></li>
-              <li><Link href="/solutions/ar-management">AR Recovery</Link></li>
-              <li><Link href="/solutions/medical-billing-rcm">Billing Service</Link></li>
-              <li><Link href="/solutions/provider-credential">Provider Credentialing</Link></li>
-              <li><Link href="/solutions/payer-insurer-enrollment">Payer Enrollment</Link></li>
-              <li><Link href="/solutions/virtual-healthcare-solutions">Virtual Medical Assistants</Link></li>
-              <li><Link href="/solutions/marketing-patient-engagement">Front Desk Support</Link></li>
+              <li><Link href="/medical">Medical overview</Link></li>
+              <li><Link href="/medical/billing-rcm">Billing &amp; RCM</Link></li>
+              <li><Link href="/medical/coding-audits">Coding &amp; Audits</Link></li>
+              <li><Link href="/medical/ar-denial-management">AR &amp; Denials</Link></li>
+              <li><Link href="/medical/credentialing">Credentialing</Link></li>
+              <li><Link href="/medical/prior-authorization">Prior Authorization &amp; Eligibility</Link></li>
+              <li><Link href="/medical/mips">MIPS Reporting</Link></li>
+              <li><Link href="/medical/virtual-medical-assistants">Virtual Medical Assistants</Link></li>
             </ul>
           </div>
 
-          {/* Solutions */}
+          {/* Medical specialties and smaller practices */}
           <div className="footer-col">
-            <h6>Solutions</h6>
+            <h6>Specialties &amp; Small Practices</h6>
             <ul>
-              <li><Link href="/who-we-serve/start-ups">Start-Up Practices</Link></li>
-              <li><Link href="/who-we-serve/small-medical-practices">Small Medical Practices</Link></li>
-              <li><Link href="/who-we-serve/medium-large-medical-practices">Medium &amp; Large Medical Practices</Link></li>
-              <li><Link href="/who-we-serve/fqhc">Federally Qualified Health Centers</Link></li>
-              <li><Link href="/who-we-serve/enterprise-medical-operation">Enterprise Medical Operations</Link></li>
+              <li><Link href="/medical/psychiatry">Psychiatry &amp; Behavioral Health</Link></li>
+              <li><Link href="/medical/orthopedics">Orthopedics</Link></li>
+              <li><Link href="/medical/cardiology">Cardiology</Link></li>
+              <li><Link href="/medical/ob-gyn">OB/GYN</Link></li>
+              <li><Link href="/medical/endocrinology">Endocrinology</Link></li>
+              <li><Link href="/medical/neurology">Neurology</Link></li>
+              <li><Link href="/medical/new-practices">New Practices</Link></li>
+              <li><Link href="/medical/small-practices">Small Practices</Link></li>
             </ul>
           </div>
 
-          {/* Company */}
+          {/* Medical groups and organizations */}
           <div className="footer-col">
-            <h6>Company</h6>
+            <h6>Groups &amp; Organizations</h6>
+            <ul>
+              <li><Link href="/medical/medical-groups">Medical Groups</Link></li>
+              <li><Link href="/medical/fqhc">FQHCs &amp; Health Centers</Link></li>
+              <li><Link href="/medical/article-28-facilities">Article 28 Facilities</Link></li>
+              <li><Link href="/medical/mso-and-billing-companies">MSOs &amp; Billing Companies</Link></li>
+              <li><Link href="/medical/care-coordination">Care Coordination Teams</Link></li>
+              <li><Link href="/medical/labs-and-imaging">Labs &amp; Imaging Centers</Link></li>
+              <li><Link href="/medical/payers">Health Plans &amp; Payers</Link></li>
+            </ul>
+          </div>
+
+          {/* Company and resources */}
+          <div className="footer-col">
+            <h6>Company &amp; Resources</h6>
             <ul>
               <li><Link href="/about">About Us</Link></li>
-              <li><Link href="/case-study">Case Studies</Link></li>
+              <li><Link href="/case-study">Success Stories</Link></li>
               <li><Link href="/blog">Blog</Link></li>
-              {/* <li><Link href="/careers">Careers</Link></li> */}
+              <li><Link href="/CostROIcalculator">Cost &amp; ROI Calculator</Link></li>
+              <li><Link href="/practice-growth">Practice Growth</Link></li>
+              <li><Link href="/pricing">Pricing</Link></li>
               <li><Link href="/contact">Contact</Link></li>
             </ul>
           </div>
@@ -107,8 +127,7 @@ export default function Footer() {
               <li><Link href="/hipaa">HIPAA Compliance</Link></li>
               <li><Link href="/baa">BAA Agreement</Link></li> */}
               <li><Link href="/privacy-policy">Privacy Policy</Link></li>
-              <li><Link href="/solutions/compliance-reporting">Compliance Reporting</Link></li>
-             
+              <li><Link href="/medical/mips">Compliance &amp; MIPS Reporting</Link></li>
             </ul>
           </div>
 

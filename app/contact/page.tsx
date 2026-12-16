@@ -445,6 +445,7 @@ export default function ContactPage() {
           color: var(--ink-mute);
           letter-spacing: 0.08em;
         }
+        .form-note a { font-size: 12px; }
         .form-error {
           color: var(--danger);
           font-size: 13px;
@@ -539,6 +540,7 @@ export default function ContactPage() {
           line-height: 1.55;
           text-decoration: none;
         }
+        .info-text a { font-size: 15px; }
         .info-text address {
           display: block;
           font-style: normal;

@@ -1,7 +1,6 @@
 import { MetadataRoute } from 'next';
-import { getSolutionSlugs, getSolutionUrl } from './data/solutions';
-import { getSolutionSlugs as getWhoWeServeSlugs, getWhoWeServeUrl } from './data/who-we-serve';
 import { getAllArticles } from '@/lib/blog';
+import { allMedicalPages } from '@/lib/medical';
 
 const baseUrl = 'https://hiredbillingsupport.com';
 
@@ -27,17 +26,13 @@ const staticRoutes: SitemapRoute[] = [
   { url: `${baseUrl}/dental`, changeFrequency: 'monthly', priority: 0.9 },
   { url: `${baseUrl}/medical`, changeFrequency: 'monthly', priority: 0.9 },
   { url: `${baseUrl}/pricing`, changeFrequency: 'monthly', priority: 0.8 },
-  { url: `${baseUrl}/enterprise`, changeFrequency: 'monthly', priority: 0.9 },
+  { url: `${baseUrl}/practice-growth`, changeFrequency: 'monthly', priority: 0.8 },
 
   { url: `${baseUrl}/about`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${baseUrl}/contact`, changeFrequency: 'monthly', priority: 0.8 },
-  { url: `${baseUrl}/find-service`, changeFrequency: 'monthly', priority: 0.8 },
-  { url: `${baseUrl}/explore-partnership`, changeFrequency: 'monthly', priority: 0.8 },
-  { url: `${baseUrl}/article-28-facilities`, changeFrequency: 'monthly', priority: 0.8 },
+  { url: `${baseUrl}/free-audit`, changeFrequency: 'monthly', priority: 0.8 },
+  { url: `${baseUrl}/hire`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${baseUrl}/CostROIcalculator`, changeFrequency: 'monthly', priority: 0.7 },
-
-  // MSO page is its own route, not part of the who-we-serve data (was missing)
-  { url: `${baseUrl}/who-we-serve/mso`, changeFrequency: 'monthly', priority: 0.8 },
 
   // Blog and case-study index pages (blog was missing)
   { url: `${baseUrl}/blog`, changeFrequency: 'weekly', priority: 0.7 },
@@ -46,14 +41,8 @@ const staticRoutes: SitemapRoute[] = [
   { url: `${baseUrl}/privacy-policy`, changeFrequency: 'yearly', priority: 0.3 },
 ];
 
-const solutionRoutes: SitemapRoute[] = getSolutionSlugs().map((slug) => ({
-  url: getSolutionUrl(slug),
-  changeFrequency: 'monthly',
-  priority: 0.8,
-}));
-
-const audienceRoutes: SitemapRoute[] = getWhoWeServeSlugs().map((slug) => ({
-  url: getWhoWeServeUrl(slug),
+const medicalRoutes: SitemapRoute[] = allMedicalPages.map((page) => ({
+  url: `${baseUrl}/medical/${page.slug}`,
   changeFrequency: 'monthly',
   priority: 0.8,
 }));
@@ -83,14 +72,10 @@ const caseStudyRoutes: SitemapRoute[] = [
   priority: 0.6,
 }));
 
-// Removed: /hire/medical, /hire/dental, /hire/enterprise, /hire/mso.
-// Those pages do not exist (404) and caused errors in Google Search Console.
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const all = [
     ...staticRoutes,
-    ...solutionRoutes,
-    ...audienceRoutes,
+    ...medicalRoutes,
     ...blogRoutes,
     ...caseStudyRoutes,
   ];

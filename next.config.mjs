@@ -12,220 +12,95 @@ const nextConfig = {
   },
 
   async redirects() {
-  return [
-    {
-      source: '/:path*',
-      has: [
-        {
-          type: 'host',
-          value: 'www.hiredbillingsupport.com',
-        },
-      ],
-      destination: 'https://hiredbillingsupport.com/:path*',
-      permanent: true,
-    },
-    // ==========================================
-    // Legacy Solution URLs
-    // ==========================================
-    {
-      source: '/medical-billing-rcm',
-      destination: '/solutions/medical-billing-rcm',
-      permanent: true,
-    },
-    {
-      source: '/medical-billing&rcm',
-      destination: '/solutions/medical-billing-rcm',
-      permanent: true,
-    },
-    {
-      source: '/ar-management',
-      destination: '/solutions/ar-management',
-      permanent: true,
-    },
-    {
-      source: '/ar-denial-fixation',
-      destination: '/solutions/ar-denial-fixation',
-      permanent: true,
-    },
-    {
-      source: '/old-aging-ar',
-      destination: '/solutions/old-aging-ar',
-      permanent: true,
-    },
-    {
-      source: '/medical-coding',
-      destination: '/solutions/medical-coding',
-      permanent: true,
-    },
-    {
-      source: '/medical-auditing',
-      destination: '/solutions/medical-auditing',
-      permanent: true,
-    },
-    {
-      source: '/compliance-reporting',
-      destination: '/solutions/compliance-reporting',
-      permanent: true,
-    },
-    {
-      source: '/quality-assurance',
-      destination: '/solutions/quality-assurance',
-      permanent: true,
-    },
-    {
-      source: '/provider-credential',
-      destination: '/solutions/provider-credential',
-      permanent: true,
-    },
-    {
-      source: '/payer-insurer-enrollment',
-      destination: '/solutions/payer-insurer-enrollment',
-      permanent: true,
-    },
-    {
-      source: '/operations-management',
-      destination: '/solutions/operations-management',
-      permanent: true,
-    },
-    {
-      source: '/marketing-patient-engagement',
-      destination: '/solutions/marketing-patient-engagement',
-      permanent: true,
-    },
-    {
-      source: '/virtual-healthcare-solutions',
-      destination: '/solutions/virtual-healthcare-solutions',
-      permanent: true,
-    },
-    {
-      source: '/analytics-reporting',
-      destination: '/solutions/analytics-reporting',
-      permanent: true,
-    },
-
-    // ==========================================
-    // Legacy Who We Serve URLs
-    // ==========================================
-    {
-      source: '/small-medical-practices',
-      destination: '/who-we-serve/small-medical-practices',
-      permanent: true,
-    },
-    {
-      source: '/medium-large-medical-practices',
-      destination: '/who-we-serve/medium-large-medical-practices',
-      permanent: true,
-    },
-    {
-      source: '/member-centric-care',
-      destination: '/who-we-serve/member-centric-care',
-      permanent: true,
-    },
-    {
-      source: '/enterprise-medical-operation',
-      destination: '/who-we-serve/enterprise-medical-operation',
-      permanent: true,
-    },
-    {
-      source: '/fqhc',
-      destination: '/who-we-serve/fqhc',
-      permanent: true,
-    },
-    {
-      source: '/psychiatry',
-      destination: '/who-we-serve/psychiatry',
-      permanent: true,
-    },
-    {
-      source: '/orthopedic',
-      destination: '/who-we-serve/orthopedic',
-      permanent: true,
-    },
-    {
-      source: '/cardiology',
-      destination: '/who-we-serve/cardiology',
-      permanent: true,
-    },
-    {
-      source: '/obgyn',
-      destination: '/who-we-serve/obgyn',
-      permanent: true,
-    },
-    {
-      source: '/endocrinology',
-      destination: '/who-we-serve/endocrinology',
-      permanent: true,
-    },
-    {
-      source: '/neurology',
-      destination: '/who-we-serve/neurology',
-      permanent: true,
-    },
-    {
-      source: '/medical-order-transmission',
-      destination: '/who-we-serve/medical-order-transmission',
-      permanent: true,
-    },
-    {
-      source: '/provider-portal',
-      destination: '/who-we-serve/developer-portal',
-      permanent: true,
-    },
-
-    // ==========================================
-    // Legacy Calculator URL
-    // ==========================================
-    {
-      source: '/cost-roi',
-      destination: '/CostROIcalculator',
-      permanent: true,
-    },
-
-    // ==========================================
-    // Legacy Blog URLs
-    // ==========================================
-    {
-      source: '/blog/revenue-cycle-management',
-      destination: '/blog/revenue-cycle-management-services',
-      permanent: true,
-    },
-  ];
-},
+    return [
+      {
+        source: '/:path*',
+        has: [{ type: 'host', value: 'www.hiredbillingsupport.com' }],
+        destination: 'https://hiredbillingsupport.com/:path*',
+        permanent: true,
+      },
+      { source: '/solutions/medical-billing-rcm', destination: '/medical/billing-rcm', permanent: true },
+      { source: '/solutions/rcm-management', destination: '/medical/billing-rcm', permanent: true },
+      { source: '/solutions/analytics-reporting', destination: '/medical/billing-rcm', permanent: true },
+      { source: '/solutions/ar-management', destination: '/medical/ar-denial-management', permanent: true },
+      { source: '/solutions/ar-denial-fixation', destination: '/medical/ar-denial-management', permanent: true },
+      { source: '/solutions/old-aging-ar', destination: '/medical/ar-denial-management', permanent: true },
+      { source: '/solutions/medical-coding', destination: '/medical/coding-audits', permanent: true },
+      { source: '/solutions/medical-auditing', destination: '/medical/coding-audits', permanent: true },
+      { source: '/solutions/quality-assurance', destination: '/medical/coding-audits', permanent: true },
+      { source: '/solutions/provider-credential', destination: '/medical/credentialing', permanent: true },
+      { source: '/solutions/payer-insurer-enrollment', destination: '/medical/credentialing', permanent: true },
+      { source: '/solutions/compliance-reporting', destination: '/medical/mips', permanent: true },
+      { source: '/solutions/virtual-healthcare-solutions', destination: '/medical/virtual-medical-assistants', permanent: true },
+      { source: '/solutions/marketing-patient-engagement', destination: '/practice-growth', permanent: true },
+      { source: '/solutions/operations-management', destination: '/medical/medical-groups', permanent: true },
+      { source: '/solutions/practice-launch', destination: '/medical/new-practices', permanent: true },
+      { source: '/solutions', destination: '/medical', permanent: true },
+      { source: '/solutions/:path*', destination: '/medical', permanent: true },
+      { source: '/who-we-serve/psychiatry', destination: '/medical/psychiatry', permanent: true },
+      { source: '/who-we-serve/orthopedic', destination: '/medical/orthopedics', permanent: true },
+      { source: '/who-we-serve/cardiology', destination: '/medical/cardiology', permanent: true },
+      { source: '/who-we-serve/obgyn', destination: '/medical/ob-gyn', permanent: true },
+      { source: '/who-we-serve/endocrinology', destination: '/medical/endocrinology', permanent: true },
+      { source: '/who-we-serve/neurology', destination: '/medical/neurology', permanent: true },
+      { source: '/who-we-serve/start-ups', destination: '/medical/new-practices', permanent: true },
+      { source: '/who-we-serve/small-medical-practices', destination: '/medical/small-practices', permanent: true },
+      { source: '/who-we-serve/medium-large-medical-practices', destination: '/medical/medical-groups', permanent: true },
+      { source: '/who-we-serve/enterprise-medical-operation', destination: '/medical/medical-groups', permanent: true },
+      { source: '/who-we-serve/fqhc', destination: '/medical/fqhc', permanent: true },
+      { source: '/who-we-serve/mso', destination: '/medical/mso-and-billing-companies', permanent: true },
+      { source: '/who-we-serve/member-centric-care', destination: '/medical/care-coordination', permanent: true },
+      { source: '/who-we-serve/medical-order-transmission', destination: '/medical/labs-and-imaging', permanent: true },
+      { source: '/who-we-serve/payers', destination: '/medical/payers', permanent: true },
+      { source: '/who-we-serve/hbs-marketing', destination: '/practice-growth', permanent: true },
+      { source: '/who-we-serve/developer-portal', destination: '/', permanent: true },
+      { source: '/who-we-serve', destination: '/medical', permanent: true },
+      { source: '/who-we-serve/:path*', destination: '/medical', permanent: true },
+      { source: '/article-28-facilities', destination: '/medical/article-28-facilities', permanent: true },
+      { source: '/enterprise', destination: '/medical/medical-groups', permanent: true },
+      { source: '/find-service', destination: '/free-audit', permanent: true },
+      { source: '/explore-partnership', destination: '/contact', permanent: true },
+      { source: '/hire', destination: '/contact', permanent: true },
+      { source: '/medical-billing-rcm', destination: '/medical/billing-rcm', permanent: true },
+      { source: '/medical-billing&rcm', destination: '/medical/billing-rcm', permanent: true },
+      { source: '/ar-management', destination: '/medical/ar-denial-management', permanent: true },
+      { source: '/ar-denial-fixation', destination: '/medical/ar-denial-management', permanent: true },
+      { source: '/old-aging-ar', destination: '/medical/ar-denial-management', permanent: true },
+      { source: '/medical-coding', destination: '/medical/coding-audits', permanent: true },
+      { source: '/medical-auditing', destination: '/medical/coding-audits', permanent: true },
+      { source: '/compliance-reporting', destination: '/medical/mips', permanent: true },
+      { source: '/quality-assurance', destination: '/medical/coding-audits', permanent: true },
+      { source: '/provider-credential', destination: '/medical/credentialing', permanent: true },
+      { source: '/payer-insurer-enrollment', destination: '/medical/credentialing', permanent: true },
+      { source: '/operations-management', destination: '/medical/medical-groups', permanent: true },
+      { source: '/marketing-patient-engagement', destination: '/practice-growth', permanent: true },
+      { source: '/virtual-healthcare-solutions', destination: '/medical/virtual-medical-assistants', permanent: true },
+      { source: '/analytics-reporting', destination: '/medical/billing-rcm', permanent: true },
+      { source: '/small-medical-practices', destination: '/medical/small-practices', permanent: true },
+      { source: '/medium-large-medical-practices', destination: '/medical/medical-groups', permanent: true },
+      { source: '/member-centric-care', destination: '/medical/care-coordination', permanent: true },
+      { source: '/enterprise-medical-operation', destination: '/medical/medical-groups', permanent: true },
+      { source: '/fqhc', destination: '/medical/fqhc', permanent: true },
+      { source: '/psychiatry', destination: '/medical/psychiatry', permanent: true },
+      { source: '/orthopedic', destination: '/medical/orthopedics', permanent: true },
+      { source: '/cardiology', destination: '/medical/cardiology', permanent: true },
+      { source: '/obgyn', destination: '/medical/ob-gyn', permanent: true },
+      { source: '/endocrinology', destination: '/medical/endocrinology', permanent: true },
+      { source: '/neurology', destination: '/medical/neurology', permanent: true },
+      { source: '/medical-order-transmission', destination: '/medical/labs-and-imaging', permanent: true },
+      { source: '/provider-portal', destination: '/', permanent: true },
+      { source: '/payers', destination: '/medical/payers', permanent: true },
+      { source: '/practice-launch', destination: '/medical/new-practices', permanent: true },
+      { source: '/start-ups', destination: '/medical/new-practices', permanent: true },
+      { source: '/hbs-marketing', destination: '/practice-growth', permanent: true },
+      { source: '/cost-roi', destination: '/CostROIcalculator', permanent: true },
+      { source: '/blog/revenue-cycle-management', destination: '/blog/revenue-cycle-management-services', permanent: true },
+    ];
+  },
 
   async rewrites() {
     return [
-      {
-        source: '/hbs-marketing',
-        destination: '/who-we-serve/hbs-marketing',
-      },
-      {
-        source: '/developer-portal',
-        destination: '/who-we-serve/developer-portal',
-      },
-      {
-        source: '/payers',
-        destination: '/who-we-serve/payers',
-      },
-      {
-        source: '/practice-launch',
-        destination: '/solutions/practice-launch',
-      },
-      {
-        source: '/start-ups',
-        destination: '/who-we-serve/start-ups',
-      },
-      {
-        source: '/rcm-management',
-        destination: '/solutions/rcm-management',
-      },
-      {
-        source: '/article-28-facilities/',
-        destination: '/article-28-facilities',
-      },
-      {
-        source: '/article-28-facilities',
-        destination: '/article-28-facilities',
-      },
+      { source: '/free-audit', destination: '/find-service' },
     ];
   },
 

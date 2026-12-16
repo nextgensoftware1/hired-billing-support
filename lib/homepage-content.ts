@@ -18,7 +18,7 @@ export const audienceCards = [
     items: ['Dental billing & CDT coding', 'Dental insurance breakdowns', 'Hygiene recall & scheduling', 'PPO payment posting'] },
   { key: 'Medical', href: '/medical', title: 'Medical practices', more: 'See support for medical practices', body: 'Primary care, behavioral health, urgent care, orthopedics, cardiology and more.',
     items: ['Medical billing & RCM', 'Prior authorization & referrals', 'CPT & ICD-10 coding review', 'Virtual medical assistants'] },
-  { key: 'Growth', href: '/who-we-serve/start-ups', title: 'Growing practices', more: 'See support for growing practices', body: 'Start-ups, expanding and multi-location groups, FQHCs and enterprise.',
+  { key: 'Growth', href: '/medical/new-practices', title: 'Growing practices', more: 'See support for growing practices', body: 'Start-ups, expanding and multi-location groups, FQHCs and enterprise.',
     items: ['New practice billing setup', 'Provider credentialing & enrollment', 'Multi-location SOPs & reporting', 'Billing teams that scale'] },
 ];
 
@@ -32,15 +32,15 @@ export const model = [
 ];
 
 export const services = [
-  { title: 'Revenue Cycle Management', href: '/solutions/rcm-management', body: 'End-to-end collections, from charge entry to final payment.', icon: 'cycle' },
-  { title: 'AR Recovery & Follow-Up', href: '/solutions/ar-management', body: 'Old and aging AR worked down, payer by payer.', icon: 'clock' },
-  { title: 'Medical & Dental Billing', href: '/solutions/medical-billing-rcm', body: 'Specialty-trained coders and billers for medical and dental claims.', icon: 'receipt' },
-  { title: 'Prior Authorization', href: '/find-service', body: 'Authorizations requested and tracked before the visit.', icon: 'shield' },
-  { title: 'Insurance Verification', href: '/find-service', body: 'Eligibility and benefits checked ahead of time.', icon: 'check' },
-  { title: 'Virtual Medical Assistants', href: '/solutions/virtual-healthcare-solutions', body: 'Remote assistants working inside your systems.', icon: 'user' },
-  { title: 'Front Desk Support', href: '/solutions/marketing-patient-engagement', body: 'Phones, intake and patient follow-up covered.', icon: 'phone' },
-  { title: 'Scheduling & Coordination', href: '/find-service', body: 'Calendars kept full and no-shows followed up.', icon: 'calendar' },
-  { title: 'Healthcare Operations Mgmt', href: '/solutions/operations-management', body: 'An embedded operations lead for larger practices.', icon: 'grid' },
+  { title: 'Revenue Cycle Management', href: '/medical/billing-rcm', body: 'End-to-end collections, from charge entry to final payment.', icon: 'cycle' },
+  { title: 'AR Recovery & Follow-Up', href: '/medical/ar-denial-management', body: 'Old and aging AR worked down, payer by payer.', icon: 'clock' },
+  { title: 'Medical & Dental Billing', href: '/medical/billing-rcm', body: 'Specialty-trained coders and billers for medical and dental claims.', icon: 'receipt' },
+  { title: 'Prior Authorization', href: '/medical/prior-authorization', body: 'Authorizations requested and tracked before the visit.', icon: 'shield' },
+  { title: 'Insurance Verification', href: '/medical/virtual-medical-assistants', body: 'Eligibility and benefits checked ahead of time.', icon: 'check' },
+  { title: 'Virtual Medical Assistants', href: '/medical/virtual-medical-assistants', body: 'Remote assistants working inside your systems.', icon: 'user' },
+  { title: 'Front Desk Support', href: '/medical/virtual-medical-assistants', body: 'Phones, intake and patient follow-up covered.', icon: 'phone' },
+  { title: 'Scheduling & Coordination', href: '/medical/virtual-medical-assistants', body: 'Calendars kept full and no-shows followed up.', icon: 'calendar' },
+  { title: 'Healthcare Operations Mgmt', href: '/medical/medical-groups', body: 'An embedded operations lead for larger practices.', icon: 'grid' },
 ];
 
 export const aiPoints = [
