@@ -27,7 +27,10 @@ export default function MedicalSoftwareStrip({ items, heading }: { items: readon
           </li>
         ))}
       </ul>
-      <p className="software__note">And most other major EHR and practice-management systems.</p>
+<p className="software__note" style={{ textAlign: "center" }}>
+  And most other major EHR and practice-management systems.
+</p>
+
     </div>
   </section>;
 }
