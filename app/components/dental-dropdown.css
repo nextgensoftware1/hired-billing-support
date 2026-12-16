@@ -216,6 +216,7 @@
     position: static;
     width: 100%;
     padding: 8px 0 12px;
+    transform: none;
   }
   .dental-reference-panel {
     display: flex;
@@ -236,16 +237,28 @@
     min-width: 0;
     box-sizing: border-box;
   }
+
+  .dental-reference-mobile { gap: 10px; }
+  .dental-reference-mobile-group {
+    overflow: hidden;
+    border: 1px solid #e8e2d5;
+    border-radius: 10px;
+    background: rgba(250, 247, 242, 0.6);
+  }
   .dental-reference-mobile-trigger {
     min-height: 44px;
-    padding: 12px 10px;
+    padding: 12px 14px;
     box-sizing: border-box;
+    color: #0a1628;
   }
-  .dental-reference-mobile-links { padding: 0 10px 12px; }
+  .dental-reference-mobile-links { padding: 0 14px 12px; }
   .dental-reference-mobile-links a {
     display: flex;
     align-items: center;
     min-height: 44px;
     box-sizing: border-box;
+    color: #0a1628;
+    font-size: 15px;
+    font-weight: 600;
   }
 }
