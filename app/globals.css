@@ -10243,3 +10243,27 @@ nav.top.scrolled {
 
 
 
+
+
+/* HBS NAVBAR CLEARANCE FIX — keeps page content below the full desktop header. */
+@media (min-width: 769px) {
+  nav.top {
+    background: #FAF7F2;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  .page-wrapper {
+    padding-top: 124px;
+  }
+
+  .page-wrapper:has(> .pg) {
+    padding-top: 124px;
+  }
+}
+
+@media (max-width: 768px) {
+  nav.top {
+    background: #FAF7F2;
+  }
+}
