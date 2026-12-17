@@ -1,7 +1,6 @@
 // app/layout.tsx
 import type { Metadata } from 'next';
 import { headers } from 'next/headers';
-import Script from 'next/script';
 import { DM_Serif_Display, Fraunces, Inter, Inter_Tight, JetBrains_Mono } from 'next/font/google';
 import Navigation from './components/Navigation';
 import Footer from './components/Footer';
@@ -13,7 +12,8 @@ import StructuredData from './components/StructuredData';
 import './globals.css';
 import './accessibility.css'; // readability layer — must stay after globals.css
 import HBSChatbot from "./components/HBSChatbot";
-import AttributionCapture from './components/AttributionCapture';
+import CookieBanner from "@/components/compliance/CookieBanner";
+import ConsentGatedScript from "@/components/compliance/ConsentGatedScript";
 import Intro from '@/components/homepage/Intro';
 
 // Load fonts with display: 'swap' to prevent FOIT
@@ -129,16 +129,10 @@ export default async function RootLayout({
         <meta name="google-site-verification" content="-KfvcGQaWPa3VY7i83rcCBUx_ogHYgtOfugsaaaQpRA" />
         <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
         <meta name="google-site-verification" content="bEr7FhMP0YqUWHkHXZwVpouZShhT_lP2H6HtYNMLXKg" />
-        <Script
-          src="https://analytics.ahrefs.com/analytics.js"
-          data-key="gx2GJheLicBf9z+1yn2v9g"
-          strategy="afterInteractive"
-          nonce={nonce}
-          async
-        />
+
       </head>
       <body>
-        <AttributionCapture />
+
         <StructuredData data={organizationStructuredData} />
         <CanonicalTags />
         <ScrollToTop />
@@ -151,6 +145,12 @@ export default async function RootLayout({
         </main>
         <Footer />
         <HBSChatbot />
+        <CookieBanner />
+        <ConsentGatedScript
+          category="analytics"
+          src="https://analytics.ahrefs.com/analytics.js"
+          attrs={{ "data-key": "gx2GJheLicBf9z+1yn2v9g" }}
+        />
       </body>
     </html>
   );

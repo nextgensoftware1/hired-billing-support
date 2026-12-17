@@ -1,0 +1,150 @@
+/* Shared styles for consent form, banner, footer and notices.
+   Change the variables to match the HBS brand. */
+.root,
+.banner,
+.form,
+.footer {
+  --c-text: #1f2937;
+  --c-muted: #4b5563;
+  --c-border: #d1d5db;
+  --c-accent: #0b5cad;
+  --c-accent-text: #ffffff;
+  --c-soft: #f6f8fb;
+  --c-error: #b42318;
+}
+
+/* ---------- Cookie banner ---------- */
+.banner {
+  position: fixed;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  z-index: 9999;
+  display: flex;
+  justify-content: center;
+}
+.bannerInner {
+  max-width: 760px;
+  width: 100%;
+  background: #fff;
+  color: var(--c-text);
+  border: 1px solid var(--c-border);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.15);
+  padding: 18px 20px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+.bannerTitle { font-weight: 700; margin: 0 0 6px; font-size: 1rem; }
+.bannerText { margin: 0 0 12px; }
+.bannerText a { color: var(--c-accent); }
+.panel { display: grid; gap: 10px; margin: 6px 0 14px; }
+.toggleRow { display: flex; gap: 10px; align-items: flex-start; }
+.toggleRow input { margin-top: 4px; width: 18px; height: 18px; flex: none; }
+.bannerButtons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.btnPrimary,
+.btnSecondary,
+.btnLink {
+  font: inherit;
+  border-radius: 8px;
+  padding: 9px 16px;
+  cursor: pointer;
+}
+.btnPrimary { background: var(--c-accent); color: var(--c-accent-text); border: 1px solid var(--c-accent); font-weight: 600; }
+.btnSecondary { background: #fff; color: var(--c-text); border: 1px solid var(--c-border); font-weight: 600; }
+.btnLink { background: none; border: 0; color: var(--c-accent); text-decoration: underline; }
+.btnPrimary:focus-visible,
+.btnSecondary:focus-visible,
+.btnLink:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
+/* ---------- Consent form ---------- */
+.form { color: var(--c-text); display: grid; gap: 14px; font-size: 0.95rem; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
+.field { display: grid; gap: 6px; }
+.field label { font-weight: 600; font-size: 0.9rem; }
+.field input,
+.field select,
+.field textarea {
+  font: inherit;
+  border: 1px solid var(--c-border);
+  border-radius: 8px;
+  padding: 10px 12px;
+  background: #fff;
+  color: var(--c-text);
+}
+.field textarea { min-height: 120px; resize: vertical; }
+.req { color: var(--c-error); }
+.phiNotice {
+  background: var(--c-soft);
+  border-left: 4px solid var(--c-accent);
+  border-radius: 6px;
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  color: var(--c-muted);
+  margin: 0;
+}
+.phiWarn { color: var(--c-error); font-size: 0.85rem; margin: 0; }
+.consentBox {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--c-muted);
+}
+.consentBox input { margin-top: 3px; width: 18px; height: 18px; flex: none; }
+.consentBox a { color: var(--c-accent); }
+.submitNote { font-size: 0.8rem; color: var(--c-muted); margin: 0; }
+.submitNote a { color: var(--c-accent); }
+.submit {
+  font: inherit;
+  font-weight: 700;
+  background: var(--c-accent);
+  color: var(--c-accent-text);
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 22px;
+  cursor: pointer;
+  justify-self: start;
+}
+.submit[disabled] { opacity: 0.6; cursor: wait; }
+.error { color: var(--c-error); font-size: 0.85rem; margin: 0; }
+.success {
+  background: #ecfdf3;
+  border: 1px solid #abefc6;
+  border-radius: 8px;
+  padding: 14px 16px;
+  color: #054f31;
+}
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Small notes under CTAs ---------- */
+.ctaNote { font-size: 0.78rem; line-height: 1.45; color: var(--c-muted, #4b5563); margin: 6px 0 0; }
+.ctaNote a { color: inherit; text-decoration: underline; }
+
+/* ---------- Footer legal block ---------- */
+.footer { font-size: 0.88rem; line-height: 1.6; }
+.footerHeading { font-weight: 700; margin: 0 0 8px; }
+.footerList { list-style: none; padding: 0; margin: 0; display: grid; gap: 4px; }
+.footerList a,
+.footerList button { color: inherit; }
+.footerBottom { font-size: 0.78rem; opacity: 0.85; margin: 16px 0 0; }
+
+/* ---------- Badges ---------- */
+.badges { display: inline-flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; }
+.badge { display: inline-flex; align-items: center; gap: 4px; }
+.badge a { color: inherit; }
+
+/* ---------- Chat disclaimer ---------- */
+.chatNotice {
+  font-size: 0.78rem;
+  line-height: 1.45;
+  background: #fff8e6;
+  border: 1px solid #f5d48a;
+  color: #5c4400;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin: 0 0 8px;
+}
+.chatNotice a { color: inherit; }

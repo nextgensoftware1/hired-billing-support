@@ -1,477 +1,394 @@
-'use client';
+import type { Metadata } from "next";
+import Link from "next/link";
+import LegalPage, { legalStyles as s } from "@/components/legal/LegalPage";
+import Clause from "@/components/legal/Clause";
+import PrivacyChoicesButton from "@/components/compliance/PrivacyChoicesButton";
+import { COMPANY, POLICY_DATES, ROUTES, STAFF_LOCATIONS, VENDORS, fullAddress } from "@/config/company";
 
-import Link from 'next/link';
-import { useEffect } from 'react';
+export const metadata: Metadata = {
+  title: `Privacy Policy | ${COMPANY.shortName}`,
+  description: `How ${COMPANY.legalName} collects, uses, discloses and protects personal information.`,
+  alternates: { canonical: ROUTES.privacy },
+};
 
-export default function PrivacyPolicyPage() {
-  useEffect(() => {
-    // Nav scroll effect
-    const nav = document.getElementById('nav');
-    const handleScroll = () => {
-      if (nav) nav.classList.toggle('scrolled', window.scrollY > 8);
-    };
-    window.addEventListener('scroll', handleScroll);
+const C = COMPANY;
+const list = (a: string[]) =>
+  a.length <= 1 ? a.join("") : `${a.slice(0, -1).join(", ")} and ${a[a.length - 1]}`;
 
-    // TOC active state tracking
-    const tocLinks = document.querySelectorAll('.policy-toc-list a');
-    const sections = document.querySelectorAll('.policy-section[id]');
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            tocLinks.forEach((l) => l.classList.remove('active'));
-            const active = document.querySelector(`.policy-toc-list a[href="#${entry.target.id}"]`);
-            if (active) active.classList.add('active');
-          }
-        });
-      },
-      { threshold: 0.3, rootMargin: '-80px 0px -60% 0px' }
-    );
-
-    sections.forEach((s) => observer.observe(s));
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      observer.disconnect();
-    };
-  }, []);
-
+export default function PrivacyPage() {
   return (
-    <>
-      {/* ===== GLOBAL CSS ===== */}
-      <style jsx global>{`
-        /* ================================================================
-           HBS STANDARD PAGES — SHARED STYLESHEET
-           Design system: Fraunces · Inter Tight · JetBrains Mono
-           ================================================================ */
-
-        :root {
-          --ink:#0A1628; --ink-soft:#1B2942; --ink-mute:#475569;
-          --paper:#FAF7F2; --paper-warm:#F2EDE3; --paper-line:#E8E2D5;
-          --white:#FFFFFF;
-          --signal:#00C896; --signal-deep:#00876B; --signal-pale:rgba(0,200,150,.08);
-          --amber:#F59E0B; --amber-deep: #92400E;
-          --danger:#D64545;
-          --radius:4px; --radius-lg:12px;
-          --max:1280px; --gutter:clamp(20px,4vw,48px);
-          --serif:'Fraunces','Times New Roman',serif;
-          --sans:'Inter Tight',-apple-system,sans-serif;
-          --mono:'JetBrains Mono',monospace;
-          --ease:cubic-bezier(.22,1,.36,1);
-        }
-
-        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
-        body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.5; font-size: 16px; overflow-x: hidden; }
-        ::selection { background: var(--ink); color: var(--paper); }
-        a { color: inherit; text-decoration: none; }
-        img { max-width: 100%; display: block; }
-
-        /* Layout */
-        .container { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); }
-        .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
-
-        /* Typography */
-        .eyebrow { font-family: var(--mono); font-size: 11px; text-transform: uppercase; letter-spacing: .18em; color: var(--ink-mute); display: inline-flex; align-items: center; gap: 10px; }
-        .eyebrow::before { content: ''; width: 24px; height: 1px; background: currentColor; }
-        .eyebrow--light { color: rgba(250,247,242, 0.82); }
-        .eyebrow--light::before { background: rgba(250,247,242,.4); }
-
-    
-
-      
-
-        /* Policy Hero */
-        .policy-hero { background: var(--ink); padding: 120px 0 72px; margin-top: 40px; }
-        .policy-hero-title { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 400; letter-spacing: -.025em; color: var(--paper); margin-bottom: 16px; font-variation-settings: "opsz" 144; line-height: 1.06; }
-        .policy-hero-sub { font-size: 15px; color: rgba(250,247,242, 0.82); margin-top: 10px; }
-        .policy-date { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: rgba(250,247,242, 0.82); margin-top: 16px; }
-
-        /* Policy Layout */
-        .policy-layout { max-width: var(--max); margin: 0 auto; padding: 80px var(--gutter); display: grid; grid-template-columns: 260px 1fr; gap: 64px; align-items: start; background: var(--paper); }
-        .policy-toc { position: sticky; top: 100px; }
-        .policy-toc-title { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 1px solid var(--paper-line); }
-        .policy-toc-list { list-style: none; display: flex; flex-direction: column; gap: 4px; }
-        .policy-toc-list a { font-size: 13px; color: var(--ink-mute); padding: 5px 10px; border-radius: var(--radius); display: block; transition: all .2s; border-left: 2px solid transparent; }
-        .policy-toc-list a:hover { color: var(--signal-deep); border-left-color: var(--signal); }
-        .policy-toc-list a.active { color: var(--signal-deep); border-left-color: var(--signal); font-weight: 600; }
-        .policy-content { min-width: 0; }
-        .policy-section { margin-bottom: 64px; }
-        .policy-section:last-child { margin-bottom: 0; }
-        .policy-heading { font-family: var(--serif); font-size: 1.7rem; font-weight: 400; color: var(--ink); margin-bottom: 18px; padding-top: 24px; font-variation-settings: "opsz" 72; line-height: 1.15; }
-        .policy-subheading { font-size: 15px; font-weight: 600; color: var(--ink); margin: 20px 0 8px; }
-        .policy-text { font-size: 15px; line-height: 1.85; color: var(--ink-soft); margin-bottom: 14px; }
-        .policy-text:last-child { margin-bottom: 0; }
-        .policy-list { margin: 10px 0 14px 0; padding-left: 0; list-style: none; display: flex; flex-direction: column; gap: 7px; }
-        .policy-list li { font-size: 14px; color: var(--ink-soft); padding-left: 18px; position: relative; line-height: 1.7; }
-        .policy-list li::before { content: ''; position: absolute; left: 0; top: 8px; width: 5px; height: 5px; border-radius: 50%; background: var(--signal); }
-        .policy-divider { height: 1px; background: var(--paper-line); margin: 40px 0; }
-
-        /* Policy Notice */
-        .policy-notice { background: var(--signal-pale); border: 1px solid rgba(0,200,150,.2); border-radius: var(--radius-lg); padding: 24px 28px; margin: 24px 0; }
-        .policy-notice-label { font-family: var(--mono); font-size: 10px; letter-spacing: .14em; text-transform: uppercase; color: var(--signal-deep); margin-bottom: 10px; }
-        .policy-notice p { font-size: 14px; color: var(--ink-soft); line-height: 1.75; }
-
-        /* Contact Card */}
-        .policy-contact-card { background: var(--ink); border-radius: var(--radius-lg); padding: 32px; margin-top: 48px; }
-        .policy-contact-label { font-family: var(--mono); font-size: 10px; letter-spacing: .16em; text-transform: uppercase; color: rgba(250,247,242, 0.82); margin-bottom: 12px; }
-        .policy-contact-card h4 { font-family: var(--serif); font-size: 1.2rem; color: var(--paper); margin-bottom: 12px; font-weight: 400; }
-        .policy-contact-card p, .policy-contact-card a { font-size: 14px; color: rgba(250,247,242, 0.82); line-height: 1.7; }
-        .policy-contact-card a { color: var(--signal); font-weight: 500; }
-
-        /* Footer */
-        footer { background: var(--ink); color: rgba(250,247,242, 0.82); padding: 40px 0 28px; border-top: 1px solid rgba(255,255,255,.06); }
-        .footer-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 24px; font-size: 13px; }
-        .footer-inner a { color: rgba(250,247,242, 0.82); }
-        .footer-inner a:hover { color: var(--signal); }
-        .footer-legal { display: flex; gap: 24px; }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-          .policy-layout { grid-template-columns: 1fr; }
-          .policy-toc { position: relative; top: 0; background: var(--paper-warm); border-radius: var(--radius-lg); padding: 20px; }
-        }
-        @media (max-width: 720px) {
-          .nav-links { display: none; }
-          .policy-layout { padding: 48px var(--gutter); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          * { animation: none !important; transition: none !important; }
-        }
-      `}</style>
-
-    
-
-      {/* ===== HERO SECTION ===== */}
-      <section className="policy-hero">
-        <div className="container">
-          <div style={{ maxWidth: '700px' }}>
-            <div style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              fontFamily: 'var(--mono)',
-              fontSize: '13px',
-              textTransform: 'uppercase',
-              letterSpacing: '.16em',
-              color: '#00C896',
-              background: 'rgba(0,200,150,.08)',
-              border: '1px solid rgba(0,200,150,.2)',
-              padding: '6px 14px',
-              borderRadius: '100px',
-              marginBottom: '20px'
-            }}>
-              Legal · Privacy Policy
-            </div>
-            <h1 className="policy-hero-title">Privacy Policy</h1>
-            <p className="policy-hero-sub">Hired Billing Support — hiredbillingsupport.com</p>
-            <p className="policy-date">Effective Date: January 1, 2025 &nbsp;·&nbsp; Last Updated: November 30, 2026</p>
-          </div>
-        </div>
-      </section>
-
-      {/* ===== MAIN LAYOUT (TOC + CONTENT) ===== */}
-      <div className="policy-layout">
-        {/* TABLE OF CONTENTS */}
-        <aside className="policy-toc">
-          <div className="policy-toc-title">Contents</div>
-          <ul className="policy-toc-list">
-            <li><Link href="#introduction">1. Introduction</Link></li>
-            <li><Link href="#information-we-collect">2. Information We Collect</Link></li>
-            <li><Link href="#how-we-use">3. How We Use Information</Link></li>
-            <li><Link href="#healthcare-notice">4. Healthcare Information Notice</Link></li>
-            <li><Link href="#sharing">5. How We Share Information</Link></li>
-            <li><Link href="#cookies">6. Cookies & Tracking</Link></li>
-            <li><Link href="#security">7. Data Security</Link></li>
-            <li><Link href="#retention">8. Data Retention</Link></li>
-            <li><Link href="#your-choices">9. Your Choices</Link></li>
-            <li><Link href="#third-party">10. Third-Party Links</Link></li>
-            <li><Link href="#childrens">11. Children&apos;s Privacy</Link></li>
-            <li><Link href="#updates">12. Policy Updates</Link></li>
-            <li><Link href="#contact">13. Contact Information</Link></li>
-          </ul>
-        </aside>
-
-        {/* POLICY CONTENT */}
-        <main className="policy-content">
-          {/* SECTION 1: Introduction */}
-          <div className="policy-section" id="introduction">
-            <h2 className="policy-heading">1. Introduction</h2>
-            <p className="policy-text">
-              Hired Billing Support (&quot;HBS,&quot; &quot;we,&quot; &quot;our,&quot; or &quot;us&quot;) provides healthcare operations support services to medical practices,
-              healthcare organizations, and other healthcare industry stakeholders across the United States. We operate the website
-              located at <a href="https://hiredbillingsupport.com" style={{ color: 'var(--signal-deep)' }}>https://hiredbillingsupport.com</a> (the &quot;Website&quot;).
+    <LegalPage
+      title="Privacy Policy"
+      effective={POLICY_DATES.privacy}
+      lastUpdated={POLICY_DATES.privacy}
+      intro={
+        <p>
+          This Privacy Policy describes how {C.legalName} collects, uses, discloses and safeguards personal
+          information in connection with {C.domain} and our business communications. Mobile telephone numbers
+          and text messaging consent are addressed in Section 5. Information we process for clients as a HIPAA
+          business associate is addressed in Section 12.
+        </p>
+      }
+      sections={[
+        {
+          id: "scope",
+          title: "Scope",
+          body: (
+            <>
+              <Clause n="1.1">
+                This Privacy Policy applies to personal information that {C.legalName} (&quot;{C.abbr}&quot;,
+                &quot;we&quot;, &quot;us&quot; or &quot;our&quot;) collects through the website located at {C.domain}{" "}
+                (the &quot;Site&quot;), our automated chat assistant, and our telephone, text message and email
+                communications with business contacts, prospective clients and Site visitors.
+              </Clause>
+              <Clause n="1.2">
+                This Privacy Policy does not govern protected health information (&quot;PHI&quot;) that {C.abbr}
+                processes on behalf of its clients under a business associate agreement. That information is
+                governed by the applicable business associate agreement and by the Health Insurance Portability
+                and Accountability Act of 1996 and its implementing regulations (&quot;HIPAA&quot;), as described in
+                Section 12.
+              </Clause>
+            </>
+          ),
+        },
+        {
+          id: "collect",
+          title: "Information We Collect",
+          body: (
+            <>
+              <Clause n="2.1">We collect the following categories of personal information:</Clause>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Category</th>
+                    <th>Examples</th>
+                    <th>Source</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Identifiers and professional contact details</td>
+                    <td>Name, business email address, telephone and mobile number, practice or company name, job title, state</td>
+                    <td>You, through forms, calls, email and chat</td>
+                  </tr>
+                  <tr>
+                    <td>Inquiry content</td>
+                    <td>Services of interest, messages, chat transcripts, call notes and, with notice, call recordings</td>
+                    <td>You</td>
+                  </tr>
+                  <tr>
+                    <td>Consent records</td>
+                    <td>Consent language presented, date and time, IP address, page URL, opt-in and opt-out history</td>
+                    <td>Collected automatically when you give or withdraw consent</td>
+                  </tr>
+                  <tr>
+                    <td>Internet and device activity</td>
+                    <td>IP address, browser type, pages viewed, referring URL, landing page</td>
+                    <td>Collected automatically through cookies and similar technologies</td>
+                  </tr>
+                  <tr>
+                    <td>Advertising attribution data</td>
+                    <td>Advertising click identifiers (such as gclid, fbclid and msclkid) and campaign (UTM) parameters</td>
+                    <td>Collected automatically from the link you followed</td>
+                  </tr>
+                  <tr>
+                    <td>Commercial information</td>
+                    <td>Contracts, billing contacts, invoices and payment status</td>
+                    <td>You and your organization</td>
+                  </tr>
+                </tbody>
+              </table>
+              <Clause n="2.2">
+                We do not request, and you should not submit, PHI or sensitive personal information through the
+                Site, the chat assistant, or text messages.
+              </Clause>
+            </>
+          ),
+        },
+        {
+          id: "use",
+          title: "How We Use Personal Information",
+          body: (
+            <>
+              <Clause n="3.1">We use personal information for the following business purposes:</Clause>
+              <ol type="a">
+                <li>to respond to inquiries, schedule consultations and provide requested information;</li>
+                <li>to send text messages, place calls and send email in accordance with the consent you have given or as otherwise permitted by law;</li>
+                <li>to negotiate, perform and administer Service Agreements and client accounts;</li>
+                <li>to operate, maintain and improve the Site and the chat assistant;</li>
+                <li>to measure the effectiveness of our advertising;</li>
+                <li>to detect, prevent and respond to security incidents, fraud and abuse;</li>
+                <li>to maintain records of consent and opt-out requests; and</li>
+                <li>to comply with legal obligations and to establish, exercise or defend legal claims.</li>
+              </ol>
+              <Clause n="3.2">
+                We will not use personal information for purposes materially different from those described
+                above without providing notice and, where required by law, obtaining your consent.
+              </Clause>
+            </>
+          ),
+        },
+        {
+          id: "legal-basis-sale",
+          title: "No Sale of Personal Information",
+          body: (
+            <Clause n="4.1">
+              {C.abbr} does not sell, rent or trade personal information for monetary consideration. Our use of
+              advertising attribution data may be considered &quot;sharing&quot; for cross-context behavioral
+              advertising under certain state laws; you may opt out as described in Section 10.
+            </Clause>
+          ),
+        },
+        {
+          id: "sms",
+          title: "Mobile Information and Text Messaging",
+          body: (
+            <>
+              <Clause n="5.1">
+                If you opt in to our text messaging program, we use your mobile number to deliver the messages
+                described in our <Link href={ROUTES.sms}>SMS Terms &amp; Conditions</Link>, through our messaging
+                provider, {VENDORS.calling}, acting solely on our behalf.
+              </Clause>
+              <Clause n="5.2">
+                <span className={s.highlight}>
+                  No mobile information will be shared with third parties or affiliates for marketing or
+                  promotional purposes. All of the categories of disclosure described in this Privacy Policy
+                  exclude text messaging originator opt-in data and consent; this information will not be shared
+                  with any third parties.
+                </span>
+              </Clause>
+              <Clause n="5.3">
+                You may opt out at any time by replying STOP, and request assistance by replying HELP. Message
+                and data rates may apply.
+              </Clause>
+            </>
+          ),
+        },
+        {
+          id: "disclosure",
+          title: "Disclosure of Personal Information",
+          body: (
+            <>
+              <Clause n="6.1">
+                Subject to Section 5.2, we disclose personal information only to the following recipients:
+              </Clause>
+              <ol type="a">
+                <li>
+                  <strong>Service providers</strong> that process personal information on our behalf under written
+                  contracts restricting their use of it, including {VENDORS.calling} (telephone and text
+                  messaging), {VENDORS.email} (email), {VENDORS.formEmail} (website form delivery),{" "}
+                  {list(VENDORS.chatAI)} (chat assistant processing), {VENDORS.analytics} (website analytics),{" "}
+                  {VENDORS.crm} (customer relationship management) and {VENDORS.hosting} (website hosting);
+                </li>
+                <li>
+                  <strong>Advertising platforms</strong>, limited to advertising click identifiers and conversion
+                  events used to measure campaign performance
+                  {VENDORS.adPlatforms.length ? ` (${list(VENDORS.adPlatforms)})` : ""};
+                </li>
+                <li>
+                  <strong>Professional advisers</strong>, auditors and insurers bound by duties of confidentiality;
+                </li>
+                <li>
+                  <strong>Governmental authorities and other parties</strong> where we believe in good faith that
+                  disclosure is required by law, subpoena or court order, or is necessary to protect the rights,
+                  property or safety of {C.abbr}, our clients or others; and
+                </li>
+                <li>
+                  <strong>A successor entity</strong> in connection with a merger, acquisition, financing or sale of
+                  assets, subject to the commitments in this Privacy Policy.
+                </li>
+              </ol>
+            </>
+          ),
+        },
+        {
+          id: "international",
+          title: "Workforce Locations and International Access",
+          body: (
+            <Clause n="7.1">
+              {C.abbr} personnel and contractors who support our operations are located in{" "}
+              {list(STAFF_LOCATIONS)}. Personal information may be accessed from those locations. All such
+              access is subject to written confidentiality obligations, role-based access controls and the
+              safeguards described in Section 9.
+            </Clause>
+          ),
+        },
+        {
+          id: "cookies",
+          title: "Cookies and Similar Technologies",
+          body: (
+            <Clause n="8.1">
+              We use strictly necessary cookies, a first-party attribution cookie (<code>hbs_attribution</code>,
+              retained for up to ninety (90) days), and {VENDORS.analytics} web analytics. A description of each
+              technology and the choices available to you appears in our{" "}
+              <Link href={ROUTES.cookies}>Cookie Policy</Link>.
+            </Clause>
+          ),
+        },
+        {
+          id: "security",
+          title: "Data Security",
+          body: (
+            <>
+              <Clause n="9.1">
+                We maintain reasonable administrative, technical and physical safeguards designed to protect
+                personal information, including encryption in transit, multi-factor authentication, role-based
+                access, logging and monitoring, workforce training and vendor due diligence, consistent with
+                New York General Business Law § 899-bb.
+              </Clause>
+              <Clause n="9.2">
+                No method of transmission or storage is completely secure. In the event of a breach of security
+                affecting your personal information, we will provide notice as required by applicable law,
+                including New York General Business Law § 899-aa.
+              </Clause>
+            </>
+          ),
+        },
+        {
+          id: "rights",
+          title: "Your Privacy Rights",
+          body: (
+            <>
+              <Clause n="10.1" title="Rights.">
+                Depending on your state of residence, you may have the right to: (a) know and access the
+                personal information we hold about you; (b) correct inaccurate personal information; (c) delete
+                personal information; (d) obtain a portable copy; (e) opt out of the sale or sharing of personal
+                information, targeted advertising and profiling; and (f) not receive discriminatory treatment for
+                exercising these rights. Residents of California have these rights under the California Consumer
+                Privacy Act, as amended, including with respect to personal information collected in a
+                business-to-business context. We do not use or disclose sensitive personal information for
+                purposes that would give rise to a right to limit.
+              </Clause>
+              <Clause n="10.2" title="Submitting a Request.">
+                You may submit a request by email to{" "}
+                <a href={`mailto:${C.emails.privacy}`}>{C.emails.privacy}</a>, by telephone at {C.phones.support}, or
+                through the <PrivacyChoicesButton>Your Privacy Choices</PrivacyChoicesButton> link.
+              </Clause>
+              <Clause n="10.3" title="Verification and Timing.">
+                We will verify your request by matching information you provide with information we maintain.
+                We will confirm receipt within ten (10) business days and respond within forty-five (45) days,
+                which may be extended once by an additional forty-five (45) days with notice to you.
+              </Clause>
+              <Clause n="10.4" title="Authorized Agents.">
+                An authorized agent may submit a request on your behalf with your signed written permission,
+                subject to verification of your identity.
+              </Clause>
+              <Clause n="10.5" title="Appeals.">
+                If we decline to act on your request, you may appeal by replying to our decision. We will respond
+                to an appeal within the period required by the law of your state. If the appeal is denied, you
+                may contact the Attorney General of your state.
+              </Clause>
+              <Clause n="10.6" title="Global Privacy Control.">
+                We treat a Global Privacy Control signal sent by your browser as a valid request to opt out of
+                the sale or sharing of personal information for that browser.
+              </Clause>
+            </>
+          ),
+        },
+        {
+          id: "marketing",
+          title: "Communication Preferences",
+          body: (
+            <Clause n="11.1">
+              You may stop text messages by replying STOP, stop telephone calls by informing the caller or
+              contacting us, and stop marketing email by using the unsubscribe link in any message. Opt-out
+              requests are processed within ten (10) business days. We may continue to send communications
+              necessary to perform services you have requested. Further detail is set out in our{" "}
+              <Link href={ROUTES.communications}>Communications Policy</Link>.
+            </Clause>
+          ),
+        },
+        {
+          id: "hipaa",
+          title: "Protected Health Information",
+          body: (
+            <>
+              <Clause n="12.1">
+                The Site is not designed to collect PHI and is not a HIPAA-covered system.
+              </Clause>
+              <Clause n="12.2">
+                When {C.abbr} provides services involving PHI, it does so as a business associate of its client
+                covered entities, under a signed business associate agreement and in accordance with the HIPAA
+                Privacy, Security and Breach Notification Rules (45 C.F.R. Parts 160 and 164). Our safeguards are
+                summarized on our <Link href={ROUTES.hipaa}>HIPAA &amp; Security</Link> page.
+              </Clause>
+              <Clause n="12.3">
+                Patients seeking access to, or amendment of, their health information should contact their
+                healthcare provider, which controls that information.
+              </Clause>
+            </>
+          ),
+        },
+        {
+          id: "retention",
+          title: "Retention",
+          body: (
+            <>
+              <Clause n="13.1">
+                We retain personal information for no longer than reasonably necessary for the purposes for which
+                it was collected, subject to the following periods:
+              </Clause>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Record</th>
+                    <th>Retention period</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr><td>Inquiries that do not result in an engagement</td><td>24 months after last contact</td></tr>
+                  <tr><td>Client contracts and business records</td><td>Term of the relationship plus 7 years</td></tr>
+                  <tr><td>Text message and call consent and opt-out records</td><td>5 years after the last communication</td></tr>
+                  <tr><td>Call recordings</td><td>12 months, unless subject to a legal hold</td></tr>
+                  <tr><td>Chat transcripts</td><td>12 months</td></tr>
+                  <tr><td>Attribution cookie (hbs_attribution)</td><td>90 days</td></tr>
+                </tbody>
+              </table>
+              <Clause n="13.2">
+                PHI processed on behalf of clients is returned or destroyed as required by the applicable business
+                associate agreement.
+              </Clause>
+            </>
+          ),
+        },
+        {
+          id: "children",
+          title: "Children",
+          body: (
+            <Clause n="14.1">
+              The Site is intended for business users and is not directed to individuals under sixteen (16)
+              years of age. We do not knowingly collect personal information from such individuals and will
+              delete any such information of which we become aware.
+            </Clause>
+          ),
+        },
+        {
+          id: "changes",
+          title: "Changes to This Privacy Policy",
+          body: (
+            <Clause n="15.1">
+              We may amend this Privacy Policy by posting a revised version with an updated &quot;Last
+              updated&quot; date. Where required by law, we will provide additional notice of material changes.
+            </Clause>
+          ),
+        },
+        {
+          id: "contact",
+          title: "Contact",
+          body: (
+            <p>
+              {C.legalName}
+              <br />
+              Attn: Privacy Officer
+              <br />
+              {fullAddress()}
+              <br />
+              <a href={`mailto:${C.emails.privacy}`}>{C.emails.privacy}</a> ·{" "}
+              <a href={`tel:${C.phones.supportTel}`}>{C.phones.support}</a>
             </p>
-            <p className="policy-text">
-              We respect the privacy of individuals who visit our Website or submit information to us through our inquiry forms,
-              consultation requests, or other contact channels. This Privacy Policy describes how we collect, use, store, and protect
-              information submitted through the Website, and the choices available to you regarding that information.
-            </p>
-            <p className="policy-text">By using this Website or submitting information to us, you acknowledge that you have read this Privacy Policy.</p>
-          </div>
-          <div className="policy-divider"></div>
-
-          {/* SECTION 2: Information We Collect */}
-          <div className="policy-section" id="information-we-collect">
-            <h2 className="policy-heading">2. Information We Collect</h2>
-            <p className="policy-text">We may collect the following categories of information when you use our Website or contact us:</p>
-
-            <h3 className="policy-subheading">Information You Provide Directly</h3>
-            <ul className="policy-list">
-              <li>Name and contact information (email address, phone number)</li>
-              <li>Business or practice name</li>
-              <li>Service interest and message details submitted through the contact form</li>
-              <li>Messages submitted through the website chatbot and, if provided, name, organization, email, phone, state, and service interest</li>
-            </ul>
-
-            <h3 className="policy-subheading">Information Collected Automatically</h3>
-            <p className="policy-text">When you visit the Website, we or our service providers may automatically collect certain technical and usage information, including:</p>
-            <ul className="policy-list">
-              <li>IP address used by the contact endpoint for abuse prevention and rate limiting</li>
-              <li>Website usage information collected by the Ahrefs analytics script</li>
-              <li>Advertising click identifiers, campaign parameters, landing page, and referrer when present in the page URL (see Section 6)</li>
-            </ul>
-
-            <h3 className="policy-subheading">Information From Business Communications</h3>
-            <p className="policy-text">If you contact us by email, phone, or through the Website, we may retain records of those communications, including the content of your messages and any follow-up correspondence.</p>
-          </div>
-          <div className="policy-divider"></div>
-
-          {/* SECTION 3: How We Use Information */}
-          <div className="policy-section" id="how-we-use">
-            <h2 className="policy-heading">3. How We Use Information</h2>
-            <p className="policy-text">We use the information we collect for the following purposes:</p>
-            <ul className="policy-list">
-              <li>Responding to inquiries, consultation requests, or service interest submissions</li>
-              <li>Operating the website chatbot and responding to messages submitted through it</li>
-              <li>Providing information about HBS services</li>
-              <li>Understanding website usage through the existing analytics service</li>
-              <li>Protecting against fraud, unauthorized use, or security incidents</li>
-              <li>Complying with applicable legal obligations</li>
-            </ul>
-            <p className="policy-text">
-              We use information only for the purposes described in this policy or as otherwise disclosed at the time of collection.
-              We do not use personal information submitted through the Website for purposes unrelated to our services without appropriate notice or consent.
-            </p>
-          </div>
-          <div className="policy-divider"></div>
-
-          {/* SECTION 4: Healthcare Information Notice */}
-          <div className="policy-section" id="healthcare-notice">
-            <h2 className="policy-heading">4. Healthcare Information Notice</h2>
-            <div className="policy-notice">
-              <div className="policy-notice-label">Important — Healthcare Visitors</div>
-              <p>
-                This Website is intended for healthcare professionals, practice administrators, billing managers, operations leaders,
-                and other business users in the healthcare industry — not for patients seeking care. Patients should contact their healthcare
-                provider or practice directly with questions about their health, treatment, or billing.
-              </p>
-            </div>
-            <p className="policy-text">
-              Hired Billing Support provides administrative and operational support services to healthcare organizations. In the course of those
-              services, we may access or process information that relates to healthcare operations on behalf of our clients. Any such access occurs
-              under appropriate written agreements and within the specific scope authorized by the client organization.
-            </p>
-            <p className="policy-text">
-              The general contact forms and inquiry channels on this Website are not intended for the submission of patient health information or
-              other protected health information as defined under the Health Insurance Portability and Accountability Act (HIPAA) or applicable state law.
-              Visitors and inquirers should not submit patient-specific health information through general Website contact forms.
-            </p>
-            <p className="policy-text">
-              Where HBS enters into a service relationship with a healthcare organization that involves access to protected health information,
-              appropriate written agreements — including, where required, a Business Associate Agreement — will be established prior to the
-              commencement of any such services. This policy does not constitute or replace such agreements.
-            </p>
-            <p className="policy-text">
-              Nothing in this Privacy Policy constitutes a representation that Hired Billing Support is a covered entity under HIPAA or that
-              this Website is a HIPAA-compliant platform for the submission of patient health information.
-            </p>
-          </div>
-          <div className="policy-divider"></div>
-
-          {/* SECTION 5: How We Share Information */}
-          <div className="policy-section" id="sharing">
-            <h2 className="policy-heading">5. How We Share Information</h2>
-            <p className="policy-text">
-              Hired Billing Support does not sell, rent, or trade personal information submitted through this Website to third parties for their marketing purposes.
-            </p>
-            <p className="policy-text">We may share information in the following circumstances:</p>
-
-            <h3 className="policy-subheading">Internal Team Members</h3>
-            <p className="policy-text">
-              Information submitted through the Website may be accessed by HBS team members responsible for responding to inquiries,
-              conducting consultations, or delivering services.
-            </p>
-
-            <h3 className="policy-subheading">Service Providers</h3>
-            <p className="policy-text">
-              Contact form submissions are delivered through the Website&apos;s configured SMTP email service. The website chatbot sends
-              messages to Groq to generate replies and uses Pinecone to retrieve relevant website information. When the chatbot captures
-              a lead, the lead details and conversation are sent through the existing Resend email endpoint. Ahrefs provides website
-              analytics. These services may process information needed to provide their respective functions.
-            </p>
-
-            <h3 className="policy-subheading">Legal and Regulatory Purposes</h3>
-            <p className="policy-text">
-              We may disclose information if we are required to do so by applicable law, court order, or legal process, or if we believe
-              disclosure is necessary to protect the rights, property, or safety of HBS, our clients, or others.
-            </p>
-
-            <h3 className="policy-subheading">Business Transfers</h3>
-            <p className="policy-text">
-              In the event of a merger, acquisition, sale, or transfer of all or part of our business assets, information we hold may be
-              transferred as part of that transaction. We will provide notice if such a transfer affects the handling of your information.
-            </p>
-
-            <h3 className="policy-subheading">With Your Direction</h3>
-            <p className="policy-text">
-              With your direction or within the scope of a service relationship, we may share information with parties necessary to deliver
-              the services you have requested.
-            </p>
-          </div>
-          <div className="policy-divider"></div>
-
-          {/* SECTION 6: Cookies & Tracking */}
-          <div className="policy-section" id="cookies">
-            <h2 className="policy-heading">6. Cookies and Tracking Technologies</h2>
-            <p className="policy-text">
-              The Website stores an `hbs_attribution` cookie for up to 90 days when attribution information is available. It may contain
-              advertising click identifiers, campaign parameters, the landing page, and the referrer so that information can accompany
-              a contact form submission.
-            </p>
-
-            <p className="policy-text">The Website also loads the existing Ahrefs analytics script. It does not use Google Analytics or Google Tag Manager.</p>
-
-            <h3 className="policy-subheading">Managing Cookies</h3>
-            <p className="policy-text">
-              You can remove cookies through your browser settings. Blocking the attribution cookie will not prevent the contact form from working.
-            </p>
-          </div>
-          <div className="policy-divider"></div>
-
-          {/* SECTION 7: Data Security */}
-          <div className="policy-section" id="security">
-            <h2 className="policy-heading">7. Data Security</h2>
-            <p className="policy-text">
-              We take reasonable administrative, technical, and organizational measures to protect information submitted through this Website
-              from unauthorized access, disclosure, alteration, or destruction. These measures are reviewed and updated as appropriate.
-            </p>
-            <p className="policy-text">
-              However, no method of transmitting or storing data over the internet is completely secure. While we strive to protect
-              information submitted to us, we cannot guarantee absolute security. In the event of a security incident that affects
-              information you have submitted, we will take appropriate steps consistent with applicable law.
-            </p>
-            <p className="policy-text">
-              We encourage you to be mindful of the information you share through any online platform. If you have reason to believe your
-              interaction with us is no longer secure, please contact us at the information provided in Section 13.
-            </p>
-          </div>
-          <div className="policy-divider"></div>
-
-          {/* SECTION 8: Data Retention */}
-          <div className="policy-section" id="retention">
-            <h2 className="policy-heading">8. Data Retention</h2>
-            <p className="policy-text">
-              We retain information submitted through this Website for as long as reasonably necessary for the purposes described in this
-              policy, including to respond to inquiries, evaluate service fit, deliver services, comply with legal obligations, resolve
-              disputes, and support our internal business operations.
-            </p>
-            <p className="policy-text">
-              When information is no longer needed for these purposes, we take reasonable steps to securely delete or de-identify it.
-              Specific retention periods may vary depending on the type of information, the nature of the relationship, and applicable
-              legal requirements.
-            </p>
-          </div>
-          <div className="policy-divider"></div>
-
-          {/* SECTION 9: Your Choices */}
-          <div className="policy-section" id="your-choices">
-            <h2 className="policy-heading">9. Your Choices</h2>
-            <p className="policy-text">
-              Subject to applicable law, you may have the following choices regarding the information we hold about you:
-            </p>
-            <ul className="policy-list">
-              <li><strong>Access:</strong> You may request information about what personal information we hold about you.</li>
-              <li><strong>Correction:</strong> If you believe information we hold about you is inaccurate or incomplete, you may request correction.</li>
-              <li><strong>Deletion:</strong> In certain circumstances, you may request deletion of personal information we hold about you, subject to any legal or operational requirements that require us to retain it.</li>
-              <li><strong>Opt-out of marketing communications:</strong> If you receive marketing or promotional communications from us, you may opt out at any time by following the unsubscribe instructions in those communications or by contacting us directly.</li>
-              <li><strong>Cookie preferences:</strong> You may manage cookie preferences through your browser settings, as described in Section 6.</li>
-            </ul>
-            <p className="policy-text">
-              To exercise any of these choices, please contact us using the information in Section 13. We will respond to requests
-              within a reasonable timeframe and in accordance with applicable legal requirements. We may need to verify your identity
-              before processing certain requests.
-            </p>
-          </div>
-          <div className="policy-divider"></div>
-
-          {/* SECTION 10: Third-Party Links */}
-          <div className="policy-section" id="third-party">
-            <h2 className="policy-heading">10. Third-Party Links</h2>
-            <p className="policy-text">
-              This Website may contain links to third-party websites, platforms, or resources. These links are provided for convenience
-              and informational purposes only. Hired Billing Support does not control the content, privacy practices, or data handling of
-              third-party websites and is not responsible for their policies or practices.
-            </p>
-            <p className="policy-text">
-              We encourage you to review the privacy policies of any third-party websites you visit through links on our Website. The
-              presence of a link does not constitute an endorsement by HBS.
-            </p>
-          </div>
-          <div className="policy-divider"></div>
-
-          {/* SECTION 11: Children's Privacy */}
-          <div className="policy-section" id="childrens">
-            <h2 className="policy-heading">11. Children&apos;s Privacy</h2>
-            <p className="policy-text">
-              This Website is intended for use by business professionals in the healthcare industry and is not directed to, and does not
-              knowingly collect personal information from, children under the age of 13 (or under the applicable age of digital consent
-              in applicable jurisdictions).
-            </p>
-            <p className="policy-text">
-              If we become aware that we have inadvertently received personal information from a child, we will take reasonable steps to
-              delete such information from our records promptly. If you believe we may have collected information from a child, please
-              contact us using the information in Section 13.
-            </p>
-          </div>
-          <div className="policy-divider"></div>
-
-          {/* SECTION 12: Policy Updates */}
-          <div className="policy-section" id="updates">
-            <h2 className="policy-heading">12. Updates to This Policy</h2>
-            <p className="policy-text">
-              We may update this Privacy Policy from time to time to reflect changes in our practices, the Website, or applicable law.
-              When we update this policy, we will revise the &quot;Last Updated&quot; date at the top of this page.
-            </p>
-            <p className="policy-text">
-              We encourage you to review this Privacy Policy periodically to stay informed about how we handle information. Your continued
-              use of the Website after any update constitutes acknowledgment of the updated policy.
-            </p>
-            <p className="policy-text">
-              For significant changes that materially affect how we handle information you have previously submitted, we will make
-              reasonable efforts to provide notice through the Website or through direct communication where appropriate.
-            </p>
-          </div>
-          <div className="policy-divider"></div>
-
-          {/* SECTION 13: Contact Information */}
-          <div className="policy-section" id="contact">
-            <h2 className="policy-heading">13. Contact Information</h2>
-            <p className="policy-text">
-              For questions about this Privacy Policy or to make a privacy-related request, contact Hired Billing Support:
-            </p>
-            <div className="policy-contact-card">
-              <h4>Hired Billing Support</h4>
-              <p><a href="mailto:hello@hiredbillingsupport.com">hello@hiredbillingsupport.com</a></p>
-              <p><a href="tel:+16072601528">+1 (607) 260-1528</a></p>
-              <p>30 Bridge Road, Nanuet, NY 10954, United States</p>
-            </div>
-          </div>
-        </main>
-      </div>
-
-     
-    </>
+          ),
+        },
+      ]}
+    />
   );
 }

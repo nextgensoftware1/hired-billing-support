@@ -127,6 +127,13 @@ export default function Footer() {
               <li><Link href="/hipaa">HIPAA Compliance</Link></li>
               <li><Link href="/baa">BAA Agreement</Link></li> */}
               <li><Link href="/privacy-policy">Privacy Policy</Link></li>
+              <li><Link href="/terms-of-service">Terms of Service</Link></li>
+              <li><Link href="/sms-terms-and-conditions">SMS Terms &amp; Conditions</Link></li>
+              <li><Link href="/communications-policy">Communications Policy</Link></li>
+              <li><Link href="/cookie-policy">Cookie Policy</Link></li>
+              <li><Link href="/hipaa-security">HIPAA &amp; Data Security</Link></li>
+              <li><Link href="/accessibility">Accessibility</Link></li>
+              <li><button type="button" onClick={() => window.dispatchEvent(new Event("hbs:open-privacy-choices"))}>Your Privacy Choices</button></li>
               <li><Link href="/medical/mips">Compliance &amp; MIPS Reporting</Link></li>
             </ul>
           </div>

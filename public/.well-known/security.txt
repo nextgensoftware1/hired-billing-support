@@ -1,0 +1,5 @@
+Contact: mailto:security@hiredbillingsupport.com
+Expires: 2027-12-31T23:59:59.000Z
+Preferred-Languages: en
+Policy: https://www.hiredbillingsupport.com/hipaa-security
+Canonical: https://www.hiredbillingsupport.com/.well-known/security.txt
