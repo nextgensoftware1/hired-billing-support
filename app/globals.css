@@ -14,6 +14,8 @@
     --radius-lg: 12px;
     --radius-xl:20px;
     --max: 1280px;
+    --hbs-desktop-header-height: 132px;
+    --hbs-hero-top-gap: clamp(40px, 4vw, 64px);
     --gutter: clamp(20px, 4vw, 48px);
     --serif: 'Fraunces', 'Times New Roman', serif;
     --sans: 'Inter Tight', -apple-system, sans-serif;
@@ -621,7 +623,7 @@ nav.top.scrolled {
 /* Hero */
 .hero {
     position: relative;
-    padding: clamp(84px, 9vw, 132px) var(--gutter);
+    padding: var(--hbs-hero-top-gap, clamp(40px, 4vw, 64px)) var(--gutter) clamp(64px, 7vw, 96px);
     min-height: auto;
     display: flex;
     align-items: center;
@@ -687,7 +689,7 @@ nav.top.scrolled {
     }
 
     .hero {
-        padding: clamp(72px, 8vw, 96px) var(--gutter);
+        padding: clamp(36px, 5vw, 56px) var(--gutter) clamp(56px, 7vw, 80px);
     }
 
     .hero h1 {
@@ -9451,7 +9453,7 @@ nav.top.scrolled {
 }
 
 
-.home-page .hero-in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 80px); align-items: center; padding-block: clamp(56px, 8vw, 110px) clamp(64px, 8vw, 100px); }
+.home-page .hero-in { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(40px, 6vw, 80px); align-items: center; padding-block: clamp(40px, 4vw, 64px) clamp(64px, 8vw, 100px); }
 
 
 .home-page .hero h1 { font-size: clamp(44px, 6.4vw, 84px); font-weight: 400; }
@@ -10254,11 +10256,7 @@ nav.top.scrolled {
   }
 
   .page-wrapper {
-    padding-top: 124px;
-  }
-
-  .page-wrapper:has(> .pg) {
-    padding-top: 124px;
+    padding-top: var(--hbs-desktop-header-height, 132px);
   }
 }
 

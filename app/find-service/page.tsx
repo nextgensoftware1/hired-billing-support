@@ -78,11 +78,11 @@ export default function FindServicesPage() {
         .btn-signal:hover{background:var(--signal-deep);color:var(--paper)}
         .btn-lg{padding:14px 28px;font-size:15px}
 
-        .consultation-hero{background:var(--paper);padding:140px 0 100px;position:relative;overflow:hidden}
+        .consultation-hero{background:var(--paper);padding:64px 0 84px;position:relative;overflow:hidden}
         .consultation-hero-bg{position:absolute;inset:0;pointer-events:none}
         .consultation-hero-bg svg{width:100%;height:100%}
         .consultation-hero-grain{position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");opacity:.4}
-        .consultation-hero-inner{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:1fr 440px;gap:64px;align-items:center}
+        .consultation-hero-inner{position:relative;z-index:1;max-width:var(--max);margin:0 auto;padding:0 var(--gutter);display:grid;grid-template-columns:1fr 440px;gap:64px;align-items:start}
         .consultation-hero-badge{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.16em;color:var(--signal-deep);background:rgba(0,200,150,.08);border:1px solid rgba(0,200,150,.2);padding:6px 14px;border-radius:100px;margin-bottom:24px}
         .consultation-hero-title{font-family:var(--serif);font-size:50px;font-weight:400;letter-spacing:-.025em;line-height:1.15;color:var(--ink);margin:24px 0 28px;font-variation-settings:"opsz" 144}
         .consultation-hero-title em{font-style:italic;font-weight:300;color:var(--ink-mute)}
@@ -289,7 +289,7 @@ export default function FindServicesPage() {
         }
         @media(max-width:720px){
           .consultation-section{padding:64px 0}
-          .consultation-hero{padding:110px 0 72px}
+          .consultation-hero{padding:48px 0 56px}
           .consultation-hero-title{font-size:clamp(34px,9vw,58px);margin:18px 0 24px}
           .consultation-hero-subtitle{font-size:16px;max-width:100%;margin-top:22px}
           .consultation-hero-lede{font-size:15px;max-width:100%;margin-top:16px;margin-bottom:28px}
