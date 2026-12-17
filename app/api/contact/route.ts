@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { COMPANY } from "@/config/company";
-import { CONSENT_TEXT, CONSENT_VERSION } from "@/lib/consent-text";
+import { CONSENT_TEXT, CONSENT_VERSION, submitText } from "@/lib/consent-text";
 
 /**
  * POST /api/contact
@@ -26,11 +26,12 @@ type Body = {
   email?: string;
   phone?: string;
   company?: string;
-  role?: string;
   interest?: string;
+  bestTime?: string;
+  buttonLabel?: string;
   message?: string;
   website?: string; // honeypot
-  consent?: { sms?: boolean; calls?: boolean; email?: boolean };
+  consent?: { sms?: boolean; calls?: boolean };
   variant?: string;
   source?: string | null;
   pageUrl?: string;
@@ -65,7 +66,6 @@ export async function POST(req: NextRequest) {
   const message = clip(body.message, 3000);
   const sms = body.consent?.sms === true;
   const calls = body.consent?.calls === true;
-  const emailOptIn = body.consent?.email === true;
   const phoneRaw = clip(body.phone, 30);
   const phone = phoneRaw ? normalizePhone(phoneRaw) : null;
 
@@ -100,8 +100,7 @@ export async function POST(req: NextRequest) {
     phone,
     sms: { granted: sms, text: sms ? CONSENT_TEXT.sms : null },
     calls: { granted: calls, text: calls ? CONSENT_TEXT.calls : null },
-    emailMarketing: { granted: emailOptIn, text: emailOptIn ? CONSENT_TEXT.email : null },
-    termsAcknowledged: { text: CONSENT_TEXT.submit },
+    termsAndEmailNotice: { text: submitText(clip(body.buttonLabel, 40) || "Send Message") },
   };
 
   const lead = {
@@ -109,8 +108,9 @@ export async function POST(req: NextRequest) {
     email,
     phone,
     company: clip(body.company, 160),
-    role: clip(body.role, 100),
     interest: clip(body.interest, 80),
+    bestTimeToCall: clip(body.bestTime, 60),
+    form: clip(body.variant, 20),
     message,
   };
 

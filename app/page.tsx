@@ -2,6 +2,7 @@ import Icon from '@/components/homepage/Icon';
 import ProblemFilter from '@/components/homepage/ProblemFilter';
 import { Closing, Faq, ProblemCard } from '@/components/homepage/Blocks';
 import { JsonLd, faqLd } from '@/components/homepage/Seo';
+import CtaNote from '@/components/compliance/CtaNote';
 import {
   aiFlow, aiPoints, audienceCards, faqs, model, sampleWorkflow, security, services, specialties, ticker,
 } from '@/lib/homepage-content';
@@ -26,9 +27,10 @@ export default function Home() {
               virtual assistants, embedded in your practice&apos;s workflow.
             </p>
             <div className="actions">
-              <a className="btn btn-signal btn-lg" href="/contact">Get a free consultation <Icon name="arrow" size={18} /></a>
+              <a className="btn btn-signal btn-lg" href="/hire">Get a free consultation <Icon name="arrow" size={18} /></a>
               <a className="btn btn-ghost btn-lg" href="/CostROIcalculator">Cost &amp; ROI calculator</a>
             </div>
+            <CtaNote kind="consultation" />
           </div>
           <div className="workflow-card">
             <div className="workflow-head">
@@ -176,7 +178,10 @@ export default function Home() {
               <p className="eyebrow">Security &amp; workflow</p>
               <h2 id="sec-h">Discuss your requirements <em>before an engagement.</em></h2>
             </div>
-            <a className="btn btn-ink btn-lg" href="/contact"><Icon name="lock" size={18} /> Ask about security</a>
+            <div>
+              <a className="btn btn-ink btn-lg" href="/hipaa-security"><Icon name="lock" size={18} /> Ask about security</a>
+              <CtaNote kind="security" />
+            </div>
           </div>
           <div className="sec-grid">
             {security.map((s) => (

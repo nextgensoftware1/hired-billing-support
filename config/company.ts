@@ -47,10 +47,19 @@ export const COMPANY = {
 export const STAFF_LOCATIONS = ["the United States", "Pakistan"]; // TODO: confirm
 
 /**
- * Vendors listed in the Privacy Policy. Keep this list TRUE and COMPLETE.
- * Remove any you do not use; add any you do.
+ * VENDOR DISCLOSURE
+ * NAME_VENDORS = false (recommended): policies describe vendors by CATEGORY only
+ *   ("our telecommunications and text-messaging provider"). Legally sufficient
+ *   (CCPA requires categories; 10DLC and HIPAA do not require names) and you
+ *   never have to edit the policy when you switch tools.
+ * NAME_VENDORS = true: policies name each vendor below. Keep the list TRUE.
+ *
+ * Either way, keep VENDOR_NAMES accurate: it is your internal record and what
+ * you send prospects during security review.
  */
-export const VENDORS = {
+export const NAME_VENDORS = false;
+
+export const VENDOR_NAMES = {
   calling: "RingCentral",
   email: "Google Workspace", // TODO: or "Microsoft 365"
   formEmail: "Resend",
@@ -58,9 +67,12 @@ export const VENDORS = {
   analytics: "Ahrefs",
   crm: "HubSpot", // TODO: your CRM
   hosting: "Vercel", // TODO: your host
-  chatPlatform: "HBS (custom chat widget)", // TODO: confirm
+  chatPlatform: "HBS chat widget", // TODO: confirm
   adPlatforms: ["Google Ads", "Meta", "LinkedIn"] as string[], // TODO: only those you actually run
 };
+
+/** Kept for backwards compatibility with earlier imports. */
+export const VENDORS = VENDOR_NAMES;
 
 /** Do you hold a SOC 2 report from a CPA firm? Controls the badge text. */
 export const HAS_SOC2_REPORT = false; // TODO
@@ -88,6 +100,9 @@ export const ROUTES = {
   hipaa: "/hipaa-security",
   accessibility: "/accessibility",
   contact: "/contact",
+  hire: "/hire",
+  freeAudit: "/free-audit",
+  requestCall: "/request-a-call",
 } as const;
 
 export const fullAddress = () =>

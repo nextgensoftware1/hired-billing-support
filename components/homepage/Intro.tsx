@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
 import { introColumns, introErrors, introWords } from '@/lib/homepage-content';
+import CtaNote from '@/components/compliance/CtaNote';
 import Icon from './Icon';
 
 /** Seconds the question waits before opening the site on its own. */
@@ -145,6 +146,7 @@ export default function Intro() {
           <p>Denied claims, aging AR, missed pre-auths, empty schedules. We put every piece back where it belongs.</p>
           <ul className="intro-who"><li>Dental practices</li><li>Medical practices</li><li>Growing practices</li></ul>
           <button className="btn btn-signal btn-lg" onClick={fix}>Get workflow fixed <Icon name="arrow" size={18} stroke={2.2} /></button>
+          <CtaNote kind="fixWorkflow" />
           <div className="intro-timer">
             <span>{left > 0 ? `Opening the website in ${left}s` : 'Opening the website…'}</span>
             <div className="intro-bar"><i key={`${runId}-${phase}`} style={{ animationDuration: `${WAIT_SECONDS}s`, animationPlayState: phase === 'ask' ? 'running' : 'paused' }} /></div>

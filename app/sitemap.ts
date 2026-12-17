@@ -32,6 +32,7 @@ const staticRoutes: SitemapRoute[] = [
   { url: `${baseUrl}/contact`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${baseUrl}/free-audit`, changeFrequency: 'monthly', priority: 0.8 },
   { url: `${baseUrl}/hire`, changeFrequency: 'monthly', priority: 0.8 },
+  { url: `${baseUrl}/request-a-call`, changeFrequency: 'monthly', priority: 0.7 },
   { url: `${baseUrl}/CostROIcalculator`, changeFrequency: 'monthly', priority: 0.7 },
 
   // Blog and case-study index pages (blog was missing)

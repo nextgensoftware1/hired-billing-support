@@ -716,7 +716,7 @@ export default function FindServicesPage() {
                 <h4>Not sure which service — or which combination of services — fits your organization?</h4>
                 <p>
                   If you need a broader conversation about how HBS would operate inside your organization as an embedded partner — rather than matching a single service to a single problem — the{' '}
-                  <a href="/explore-partnership" style={{ color: 'var(--signal-deep)', fontWeight: 600 }}>Explore Partnership</a>{' '}
+                  <a href="/hire" style={{ color: 'var(--signal-deep)', fontWeight: 600 }}>Explore Partnership</a>{' '}
                   page walks through the different partnership models and what the consultation process looks like for organizations that need a more comprehensive operational support model.
                 </p>
               </div>
@@ -736,13 +736,13 @@ export default function FindServicesPage() {
             A 30-minute operational review. You describe the symptoms. We trace them upstream and identify the service that addresses the root cause. You leave with a specific recommendation and a clear first step — not a sales proposal with five options and a price sheet.
           </p>
           <div className="cta-actions">
-            <a href="/contact" className="btn btn-light btn-lg">
+            <a href="/free-audit" className="btn btn-light btn-lg">
               Find the right service
               <svg className="arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                 <path d="M5 12h14M13 5l7 7-7 7" />
               </svg>
             </a>
-            <a href="/contact" className="btn btn-ghost btn-lg" style={{ color: 'var(--paper)', borderColor: 'rgba(250,247,242,.25)' }}>
+            <a href="/free-audit" className="btn btn-ghost btn-lg" style={{ color: 'var(--paper)', borderColor: 'rgba(250,247,242,.25)' }}>
               Start with a workflow review
             </a>
           </div>

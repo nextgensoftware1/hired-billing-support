@@ -58,10 +58,11 @@
 .btnLink:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
 
 /* ---------- Consent form ---------- */
-.form { color: var(--c-text); display: grid; gap: 14px; font-size: 0.95rem; }
+.form { color: var(--c-text); display: grid; gap: 14px; font-size: 0.95rem; min-width: 0; }
+.form *, .form *::before, .form *::after { box-sizing: border-box; }
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
 @media (max-width: 640px) { .row2 { grid-template-columns: 1fr; } }
-.field { display: grid; gap: 6px; }
+.field { display: grid; gap: 6px; min-width: 0; }
 .field label { font-weight: 600; font-size: 0.9rem; }
 .field input,
 .field select,
@@ -72,9 +73,12 @@
   padding: 10px 12px;
   background: #fff;
   color: var(--c-text);
+  width: 100%;
+  min-width: 0;
 }
 .field textarea { min-height: 120px; resize: vertical; }
 .req { color: var(--c-error); }
+.opt { font-weight: 400; color: var(--c-muted); font-size: 0.85rem; }
 .phiNotice {
   background: var(--c-soft);
   border-left: 4px solid var(--c-accent);
@@ -120,7 +124,7 @@
 .hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
 
 /* ---------- Small notes under CTAs ---------- */
-.ctaNote { font-size: 0.78rem; line-height: 1.45; color: var(--c-muted, #4b5563); margin: 6px 0 0; }
+.ctaNote { font-size: 0.78rem; line-height: 1.45; color: var(--c-muted, #4b5563); margin: 40px 0 0; }
 .ctaNote a { color: inherit; text-decoration: underline; }
 
 /* ---------- Footer legal block ---------- */

@@ -62,5 +62,9 @@ const NOTES: Record<string, ReactNode> = {
 export type CtaNoteKind = keyof typeof NOTES;
 
 export default function CtaNote({ kind, className }: { kind: CtaNoteKind; className?: string }) {
-  return <p className={`${styles.ctaNote} ${className ?? ""}`}>{NOTES[kind]}</p>;
+  return (
+    <p className={`${styles.ctaNote} ${className ?? ""}`} style={{ marginTop: 40 }}>
+      {NOTES[kind]}
+    </p>
+  );
 }

@@ -3,22 +3,24 @@
 import Link from "next/link";
 import { useMemo, useState, type FormEvent } from "react";
 import { ROUTES } from "@/config/company";
-import { CONSENT_TEXT } from "@/lib/consent-text";
+import { CONSENT_TEXT, submitText } from "@/lib/consent-text";
 import styles from "./compliance.module.css";
 
 /**
- * Drop-in replacement for the "Get in Touch" form on /contact and /hire.
+ * Lead form used on every CTA page.
  *
- *   <ConsentContactForm />                 // standard contact form
- *   <ConsentContactForm variant="call" />  // "Request a call" — phone required, call consent shown first
+ *   <ConsentContactForm />                      // Contact
+ *   <ConsentContactForm variant="partnership" /> // Explore Partnership (/hire)
+ *   <ConsentContactForm variant="audit" />       // Free Audit
+ *   <ConsentContactForm variant="call" />        // Request a Call — phone required + call consent box
  *
  * 10DLC rules baked in:
- *  - SMS / call / email boxes are UNCHECKED by default and OPTIONAL.
- *  - Form submits without any box checked.
- *  - Phone becomes required only if the SMS or call box is checked.
- *  - Full disclosure text is visible next to each box (not hidden behind a link).
- *  - Privacy / Terms / SMS Terms links sit directly under the boxes.
+ *  - Checkboxes are UNCHECKED by default and OPTIONAL; the form submits without them.
+ *  - Phone becomes required only when a consent box is checked (or on the call form).
+ *  - Full disclosure text sits next to each box, with Privacy / Terms / SMS Terms links.
  */
+
+export type FormVariant = "contact" | "partnership" | "audit" | "call";
 
 const INTERESTS = [
   "Medical billing & RCM",
@@ -33,7 +35,40 @@ const INTERESTS = [
   "Other",
 ];
 
-// Strong signals of PHI. We stop the submission and ask the user to remove it.
+const VARIANT: Record<
+  FormVariant,
+  { button: string; messageLabel: string; placeholder: string; defaultInterest: string; success: string }
+> = {
+  contact: {
+    button: "Send Message",
+    messageLabel: "How can we help?",
+    placeholder: "Tell us a little about your practice and what you need.",
+    defaultInterest: "",
+    success: "We received your message and will respond within one business day.",
+  },
+  partnership: {
+    button: "Request a Consultation",
+    messageLabel: "What would you like us to take on?",
+    placeholder: "e.g. Full RCM for a 4-provider orthopedic group; AR over 90 days is growing.",
+    defaultInterest: "",
+    success: "Thank you. A member of our team will contact you within one business day to schedule your consultation.",
+  },
+  audit: {
+    button: "Request My Free Audit",
+    messageLabel: "What should the review focus on?",
+    placeholder: "e.g. Rising denials from one payer, slow AR, credentialing delays. Please don't include patient details.",
+    defaultInterest: "Free audit",
+    success: "Thank you. We will contact you within one business day to schedule your workflow review.",
+  },
+  call: {
+    button: "Request a Call",
+    messageLabel: "What would you like to discuss?",
+    placeholder: "A sentence or two is enough.",
+    defaultInterest: "",
+    success: "Thank you. We will call you during business hours at the number you provided.",
+  },
+};
+
 const PHI_PATTERNS: { re: RegExp; label: string }[] = [
   { re: /\b\d{3}-\d{2}-\d{4}\b/, label: "a Social Security number" },
   { re: /\b(dob|d\.o\.b\.|date of birth)\b/i, label: "a date of birth" },
@@ -48,19 +83,19 @@ export default function ConsentContactForm({
   variant = "contact",
   source,
 }: {
-  variant?: "contact" | "call";
+  variant?: FormVariant;
   /** Optional label for where the form sits, e.g. "hire-page". Stored with the lead. */
   source?: string;
 }) {
+  const v = VARIANT[variant];
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState("");
   const [smsConsent, setSms] = useState(false);
   const [callConsent, setCall] = useState(false);
-  const [emailConsent, setEmail] = useState(false);
   const [message, setMessage] = useState("");
 
-  const phoneRequired = variant === "call" || smsConsent || callConsent;
-
+  const isCall = variant === "call";
+  const phoneRequired = isCall || smsConsent || callConsent;
   const phiHit = useMemo(() => PHI_PATTERNS.find((p) => p.re.test(message)), [message]);
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
@@ -76,11 +111,12 @@ export default function ConsentContactForm({
       email: String(fd.get("email") || "").trim(),
       phone: String(fd.get("phone") || "").trim(),
       company: String(fd.get("company") || "").trim(),
-      role: String(fd.get("role") || "").trim(),
       interest: String(fd.get("interest") || ""),
+      bestTime: String(fd.get("bestTime") || ""),
       message: message.trim(),
       website: String(fd.get("website") || ""), // honeypot
-      consent: { sms: smsConsent, calls: callConsent, email: emailConsent },
+      consent: { sms: smsConsent, calls: isCall ? callConsent : false },
+      buttonLabel: v.button,
       variant,
       source: source || null,
       pageUrl: typeof window !== "undefined" ? window.location.href : "",
@@ -105,83 +141,37 @@ export default function ConsentContactForm({
   if (status === "sent") {
     return (
       <div className={styles.success} role="status">
-        <strong>Thank you.</strong> We received your message and will respond within one business day.
+        <strong>Thank you.</strong> {v.success}
         {smsConsent ? " You will receive a text confirming your subscription; reply STOP at any time to opt out." : ""}
       </div>
     );
   }
 
-  const legalLinks = (
-    <>
-      <Link href={ROUTES.privacy}>Privacy Policy</Link>, <Link href={ROUTES.terms}>Terms of Service</Link> and{" "}
-      <Link href={ROUTES.sms}>SMS Terms</Link>
-    </>
-  );
-
-  const smsBox = (
-    <label className={styles.consentBox} key="sms">
-      <input
-        type="checkbox"
-        name="smsConsent"
-        checked={smsConsent}
-        onChange={(e) => setSms(e.target.checked)}
-      />
-      <span>
-        {CONSENT_TEXT.sms} See our {legalLinks}.
-      </span>
-    </label>
-  );
-
-  const callBox = (
-    <label className={styles.consentBox} key="call">
-      <input
-        type="checkbox"
-        name="callConsent"
-        checked={callConsent}
-        onChange={(e) => setCall(e.target.checked)}
-      />
-      <span>
-        {CONSENT_TEXT.calls} See our <Link href={ROUTES.communications}>Communications Policy</Link>.
-      </span>
-    </label>
-  );
-
-  const emailBox = (
-    <label className={styles.consentBox} key="email">
-      <input
-        type="checkbox"
-        name="emailConsent"
-        checked={emailConsent}
-        onChange={(e) => setEmail(e.target.checked)}
-      />
-      <span>{CONSENT_TEXT.email}</span>
-    </label>
-  );
-
   return (
-    <form className={styles.form} onSubmit={onSubmit} noValidate={false}>
+    <form className={styles.form} onSubmit={onSubmit}>
       <div className={styles.row2}>
         <div className={styles.field}>
-          <label htmlFor="hbs-name">
+          <label htmlFor={`hbs-name-${variant}`}>
             Full name <span className={styles.req}>*</span>
           </label>
-          <input id="hbs-name" name="fullName" required autoComplete="name" maxLength={120} />
+          <input id={`hbs-name-${variant}`} name="fullName" required autoComplete="name" maxLength={120} />
         </div>
         <div className={styles.field}>
-          <label htmlFor="hbs-email">
+          <label htmlFor={`hbs-email-${variant}`}>
             Work email <span className={styles.req}>*</span>
           </label>
-          <input id="hbs-email" name="email" type="email" required autoComplete="email" maxLength={160} />
+          <input id={`hbs-email-${variant}`} name="email" type="email" required autoComplete="email" maxLength={160} />
         </div>
       </div>
 
       <div className={styles.row2}>
         <div className={styles.field}>
-          <label htmlFor="hbs-phone">
-            Mobile phone {phoneRequired ? <span className={styles.req}>*</span> : <span>(optional)</span>}
+          <label htmlFor={`hbs-phone-${variant}`}>
+            {isCall ? "Phone number" : "Mobile phone"}{" "}
+            {phoneRequired ? <span className={styles.req}>*</span> : <span className={styles.opt}>(optional)</span>}
           </label>
           <input
-            id="hbs-phone"
+            id={`hbs-phone-${variant}`}
             name="phone"
             type="tel"
             autoComplete="tel"
@@ -192,20 +182,26 @@ export default function ConsentContactForm({
           />
         </div>
         <div className={styles.field}>
-          <label htmlFor="hbs-company">Practice / company name</label>
-          <input id="hbs-company" name="company" autoComplete="organization" maxLength={160} />
+          <label htmlFor={`hbs-company-${variant}`}>Practice / company name</label>
+          <input id={`hbs-company-${variant}`} name="company" autoComplete="organization" maxLength={160} />
         </div>
       </div>
 
-      <div className={styles.row2}>
+      {isCall ? (
         <div className={styles.field}>
-          <label htmlFor="hbs-role">Your role</label>
-          <input id="hbs-role" name="role" autoComplete="organization-title" maxLength={100} placeholder="e.g. Practice manager" />
+          <label htmlFor="hbs-besttime">Best time to call</label>
+          <select id="hbs-besttime" name="bestTime" defaultValue="">
+            <option value="">Any time during business hours</option>
+            <option>Morning (9 a.m. – 12 p.m. ET)</option>
+            <option>Afternoon (12 – 3 p.m. ET)</option>
+            <option>Late afternoon (3 – 6 p.m. ET)</option>
+          </select>
         </div>
+      ) : (
         <div className={styles.field}>
-          <label htmlFor="hbs-interest">I&apos;m interested in</label>
-          <select id="hbs-interest" name="interest" defaultValue="">
-            <option value="">Select…</option>
+          <label htmlFor={`hbs-interest-${variant}`}>I&apos;m interested in</label>
+          <select id={`hbs-interest-${variant}`} name="interest" defaultValue={v.defaultInterest}>
+            <option value="">Select a service (optional)</option>
             {INTERESTS.map((i) => (
               <option key={i} value={i}>
                 {i}
@@ -213,17 +209,18 @@ export default function ConsentContactForm({
             ))}
           </select>
         </div>
-      </div>
+      )}
 
       <div className={styles.field}>
-        <label htmlFor="hbs-message">
-          How can we help? <span className={styles.req}>*</span>
+        <label htmlFor={`hbs-message-${variant}`}>
+          {v.messageLabel} <span className={styles.req}>*</span>
         </label>
         <textarea
-          id="hbs-message"
+          id={`hbs-message-${variant}`}
           name="message"
           required
           maxLength={3000}
+          placeholder={v.placeholder}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
         />
@@ -238,18 +235,26 @@ export default function ConsentContactForm({
 
       {/* Honeypot — leave empty. Bots fill it. */}
       <div className={styles.hp} aria-hidden="true">
-        <label htmlFor="hbs-website">Website</label>
-        <input id="hbs-website" name="website" tabIndex={-1} autoComplete="off" />
+        <label htmlFor={`hbs-website-${variant}`}>Website</label>
+        <input id={`hbs-website-${variant}`} name="website" tabIndex={-1} autoComplete="off" />
       </div>
 
-      {variant === "call" ? [callBox, smsBox, emailBox] : [smsBox, callBox, emailBox]}
+      {isCall ? (
+        <label className={styles.consentBox}>
+          <input type="checkbox" name="callConsent" checked={callConsent} onChange={(e) => setCall(e.target.checked)} />
+          <span>
+            {CONSENT_TEXT.calls} See our <Link href={ROUTES.communications}>Communications Policy</Link>.
+          </span>
+        </label>
+      ) : null}
 
-      <p className={styles.submitNote}>
-        By clicking &quot;{variant === "call" ? "Request a Call" : "Send Message"}&quot;, you agree to our{" "}
-        <Link href={ROUTES.terms}>Terms of Service</Link> and acknowledge our{" "}
-        <Link href={ROUTES.privacy}>Privacy Policy</Link>. We will reply to your inquiry by email or by phone.
-        Checking a box above is not required.
-      </p>
+      <label className={styles.consentBox}>
+        <input type="checkbox" name="smsConsent" checked={smsConsent} onChange={(e) => setSms(e.target.checked)} />
+        <span>
+          {CONSENT_TEXT.sms} See our <Link href={ROUTES.privacy}>Privacy Policy</Link>,{" "}
+          <Link href={ROUTES.terms}>Terms of Service</Link> and <Link href={ROUTES.sms}>SMS Terms</Link>.
+        </span>
+      </label>
 
       {error ? (
         <p className={styles.error} role="alert">
@@ -257,8 +262,14 @@ export default function ConsentContactForm({
         </p>
       ) : null}
 
+      <p className={styles.submitNote}>
+        By clicking &quot;{v.button}&quot;, you agree to our <Link href={ROUTES.terms}>Terms of Service</Link> and
+        acknowledge our <Link href={ROUTES.privacy}>Privacy Policy</Link>. We may also send occasional email
+        updates; you can unsubscribe at any time. Checking a box above is not required.
+      </p>
+
       <button type="submit" className={styles.submit} disabled={status === "sending"}>
-        {status === "sending" ? "Sending…" : variant === "call" ? "Request a Call" : "Send Message"}
+        {status === "sending" ? "Sending…" : v.button}
       </button>
     </form>
   );

@@ -59,8 +59,8 @@ const nextConfig = {
       { source: '/article-28-facilities', destination: '/medical/article-28-facilities', permanent: true },
       { source: '/enterprise', destination: '/medical/medical-groups', permanent: true },
       { source: '/find-service', destination: '/free-audit', permanent: true },
-      { source: '/explore-partnership', destination: '/contact', permanent: true },
-      { source: '/hire', destination: '/contact', permanent: true },
+      { source: '/explore-partnership', destination: '/hire', permanent: true },
+      { source: '/call', destination: '/request-a-call', permanent: true },
       { source: '/medical-billing-rcm', destination: '/medical/billing-rcm', permanent: true },
       { source: '/medical-billing&rcm', destination: '/medical/billing-rcm', permanent: true },
       { source: '/ar-management', destination: '/medical/ar-denial-management', permanent: true },
@@ -95,12 +95,6 @@ const nextConfig = {
       { source: '/hbs-marketing', destination: '/practice-growth', permanent: true },
       { source: '/cost-roi', destination: '/CostROIcalculator', permanent: true },
       { source: '/blog/revenue-cycle-management', destination: '/blog/revenue-cycle-management-services', permanent: true },
-    ];
-  },
-
-  async rewrites() {
-    return [
-      { source: '/free-audit', destination: '/find-service' },
     ];
   },
 

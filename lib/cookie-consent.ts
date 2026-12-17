@@ -82,7 +82,7 @@ export function captureAttribution() {
     if (v) data[k] = v.slice(0, 200);
   });
   if (!Object.keys(data).length) return;
-  data.landing_page = `${location.pathname}${location.search}`;
+  data.landing = location.pathname;
   data.referrer = document.referrer.slice(0, 300);
   const secure = location.protocol === "https:" ? "; Secure" : "";
   document.cookie = `${ATTR}=${encodeURIComponent(JSON.stringify(data))}; Max-Age=${ATTR_MAX_AGE}; Path=/; SameSite=Lax${secure}`;

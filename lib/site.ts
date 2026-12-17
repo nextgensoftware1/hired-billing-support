@@ -54,6 +54,6 @@ export const cta = {
   },
   hire: {
     label: "Talk to HBS",
-    href: "/contact",
+    href: "/hire",
   },
 };
