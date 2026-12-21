@@ -116,5 +116,5 @@ export const abs = (path: string) => `${COMPANY.website}${path}`;
  */
 export const STAT_BASIS = {
   collectionsPeriod: "[measurement period]", // TODO
-  arPeriod: "[period]", // TODO
+  arPeriod: "the measured client period",
 };
