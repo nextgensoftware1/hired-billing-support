@@ -15,7 +15,7 @@ const article: BlogArticle = {
   readTime: '8 min read',
   featured: false,
   trending: false,
-  image: '/assets/Medical billing company for physicians.webp',
+  image: '/assets/medical-billing-company-for-physicians.webp',
   heroLabel: 'Physicians',
   intro: 'Each patient visit creates documentation, insurance verification, coding, claim submission, payment posting and claim tracking. As the field of healthcare constantly changes, these tasks take up the time of doctors and office workers that could be used to care for patients.\n\nThat\'s why a lot of practices are opting to work with a professional Medical billing company for doctors. Billing specialists with experience guide the providers to better reimbursement accuracy, fewer claim denials, improved cash flow and streamlined revenue cycle. Instead of dealing with payer policy changes and administrative demands, physicians can devote their attention to providing good healthcare, while experts handle the financial aspects of their practice.\n\nHired Billing Support collaborates with doctors in a range of specialties, offering personalized billing solutions that streamline workflows and enhance financial outcomes. Healthcare providers can gain support for growing their practices with confidence through skilled billing professionals, cutting-edge technology, and compliance-minded workflows.',
   paragraphs: [

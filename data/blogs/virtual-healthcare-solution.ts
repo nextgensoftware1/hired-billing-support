@@ -15,7 +15,7 @@ const article: BlogArticle = {
   readTime: '8 min read',
   featured: false,
   trending: false,
-  image: '/assets/Virtual Healthcare Solutions.webp',
+  image: '/assets/virtual-healthcare-solutions.webp',
   heroLabel: 'Virtual Healthcare',
   intro: `Healthcare is a rapidly changing industry where patients and providers seek more convenient, efficient and accessible ways to manage healthcare services. Patients are typically constrained to travel to medical centers for appointments, follow-up visits, and regular check-ups, posing challenges in terms of time, convenience, and operational efficiency.
 

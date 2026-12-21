@@ -108,11 +108,10 @@
   width: 100%;
   flex: none;
   aspect-ratio: 16 / 9;
-  display: grid;
-  place-items: center;
+  display: block;
+  object-fit: cover;
   border-radius: 12px;
   background: #1b2942;
-  text-decoration: none;
 }
 .dental-reference-play {
   width: 52px;

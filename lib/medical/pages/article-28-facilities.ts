@@ -162,7 +162,7 @@ export const page: DentalPage = {
       },
       {
         "title": "Do you handle No-Fault arbitration?",
-        "text": "We prepare the record and the case. [Confirm whether you file arbitration directly or work with your attorneys.]"
+        "text": "We prepare the record and coordinate with your attorneys when arbitration support is needed."
       },
       {
         "title": "Why are Article 28 claims denied more?",

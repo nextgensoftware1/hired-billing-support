@@ -8,6 +8,7 @@ import { useState, useEffect, useRef, useMemo } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { ChevronDown, Search, Lock } from "lucide-react";
 import { medicalOrganizations, medicalPracticeTypes, medicalRoles, medicalSpecialties } from '@/lib/medical/navigation';
+import { ruthVideo } from '@/lib/dental/hub';
 
 const phoneRingingStyles = `
   @keyframes phoneRinging {
@@ -233,8 +234,7 @@ export default function Navigation() {
           id: 'resources',
           title: 'Resources',
           links: [
-            { label: 'Cost & ROI Calculator', href: '/CostROIcalculator' },
-            { label: 'Case Studies', href: '/case-study' },
+            { label: 'Cost & ROI Calculator', href: '/cost-roi-calculator' },
             { label: 'Blog', href: '/blog' },
           ],
         },
@@ -258,7 +258,6 @@ export default function Navigation() {
           links: [
             { label: 'Explore Partnership', href: '/hire' },
             { label: 'Get Free Audit', href: '/free-audit' },
-            { label: 'Contact', href: '/contact' },
             { label: 'Privacy Policy', href: '/privacy-policy' },
           ],
         },
@@ -518,7 +517,7 @@ export default function Navigation() {
         {isHomeRoute && (
           <span className="home-contact-tagline">
             <Lock size={16} aria-hidden="true" />
-            <span>HIPAA Compliant · SOC 2 Aligned</span>
+            <span>HIPAA Compliant</span>
           </span>
         )}
         <a
@@ -684,11 +683,19 @@ export default function Navigation() {
                           <Link href="/dental" className="dental-reference-all" onClick={handleDentalLinkClick}>See the Dental overview →</Link>
                         </div>
                         <div className="dental-reference-feature">
-                          <Link href="/dental#dr-ruth" className="dental-reference-video" aria-label="Watch Dr. Ruth's video" onClick={handleDentalLinkClick}>
-                            <span className="dental-reference-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0A1628" /></svg></span>
-                          </Link>
+                          <video
+                            className="dental-reference-video"
+                            controls
+                            playsInline
+                            preload="metadata"
+                            poster={ruthVideo.poster}
+                            src={ruthVideo.src}
+                            aria-label={`Play video: ${ruthVideo.title}`}
+                          >
+                            <track kind="captions" src={ruthVideo.captions} srcLang="en" label="English" default />
+                          </video>
                           <p>“The support they gave me is priceless.”</p>
-                          <small>Dr. Ruth [Last name], DDS</small>
+                          <small>Dr. Ruth Parkin-Edwin, DMD, MS</small>
                           <Link href="/dental#dr-ruth" className="dental-reference-cta" onClick={handleDentalLinkClick}>Watch her story</Link>
                         </div>
                       </div>
@@ -825,8 +832,7 @@ export default function Navigation() {
                       <>
                         <div className="dropdown-column">
                           <div className="column-header">Resources</div>
-                          <Link href="/CostROIcalculator" onClick={handleLinkClick}>Cost &amp; ROI Calculator</Link>
-                          <Link href="/case-study" onClick={handleLinkClick}>Case Studies</Link>
+                          <Link href="/cost-roi-calculator" onClick={handleLinkClick}>Cost &amp; ROI Calculator</Link>
                           <Link href="/blog" onClick={handleLinkClick}>Blog</Link>
                         </div>
                       </>
@@ -860,7 +866,6 @@ export default function Navigation() {
                           <div className="column-header">Consultation</div>
                           <Link href="/hire" onClick={handleLinkClick}>Explore Partnership</Link>
                           <Link href="/free-audit" onClick={handleLinkClick}>Get Free Audit</Link>
-                          <Link href="/contact" onClick={handleLinkClick}>Contact</Link>
                         </div>
                       </>
                     )}

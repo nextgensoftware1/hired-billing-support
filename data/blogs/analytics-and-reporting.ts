@@ -15,7 +15,7 @@ const article: BlogArticle = {
   readTime: '8 min read',
   featured: false,
   trending: false,
-  image: '/assets/Analytics and Reporting.webp',
+  image: '/assets/analytics-and-reporting.webp',
   heroLabel: 'Analytics',
   intro: `Financial and operational data is generated in great volume in healthcare organizations on a daily basis. This information is vital for patient information, insurance claims, reimbursement information, payment history, and much more, as it is essential to understanding the performance of the practice. But just gathering information is not sufficient. Accurate analysis and meaningful reporting are critical for healthcare providers to pinpoint issues, streamline processes, and make informed decisions.
 

@@ -85,7 +85,7 @@ export const practices: DentalPage[] = [
         { title: "We're a one-doctor office. Are we too small?", text: "No. Many of the offices we support have one dentist and two or three staff." },
         { title: "Will our office manager lose their job?", text: "No. They stop doing the work that keeps them on hold, and spend that time with patients." },
         { title: "Can we start with only part of the work?", text: "Yes. Most small offices start with verification or AR and add more later." },
-        { title: "Who do we talk to?", text: "One named person at HBS who knows your office. [Confirm how you assign account leads.]" },
+        { title: "Who do we talk to?", text: "One named person at HBS who knows your office. Your point of contact is assigned before work begins." },
       ],
     },
     related: { heading: "Services small offices start with", links: [links.verification, links.ar, links.frontDesk] },
@@ -160,7 +160,7 @@ export const practices: DentalPage[] = [
     faq: {
       heading: "Orthodontic billing questions",
       items: [
-        { title: "Do you work with ortho-specific software?", text: "[List the ortho systems you support, e.g. Dolphin, OrthoTrac, Cloud 9, Ortho2.]" },
+        { title: "Do you work with ortho-specific software?", text: "We work inside the systems your office uses. Compatibility is confirmed during setup." },
         { title: "Can you clean up cases that stopped paying?", text: "Yes. We review active cases, find the ones where insurance stopped paying, and follow them up." },
         { title: "Do you handle adult ortho and aligners?", text: "Yes. Fewer plans cover adults, so we confirm coverage before the case starts." },
         { title: "Who talks to parents about payment plans?", text: "Your treatment coordinator sets the plan. We handle reminders and overdue payments if you want us to." },
@@ -243,7 +243,7 @@ export const practices: DentalPage[] = [
       heading: "Surgical and perio billing questions",
       items: [
         { title: "Do you bill medical insurance?", text: "Yes, for the procedures where the patient's medical plan is the right payer." },
-        { title: "Do you handle hospital or surgery centre cases?", text: "[Confirm whether you bill facility cases.]" },
+        { title: "Do you handle hospital or surgery centre cases?", text: "Facility billing needs are confirmed during your free audit." },
         { title: "Can you help with referral letters to general dentists?", text: "We can send treatment updates and reports to referring offices on your behalf." },
         { title: "How do you handle a denied pre-authorization?", text: "We find out why, send what's missing, and appeal with your clinical notes if needed." },
       ],
@@ -330,7 +330,7 @@ export const practices: DentalPage[] = [
     faq: {
       heading: "Questions from groups and DSOs",
       items: [
-        { title: "How many locations do you support?", text: "[State your current range, e.g. groups of 2 to 30 locations.]" },
+        { title: "How many locations do you support?", text: "We support multi-location offices. The exact scope is confirmed in your proposal." },
         { title: "Can you work alongside our central billing team?", text: "Yes. Many groups use us for overflow, AR clean-up or new acquisitions." },
         { title: "Do you sign a BAA for the whole group?", text: "Yes, one agreement covering every location." },
         { title: "What do you need from us to start?", text: "Access to each location's software, payer list and an aging report." },
@@ -407,7 +407,7 @@ export const practices: DentalPage[] = [
     faq: {
       heading: "Pediatric billing questions",
       items: [
-        { title: "Do you know our state's Medicaid program?", text: "[List the state programs you have experience with.]" },
+        { title: "Do you know our state's Medicaid program?", text: "State-specific Medicaid experience is confirmed during your free audit." },
         { title: "Can you handle sedation and hospital cases?", text: "Yes, including the pre-authorizations they usually need." },
         { title: "How do you handle kids with two plans?", text: "We confirm primary and secondary using the birthday rule and the plan details before the visit." },
         { title: "Do you call parents?", text: "Yes: recall, confirmations and treatment plan follow-up, in your office's name." },

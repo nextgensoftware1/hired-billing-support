@@ -18,6 +18,11 @@ const caseStudies = [
     credential: "Diplomate of American Board of Periodontology",
     practice: "Edwin Dental Specialists",
     specialty: "Periodontology",
+    video: {
+      src: "/pricing/Dr_Parkin_casestudy.mp4",
+      poster: "/pricing/Ruth_fullposter.jpeg",
+      captions: "/pricing/Dr_Parkin_casestudy.vtt",
+    },
     details: {
       challenge: "As the practice expanded, manual billing processes led to increased claim denials and delayed cash flow. Administrative work was diverting focus from patient care.",
       solution: "HBS addressed these challenges by standardizing workflows and enhancing coding accuracy, resulting in cleaner claims and more predictable reimbursements.",
@@ -40,6 +45,11 @@ const caseStudies = [
     credential: "Nurse Practitioner - Psych/Mental Health",
     practice: "Thompson Mental Health",
     specialty: "Mental Health / Psychiatry",
+    video: {
+      src: "/pricing/Herma_casestudy.mp4",
+      poster: "/pricing/Herma_fullposter.jpeg",
+      captions: "/pricing/Herma_casestudy.vtt",
+    },
     details: {
       challenge: "Mental health billing is complex and unforgiving. Before HBS, I struggled with billing errors, claim rejections, and endless admin tasks that took time away from patients.",
       solution: "HBS didn't just process claims—they became a true partner. Their remote staff is responsive, knowledgeable, and always available. They learned the practice and handled everything with accuracy and care.",
@@ -271,6 +281,16 @@ export default function CaseStudyDetailPage({ params }: { params: Promise<{ slug
           background: rgba(0, 200, 150, 0.05);
         }
 
+        .case-study-video {
+          width: 100%;
+          aspect-ratio: 16 / 9;
+          display: block;
+          margin-top: 32px;
+          border-radius: var(--radius-lg);
+          object-fit: cover;
+          background: var(--ink);
+        }
+
         .content-section {
           max-width: var(--max);
           margin: 60px auto;
@@ -445,6 +465,19 @@ export default function CaseStudyDetailPage({ params }: { params: Promise<{ slug
             </div>
             <div className="provider-quote">{study.quote}</div>
           </div>
+          {study.video && (
+            <video
+              className="case-study-video"
+              controls
+              playsInline
+              preload="metadata"
+              poster={study.video.poster}
+              src={study.video.src}
+              aria-label={`${study.name} full case-study video`}
+            >
+              <track kind="captions" src={study.video.captions} srcLang="en" label="English" default />
+            </video>
+          )}
         </div>
       </div>
 

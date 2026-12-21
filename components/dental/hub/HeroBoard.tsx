@@ -17,7 +17,6 @@ const tasks = [
 
 export default function HeroBoard() {
   const [ticked, setTicked] = useState(0);
-  const [run, setRun] = useState(0);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -27,9 +26,7 @@ export default function HeroBoard() {
     setTicked(0);
     const timers = tasks.map((_, i) => window.setTimeout(() => setTicked(i + 1), 900 + i * 750));
     return () => timers.forEach(clearTimeout);
-  }, [run]);
-
-  const allDone = ticked === tasks.length;
+  }, []);
 
   return (
     <figure className="board" aria-label="Example: a front desk to-do list, handled by HBS">
@@ -58,11 +55,8 @@ export default function HeroBoard() {
           })}
         </ul>
       </div>
-      <figcaption className={`board__caption${allDone ? " is-shown" : ""}`}>
+      <figcaption className={`board__caption${ticked === tasks.length ? " is-shown" : ""}`}>
         <span>Every line handled by your HBS team.</span>
-        <button type="button" className="board__replay" onClick={() => setRun((r) => r + 1)}>
-          Watch again
-        </button>
       </figcaption>
     </figure>
   );

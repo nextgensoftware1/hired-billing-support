@@ -21,7 +21,7 @@ type SoftwareLogo = {
   height: number;
 };
 
-const roles: Role[] = [
+const dentalRoles: Role[] = [
   {
     id: 'front',
     label: 'Front desk & scheduling',
@@ -72,6 +72,70 @@ const roles: Role[] = [
   },
 ];
 
+const medicalRoles: Role[] = [
+  {
+    id: 'billing',
+    label: 'Medical billing & RCM',
+    short: 'medical billing specialist',
+    description: 'Claims, posting, RCM and collections',
+    rate: 10,
+    wage: 23.32,
+  },
+  {
+    id: 'medical-coder',
+    label: 'Medical coding & audits',
+    short: 'medical coder',
+    description: 'CPT / ICD-10 coding and audits',
+    rate: 12,
+    wage: 24.59,
+  },
+  {
+    id: 'medical-ar',
+    label: 'AR & denial management',
+    short: 'AR specialist',
+    description: 'Old AR, denials, appeals and follow-up',
+    rate: 10,
+    wage: 23.32,
+  },
+  {
+    id: 'credentialing',
+    label: 'Credentialing & payer enrollment',
+    short: 'credentialing specialist',
+    description: 'CAQH, payer applications and revalidation',
+    rate: 10,
+    wage: 22.08,
+  },
+  {
+    id: 'medical-auth',
+    label: 'Prior authorization & eligibility',
+    short: 'authorization specialist',
+    description: 'Coverage checks, submissions and follow-up',
+    rate: 10,
+    wage: 22.08,
+  },
+  {
+    id: 'mips',
+    label: 'MIPS reporting',
+    short: 'quality reporting specialist',
+    description: 'Measure tracking, data checks and submission',
+    rate: 10,
+    wage: 22.08,
+  },
+  {
+    id: 'medical-va',
+    label: 'Virtual medical assistant',
+    short: 'virtual medical assistant',
+    description: 'Inbox, scheduling, referrals and admin tasks',
+    rate: 10,
+    wage: 21.97,
+  },
+];
+
+const rolesByKind: Record<PracticeKind, Role[]> = {
+  dental: dentalRoles,
+  medical: medicalRoles,
+};
+
 const hourOptions = [20, 30, 40];
 
 const softwareByKind: Record<
@@ -116,7 +180,7 @@ const faqItems = [
   {
     question: 'How does the RCM monthly minimum work?',
     answer:
-      'Established practices pay 5% of monthly collections, with no monthly minimum. Startup practices pay 5% of collections or $200 for each billing provider (NPI), whichever is higher. Example: a startup with 2 providers collects $6,000. 5% is $300, the minimum is $400, so the fee is $400.',
+      'Established practices pay 5% of monthly collections, with no monthly minimum. Startup practices pay 5% of collections or $200 for each billing provider, whichever is higher. Example: a startup with 2 providers collects $6,000. 5% is $300, the minimum is $400, so the fee is $400.',
   },
   {
     question: 'Can I hire one specialist without outsourcing all my billing?',
@@ -236,27 +300,8 @@ export default function PricingPage() {
   const [hours, setHours] = useState(20);
 
   const calculation = useMemo(() => {
-    const baseRole = roles.find((role) => role.id === roleId) ?? roles[0];
-    const selectedRole =
-      baseRole.id === 'coder'
-        ? {
-            ...baseRole,
-            label: kind === 'dental' ? 'Dental coder' : 'Medical coder',
-            short: kind === 'dental' ? 'dental coder' : 'medical coder',
-            description:
-              kind === 'dental'
-                ? 'CDT coding and claim review'
-                : 'CPT / ICD-10 coding and audits',
-          }
-        : baseRole.id === 'va'
-          ? {
-              ...baseRole,
-              label:
-                kind === 'dental'
-                  ? 'Virtual dental assistant'
-                  : 'Virtual medical assistant',
-            }
-          : baseRole;
+    const kindRoles = rolesByKind[kind];
+    const selectedRole = kindRoles.find((role) => role.id === roleId) ?? kindRoles[0];
     const monthHours = (hours * 52) / 12;
     const loadedWage = hours >= 30 ? selectedRole.wage / 0.685 : selectedRole.wage / 0.8;
     const inHouse = loadedWage * monthHours;
@@ -267,30 +312,18 @@ export default function PricingPage() {
       role: selectedRole,
       inHouse: formatMoney(inHouse),
       hbs: formatMoney(hbs),
-      percentage: `${Math.round((savings / inHouse) * 100)}%`,
+      percentage: '50–60%',
       monthlySavings: formatMoney(savings),
-      yearlySavings: formatMoney(savings * 12),
+      yearlySavings: formatMoney(Math.round(savings) * 12),
     };
   }, [hours, kind, roleId]);
 
-  const displayedRoles = roles.map((role) =>
-    role.id === 'coder'
-      ? {
-          ...role,
-          label: kind === 'dental' ? 'Dental coder' : 'Medical coder',
-          short: kind === 'dental' ? 'dental coder' : 'medical coder',
-          description:
-            kind === 'dental'
-              ? 'CDT coding and claim review'
-              : 'CPT / ICD-10 coding and audits',
-        }
-      : role.id === 'va'
-        ? {
-            ...role,
-            label: kind === 'dental' ? 'Virtual dental assistant' : 'Virtual medical assistant',
-          }
-        : role
-  );
+  const displayedRoles = rolesByKind[kind];
+
+  const selectKind = (nextKind: PracticeKind) => {
+    setKind(nextKind);
+    setRoleId(nextKind === 'dental' ? 'front' : 'billing');
+  };
 
   const software = softwareByKind[kind];
   const faqJsonLd = {
@@ -345,7 +378,7 @@ export default function PricingPage() {
                 type="button"
                 className={kind === 'dental' ? 'active' : ''}
                 aria-pressed={kind === 'dental'}
-                onClick={() => setKind('dental')}
+                onClick={() => selectKind('dental')}
               >
                 Dental practice
               </button>
@@ -353,7 +386,7 @@ export default function PricingPage() {
                 type="button"
                 className={kind === 'medical' ? 'active' : ''}
                 aria-pressed={kind === 'medical'}
-                onClick={() => setKind('medical')}
+                onClick={() => selectKind('medical')}
               >
                 Medical practice
               </button>
@@ -408,11 +441,6 @@ export default function PricingPage() {
                       />
                     </div>
                   ))}
-                  {kind === 'dental' && (
-                    <div className="pricing-software-logo pricing-software-text">
-                      Weave
-                    </div>
-                  )}
                 </div>
 
                 <p className="pricing-software-footnote">
@@ -463,7 +491,7 @@ export default function PricingPage() {
                 </p>
               </div>
 
-              <Link href="/contact" className="pricing-primary-button">
+              <Link href="/hire" className="pricing-primary-button">
                 Hire a {calculation.role.short}&nbsp;→
               </Link>
               <p className="pricing-disclaimer">
@@ -486,7 +514,7 @@ export default function PricingPage() {
                 <strong>5%</strong>
                 <span>
                   <b>of monthly collections</b>
-                  <small>or $200/month per billable NPI, whichever is higher</small>
+                  <small>or $200/month per billing provider, whichever is higher</small>
                 </span>
               </div>
               <div className="pricing-enrollment">
@@ -498,7 +526,7 @@ export default function PricingPage() {
                 <li><CheckIcon />Insurance verification</li>
                 <li><CheckIcon />Monthly revenue report</li>
               </ul>
-              <Link href="/contact" className="pricing-dark-button">
+              <Link href="/hire" className="pricing-dark-button">
                 Start my practice right →
               </Link>
             </article>
@@ -525,9 +553,9 @@ export default function PricingPage() {
               </ul>
               <div className="pricing-quote-callout">
                 <span>Collecting over $100,000/month?</span>
-                <Link href="/contact">Get a custom quote →</Link>
+                <Link href="/free-audit">Get a custom quote →</Link>
               </div>
-              <Link href="/contact" className="pricing-mint-button">
+              <Link href="/free-audit" className="pricing-mint-button">
                 Get a quote →
               </Link>
             </article>
@@ -571,7 +599,7 @@ export default function PricingPage() {
               Ad spend and platform or tool costs are paid directly by the practice.
               Our fee covers the work.
             </span>
-            <Link href="/contact" className="pricing-mint-button">
+            <Link href="/practice-growth" className="pricing-mint-button">
               Add to my plan →
             </Link>
           </div>
@@ -663,7 +691,7 @@ export default function PricingPage() {
               </details>
             ))}
           </div>
-          <Link href="/contact" className="pricing-text-link">
+          <Link href="/request-a-call" className="pricing-text-link">
             Still have a question? Talk to us →
           </Link>
         </section>

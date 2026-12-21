@@ -85,6 +85,19 @@ export default function ContactPage() {
           <Link href={ROUTES.requestCall}>Request a call</Link>
         </p>
       </div>
+
+      <div className={s.block}>
+        <h2>Visit our office</h2>
+        <p>Hired Billing Support is based in Nanuet, New York.</p>
+        <iframe
+          className={s.map}
+          title="Hired Billing Support office in Nanuet, New York"
+          src="https://www.google.com/maps?q=30%20Bridge%20Road%2C%20Nanuet%2C%20NY%2010954&output=embed"
+          loading="lazy"
+          referrerPolicy="no-referrer-when-downgrade"
+          allowFullScreen
+        />
+      </div>
     </CtaLayout>
   );
 }

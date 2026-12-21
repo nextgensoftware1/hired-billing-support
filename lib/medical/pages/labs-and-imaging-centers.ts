@@ -253,7 +253,7 @@ export const extras: Extras = {
         },
         {
           "title": "Can you cover evening and weekend orders?",
-          "text": "[Confirm your coverage hours.]"
+          "text": "Coverage hours are confirmed during setup."
         }
       ]
     }

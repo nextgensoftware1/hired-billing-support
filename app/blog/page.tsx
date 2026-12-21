@@ -61,6 +61,7 @@ export default function BlogPage() {
 
       <section className="blog-shell">
         <div className="container">
+          <h1 className="blog-page-title">Healthcare operations insights</h1>
           <div className="featured-card">
             <div className="featured-image-wrapper">
               <Image
@@ -273,6 +274,15 @@ export default function BlogPage() {
         .hero-highlight-card strong { display: block; font-size: 24px; color: var(--paper); margin-bottom: 4px; }
         .hero-highlight-card span { font-size: 13px; color: rgba(250, 247, 242, 0.74); letter-spacing: 0.04em; text-transform: uppercase; }
         .blog-shell { padding: 96px 0 86px; background: transparent; color: #FAF7F2; }
+        .blog-page-title {
+          margin: 0 0 28px;
+          color: #FAF7F2;
+          font-family: var(--serif);
+          font-size: clamp(38px, 5vw, 64px);
+          font-weight: 400;
+          line-height: 1.05;
+          letter-spacing: -0.02em;
+        }
         .featured-card {
           display: grid;
           grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);

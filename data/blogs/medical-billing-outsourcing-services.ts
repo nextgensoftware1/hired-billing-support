@@ -15,7 +15,7 @@ const article: BlogArticle = {
   readTime: '8 min read',
   featured: false,
   trending: false,
-  image: '/assets/Medical billing outsourcing services.webp',
+  image: '/assets/medical-billing-outsourcing-services.webp',
   heroLabel: 'Outsourcing',
   intro: 'This is a situation that every practice manager has experienced: Your top biller notifies you, and all at once you find that the claims are piling up because no one is fully aware of how she memorized the rules of the payers. It takes months to train a replacement. Meanwhile, cash flow suffers and doesn\'t have to do with patient numbers or quality of care.\n\nThis is the silent issue that causes most billing problems — Practices don\'t lack understanding of billing issues. Having an efficient and modern billing staff all year round is not as easy as it sounds. It\'s one of the most sensitive aspects of a practice, due to turnover, the ability of the constant payer to change their rules, and the sheer administrative burden.\n\nMedical billing outsourcing companies are here to address this very issue, not by taking the place of your own judgment, but rather by providing your with a trained set of people that don\'t vanish when someone offers them a better job.\n\nWhile the idea of doing business billing in-house is appealing, it comes with a price tag.',
   paragraphs: [

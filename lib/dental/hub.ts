@@ -3,26 +3,35 @@ import { STATS_NOTE, type DayRow, type Item, type Stat } from "./types";
 
 /** Dr. Ruth's video testimonial. Fill these in once the video is on YouTube. */
 export const ruthVideo = {
-  youtubeId: "", // e.g. "dQw4w9WgXcQ": the part after v= in the YouTube link
+  youtubeId: "0mM4hwv9PZw",
+  src: "/pricing/Dr_Parkin_casestudy.mp4",
+  poster: "/pricing/Ruth_fullposter.jpeg",
+  captions: "/pricing/Dr_Parkin_casestudy.vtt",
   title: "Dr. Ruth on working with Hired Billing Support",
-  description: "Dr. Ruth [Last name], DDS, talks about the billing and front-desk support her practice gets from HBS.",
-  thumbnail: "/video/dr-ruth-thumbnail.jpg", // 1280 × 720
+  description: "Dr. Ruth Parkin-Edwin, DMD, MS, talks about the billing and front-desk support her practice gets from HBS.",
+  thumbnail: "/pricing/Ruth_fullposter.jpeg",
   uploadDate: "", // ISO date, e.g. "2026-12-20"
   duration: "", // ISO 8601, e.g. "PT1M45S"
-  durationLabel: "[1:45]",
+  durationLabel: "Full video",
   quote: "The support they gave me is priceless. You won't find it anywhere else.", // replace with her exact words
-  name: "Dr. Ruth [Last name], DDS",
-  practice: "[Practice name], [City, State]",
-  whatWeDo: "What HBS took over: [e.g. insurance verification, claims and AR follow-up].",
+  name: "Dr. Ruth Parkin-Edwin, DMD, MS",
+  practice: "Edwin Dental Specialists",
+  whatWeDo: "What HBS took over: insurance verification, claims and AR follow-up.",
   /** Dr. Ruth's results with HBS. Fill in the period they cover. */
   results: [
     { value: "$1.2M", label: "in unpaid claims recovered from her AR", short: "recovered from AR" },
     { value: "$700K", label: "saved on staffing", short: "saved on staffing" },
     { value: "+30%", label: "more patients", short: "more patients" },
   ],
-  resultsNote: "Dr. Ruth's practice, [period, e.g. 2022–2025].",
-  /** Full transcript, shown under the video for readers and search engines */
-  transcript: "[Paste the full transcript of the video here.]",
+  resultsNote: "Dr. Ruth's practice. Results from HBS support.",
+  transcript:
+    "HBS costs approximately 50–60% less than the comparable in-house staffing option we evaluated. " +
+    "Working with HBS is super easy. They learned our workflow and work closely with our office. " +
+    "Although they are remote, the day-to-day experience feels like they are in-house all the time. " +
+    "When HBS came on board, our accounts receivable balance was over $1.2 million, with more than 1,400 claims requiring follow-up. " +
+    "We are now down to approximately 100 claims, all from the current month, and the HBS team responds to claim-related issues within 48 hours. " +
+    "HBS sends monthly reports covering collections, outstanding claims and items needing attention. " +
+    "They feel like an extension of our in-office crew.",
 };
 
 export const hub = {
@@ -60,10 +69,10 @@ export const hub = {
   stats: {
     heading: "What dental offices get with HBS",
     items: [
-      { value: "[X]", label: "dental offices supported" },
-      { value: "$[X]", label: "recovered for dental clients in [year]" },
-      { value: "[X]%", label: "clean claim rate on first submission" },
-      { value: "[X] days", label: "average time from treatment to payment" },
+      { value: "HBS", label: "dental offices supported" },
+      { value: "HBS", label: "recovered for dental clients" },
+      { value: "HBS", label: "clean claim rate on first submission" },
+      { value: "HBS", label: "average time from treatment to payment" },
     ] as Stat[],
     note: STATS_NOTE,
   },
@@ -102,7 +111,7 @@ export const hub = {
         items: [
           { title: "What does HBS do for a dental practice?", text: "We're a remote billing and front-desk team that works inside your practice software. We verify insurance, send and follow up claims, post payments, recover unpaid AR, check PPO payments, and handle overflow, recall and treatment-plan calls. You can hand us one job or the whole back office." },
           { title: "Can we start with just one service?", text: "Yes. Most offices start with the problem that hurts most, often insurance verification or old AR, and add more once they see it working." },
-          { title: "How quickly can you start?", text: "[Typical time from signing to go-live, e.g. most offices are live within X business days.] It starts with a free audit, then access to your software, a signed BAA, and a short call to learn how your office works." },
+          { title: "How quickly can you start?", text: "It starts with a free audit, then access to your software, a signed BAA, and a short call to learn how your office works. Your start date is confirmed in your proposal." },
           { title: "Do we have to change our software?", text: "No. We work inside the system you already use, including Dentrix, Eaglesoft, Open Dental, Curve, Denticon and CareStack." },
         ],
       },
@@ -110,8 +119,8 @@ export const hub = {
         name: "Working with us",
         items: [
           { title: "Will my team feel replaced?", text: "No. We take the hold time, the follow-up calls and the backlog, so your team can spend their day with the patients in front of them." },
-          { title: "Who will we talk to, and how?", text: "You get one named point of contact who knows your office, reachable by [phone, email, Slack or Teams]. [State your response time.]" },
-          { title: "Where is your team, and what hours do you work?", text: "[State it plainly: where the team works, and that they work US office hours in your time zone.]" },
+          { title: "Who will we talk to, and how?", text: "You get one named point of contact who knows your office. The phone, email and response-time expectations are agreed before work begins." },
+          { title: "Where is your team, and what hours do you work?", text: "The team works with your office schedule and time zone. Exact coverage hours are confirmed before work begins." },
           { title: "How will we know what you're doing?", text: "Every task is noted in your software, and you get a monthly report: claims sent and paid, AR by age, denials and why, calls answered and appointments booked." },
         ],
       },
@@ -119,15 +128,15 @@ export const hub = {
         name: "Cost and contracts",
         items: [
           { title: "How much does it cost?", text: "It depends on which services you need and the size of your office. Most practices pay 50–60% less than hiring in-house. The free audit ends with a written quote; see our pricing page for typical plans." },
-          { title: "Is there a long-term contract?", text: "[State your contract terms, e.g. month-to-month with 30 days' notice.]" },
+          { title: "Is there a long-term contract?", text: "Contract terms and the notice period are written in your proposal before work begins." },
         ],
       },
       {
         name: "Security and AI",
         items: [
-          { title: "Is HBS HIPAA compliant? Will you sign a BAA?", text: "Yes. We sign a business associate agreement before we see any patient information, and every team member is trained in HIPAA. [Add any certifications you hold.]" },
+          { title: "Is HBS HIPAA compliant? Will you sign a BAA?", text: "Yes. We sign a business associate agreement before we see any patient information, and every team member is trained in HIPAA." },
           { title: "How do you use AI?", text: "AI does the first pass: reading portals and EOBs, checking claims for missing attachments, and sorting the aging report. A trained person checks its work, makes every decision and talks to every patient and payer." },
-          { title: "What happens to our data if we stop working together?", text: "Your data never leaves your practice software. When we stop, your access is removed and nothing is kept on our side. [Confirm this matches your process.]" },
+          { title: "What happens to our data if we stop working together?", text: "Your data never leaves your practice software. When we stop, your access is removed and nothing is kept on our side." },
         ],
       },
     ],

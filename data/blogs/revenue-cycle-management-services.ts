@@ -15,7 +15,7 @@ const article: BlogArticle = {
   readTime: '8 min read',
   featured: false,
   trending: false,
-  image: '/assets/Revenue cycle management services.webp',
+  image: '/assets/revenue-cycle-management-services.webp',
   heroLabel: 'RCM',
   intro: 'When you ask any practice owner what\'s disturbing them at night, the answer will probably be billing, rather than staffing or patient volume. Not because the care isn\'t good, but because it shouldn\'t be so complicated to be paid for.\n\nThat\'s what revenue cycle management services are all about. When done properly, they integrate all financial interactions along a patient\'s path – from booking an appointment to the last payment to your account – into a single system that can work for you, rather than against you.\n\nThe majority of practices have some of this already in place. They are typically lacking in the coordination of those pieces, and that\'s where things go wrong.',
   paragraphs: [

@@ -64,7 +64,7 @@ export default function DayTabs({ rows, heading }: { rows: DayRow[]; heading: st
       <p className="daytabs__hint">
         {active < rows.length - 1 ? (
           <button type="button" className="daytabs__next" onClick={() => setActive(active + 1)}>
-            Next: {rows[active + 1].when}
+            Continue to {rows[active + 1].when}
           </button>
         ) : (
           <button type="button" className="daytabs__next" onClick={() => setActive(0)}>

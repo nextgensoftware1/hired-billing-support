@@ -22,6 +22,7 @@ const fraunces = Fraunces({
   axes: ['opsz'],
   variable: '--font-fraunces',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 const dmSerif = DM_Serif_Display({
@@ -29,6 +30,7 @@ const dmSerif = DM_Serif_Display({
   subsets: ['latin'],
   variable: '--font-dm-serif',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 // Inter: wider letters, easier for older / low-vision readers (body text)
@@ -36,18 +38,21 @@ const inter = Inter({
   subsets: ['latin'],
   variable: '--font-inter',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 const interTight = Inter_Tight({
   subsets: ['latin'],
   variable: '--font-inter-tight',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 const jetBrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   variable: '--font-jetbrains-mono',
   display: 'swap',
+  adjustFontFallback: false,
 });
 
 const organizationStructuredData: Record<string, unknown> = {
@@ -81,7 +86,6 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     siteName: 'Hired Billing Support',
-    title: 'Medical & Dental Billing Services | Hired Billing Support',
     description: 'Embedded healthcare billing, RCM, AR, credentialing, and operations support that helps practices reduce burden and protect revenue.',
     images: [
       {
@@ -94,7 +98,6 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Medical & Dental Billing Services | Hired Billing Support',
     description: 'Embedded healthcare billing, RCM, AR, credentialing, and operations support that helps practices reduce burden and protect revenue.',
     images: ['https://hiredbillingsupport.com/social-sharing-banner.png'],
   },

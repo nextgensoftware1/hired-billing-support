@@ -15,7 +15,7 @@ const article: BlogArticle = {
   readTime: '8 min read',
   featured: false,
   trending: false,
-  image: '/assets/Revenue Cycle Management.webp',
+  image: '/assets/revenue-cycle-management.webp',
   heroLabel: 'RCM',
   intro: `Today's healthcare organizations are grappling with greater challenges to manage their finances while providing topnotch care to patients. Healthcare providers may find themselves under pressure due to complex insurance policies, evolving laws, insurance claim denial, coding requirements, and delayed reimbursements. An effective financial process is essential for any practice, even if it is successful, to avoid cash flow issues and needless administrative tasks.
 

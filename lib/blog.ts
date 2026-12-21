@@ -1,7 +1,7 @@
 import { blogArticles } from '@/data/blogs';
 
 export function getAllArticles() {
-  return [...blogArticles];
+  return [...blogArticles].sort((a, b) => (a.publishDate > b.publishDate ? -1 : 1));
 }
 
 export function getFeaturedArticle() {

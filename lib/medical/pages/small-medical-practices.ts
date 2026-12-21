@@ -86,7 +86,7 @@ export const page: DentalPage = {
         {
           "label": "Cost",
           "a": "Salary, benefits, payroll tax, training",
-          "b": "One monthly cost [state pricing]"
+          "b": "One monthly cost, quoted to your volume"
         }
       ],
       "note": "Your pricing depends on volume and services. The free audit ends with a written quote."

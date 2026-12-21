@@ -272,7 +272,7 @@ export const extras: Extras = {
       "items": [
         {
           "title": "What does launch support cost?",
-          "text": "[State your launch pricing.] The free review ends with a written quote."
+          "text": "Launch support is priced after the free review and confirmed in a written quote."
         },
         {
           "title": "Do we need a full-time biller from day one?",

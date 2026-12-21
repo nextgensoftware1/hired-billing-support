@@ -223,9 +223,8 @@ export function ProofBlock({ proof }: { proof: Proof }) {
             </Link>
             <div className="ruth__body">
               <p className="ruth__label">{proof.label}</p>
-              {/* Replace with Dr. Ruth's exact words from the video */}
               <p className="ruth__quote">“The support they gave me is priceless.”</p>
-              <p className="ruth__by">Dr. Ruth [Last name], DDS · [Practice name]</p>
+              <p className="ruth__by">Dr. Ruth Parkin-Edwin, DMD, MS · Edwin Dental Specialists</p>
               <p className="ruth__text">{proof.text}</p>
             </div>
           </div>

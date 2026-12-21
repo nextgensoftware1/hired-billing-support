@@ -7,12 +7,19 @@
 export const hermaVideo = {
   /** Her video is already on the live site (used on the case study page) */
   src: "/pricing/Herma_casestudy.mp4",
-  youtubeId: "", // optional: a YouTube id instead of the file above
+  poster: "/pricing/Herma_fullposter.jpeg",
+  captions: "/pricing/Herma_casestudy.vtt",
+  youtubeId: "sN0l39GcuAg",
   name: "Herma Thompson, PMHNP-BC",
   practice: "Thompson Mental Health",
   quote: "With HBS support, I can finally focus on what matters most—my patients.",
   /** Shown on the play button, e.g. "1:42". Leave empty if unknown. */
   duration: "",
+  transcript:
+    "As an advanced practice nurse, I want to give my undivided attention to my clients and leave the billing to Hired Billing Support. " +
+    "I have been working with Hired Billing Support for approximately two years. My billing is taken care of by professionals whom I can reach out to whenever I need, " +
+    "and who support me on a daily basis at a rate which is just phenomenal. " +
+    "Hired Billing Support does what they say: taking care of billing and insurance needs, credentialing, and making sure the business runs as efficiently as possible.",
 };
 
 /** Pages that show Herma's video, and the line introducing it on each */

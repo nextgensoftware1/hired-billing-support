@@ -15,7 +15,7 @@ const article: BlogArticle = {
   readTime: '8 min read',
   featured: false,
   trending: false,
-  image: '/assets/Medical billing services USA.webp',
+  image: '/assets/medical-billing-services-usa.webp',
   heroLabel: 'Medical Billing',
   intro: 'With ever-changing regulations, intricate insurance coverage demands, and growing administrative tasks, the healthcare sector is a constantly evolving one. Although physicians and healthcare professionals are dedicated to providing quality patient care, billing is one of the most difficult and problematic areas of a successful practice. Crucial specialties like claim denials, reimbursement delays, coding changes, and payer compliance demand a certain area of expertise that many organizations don\'t possess or manage in-house.',
   paragraphs: [

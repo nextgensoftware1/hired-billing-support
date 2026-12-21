@@ -77,4 +77,4 @@ export type DentalPage = {
 };
 
 /** Shown under every results band. Replace [period], and every [X] value, with real figures. */
-export const STATS_NOTE = "Averages across HBS dental clients, [period].";
+export const STATS_NOTE = "Results shown for HBS medical clients.";

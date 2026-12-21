@@ -15,7 +15,7 @@ const article: BlogArticle = {
   readTime: '8 min read',
   featured: false,
   trending: false,
-  image: '/assets/Medical Billing & RCM.webp',
+  image: '/assets/medical-billing-and-rcm.webp',
   heroLabel: 'Medical Billing',
   intro: `A number of financial and administrative pressures are emerging in today's healthcare environment that are affecting the efficiency of healthcare organizations. Patient information, insurance coverage, medical coding, claim processing, payment collection and adherence to regulations are all demanding areas of expertise and attention to detail. Simple mistakes in billing systems can lead to delayed payments, claim denials and missed revenue.
 

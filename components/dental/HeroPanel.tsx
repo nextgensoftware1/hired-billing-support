@@ -11,7 +11,6 @@ import type { HeroPanel as Panel } from "@/lib/dental/extras";
 export default function HeroPanel({ panel }: { panel: Panel }) {
   const count = panel.kind === "list" ? panel.rows.length : 1;
   const [shown, setShown] = useState(0);
-  const [run, setRun] = useState(0);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -21,7 +20,7 @@ export default function HeroPanel({ panel }: { panel: Panel }) {
     setShown(0);
     const t = Array.from({ length: count }, (_, i) => window.setTimeout(() => setShown(i + 1), 700 + i * 650));
     return () => t.forEach(clearTimeout);
-  }, [run, count]);
+  }, [count]);
 
   const done = shown >= count;
 
@@ -58,7 +57,6 @@ export default function HeroPanel({ panel }: { panel: Panel }) {
       </div>
       <figcaption className="hpanel__caption">
         <span>{panel.caption}</span>
-        <button type="button" className="board__replay" onClick={() => setRun((r) => r + 1)}>Watch again</button>
       </figcaption>
     </figure>
   );

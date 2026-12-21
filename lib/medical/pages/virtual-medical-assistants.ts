@@ -189,7 +189,7 @@ export const page: DentalPage = {
       },
       {
         "title": "What hours do they work?",
-        "text": "Your office hours, in your time zone. [Confirm your coverage options.]"
+        "text": "Coverage is set to your office hours and time zone before work begins."
       },
       {
         "title": "Is it one person or a team?",

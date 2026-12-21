@@ -185,7 +185,7 @@ export const page: DentalPage = {
     "items": [
       {
         "title": "Are your coders certified?",
-        "text": "[State your coders' credentials, e.g. AAPC CPC or AHIMA CCS.]"
+        "text": "Coder credentials and qualifications are confirmed before work begins."
       },
       {
         "title": "Will you change the codes our providers choose?",

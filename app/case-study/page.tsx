@@ -655,7 +655,9 @@ export default function CaseStudyPage() {
                 onClick={(event) => {
                   playWithSound(event.currentTarget, event.clientY);
                 }}
-              />
+              >
+                <track kind="captions" src="/pricing/Dr_Parkin_casestudy.vtt" srcLang="en" label="English" default />
+              </video>
               <figcaption>
                 <span className="pricing-badge testimonial">
                   50–60% LESS
@@ -691,7 +693,9 @@ export default function CaseStudyPage() {
                 onClick={(event) => {
                   playWithSound(event.currentTarget, event.clientY);
                 }}
-              />
+              >
+                <track kind="captions" src="/pricing/Herma_casestudy.vtt" srcLang="en" label="English" default />
+              </video>
               <figcaption>
                 <span className="pricing-badge blue">
                   2 YEARS WITH HBS

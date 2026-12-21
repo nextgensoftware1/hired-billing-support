@@ -162,7 +162,7 @@ export const page: DentalPage = {
       },
       {
         "title": "Do you handle surgeries done at a hospital or surgery center?",
-        "text": "We bill your professional fees. [Confirm whether you also bill ASC facility claims.]"
+        "text": "We bill your professional fees. ASC facility billing needs are confirmed during the free audit."
       },
       {
         "title": "Can you help with prior authorizations for surgery and MRIs?",

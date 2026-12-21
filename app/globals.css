@@ -8932,8 +8932,11 @@ nav.top.scrolled {
 .dental-page .ruthv__video{ flex: 1.3 1 520px; min-width: 0; }
 .dental-page .ruthv__frame{ position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 20px; overflow: hidden; background: var(--ink-soft) center / cover no-repeat; border: 0; padding: 0; }
 .dental-page .ruthv__frame iframe{ position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.dental-page .ruthv__video{ position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: #000; }
+.dental-page .ruthv__cover{ position: absolute; inset: 0; display: grid; place-items: center; width: 100%; height: 100%; border: 0; padding: 0; cursor: pointer; background: transparent; }
 .dental-page .ruthv__poster{ cursor: pointer; display: grid; place-items: center; }
 .dental-page .ruthv__poster:hover .ruth__play{ transform: scale(1.06); }
+.dental-page .ruthv__cover:hover .ruth__play{ transform: scale(1.06); }
 .dental-page .ruth__play{ transition: transform 0.2s; }
 .dental-page .ruthv__duration{ position: absolute; right: 16px; bottom: 16px; padding: 6px 10px; border-radius: 8px; background: rgba(10, 22, 40, 0.85); color: var(--white); font-family: var(--mono); font-size: 13px; }
 .dental-page .ruthv__text{ flex: 1 1 380px; min-width: 0; }

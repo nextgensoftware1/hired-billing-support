@@ -128,7 +128,7 @@ export const extras: Record<string, Extras> = {
         name: "Old claims",
         items: [
           { title: "What's the oldest claim you can still recover?", text: "It depends on each payer's timely filing limit and appeal rules. In the free audit we go through your aging report and tell you which claims are still worth working." },
-          { title: "Do you charge for claims you can't recover?", text: "[State your pricing for AR clean-up projects.]" },
+          { title: "Do you charge for claims you can't recover?", text: "AR clean-up pricing is confirmed in your written quote." },
           { title: "How fast will we see money come in?", text: "Claims that only need a call or a missing attachment often pay within weeks. Appeals take longer, depending on the payer." },
         ],
       },
@@ -164,7 +164,7 @@ export const extras: Record<string, Extras> = {
       {
         name: "What you'll get",
         items: [
-          { title: "How long does the first review take?", text: "[State the typical time, e.g. X weeks from receiving your fee schedules.]" },
+          { title: "How long does the first review take?", text: "Timing is confirmed after your fee schedules are received." },
           { title: "Should we drop a PPO that pays badly?", text: "That's your decision. We show you what each plan really pays and how many of your patients use it, so you can decide with numbers." },
           { title: "Do you look at write-offs too?", text: "Yes. We check that adjustments were posted for the right amount, not just whatever balance was left." },
         ],
@@ -200,7 +200,7 @@ export const extras: Record<string, Extras> = {
       {
         name: "Setting it up",
         items: [
-          { title: "Which phone systems do you work with?", text: "[List the phone systems you support.] Most systems can forward overflow and lunch calls without new equipment." },
+          { title: "Which phone systems do you work with?", text: "We work with phone systems that can forward overflow and lunch calls. Compatibility is confirmed during setup." },
           { title: "Can we choose which calls come to you?", text: "Yes. Some offices send only overflow, others lunch and after-hours too. You can change it at any time." },
           { title: "How do you know our scheduling rules?", text: "We write them down with your office manager before we start: provider preferences, procedure lengths and who can be double-booked." },
         ],

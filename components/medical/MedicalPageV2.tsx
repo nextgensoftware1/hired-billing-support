@@ -155,6 +155,10 @@ export default function MedicalPageV2({ slug }: { slug: string }) {
                 <h3 id="herma-h" className="sr-only">Herma Thompson on working with HBS</h3>
                 <blockquote>“{hermaVideo.quote}”</blockquote>
                 <p className="tile__by"><strong>{hermaVideo.name}</strong> {hermaVideo.practice}</p>
+                <details className="tile__transcript">
+                  <summary>Read the transcript</summary>
+                  <p>{hermaVideo.transcript}</p>
+                </details>
               </article>
             ) : quote ? (
               <article className="tile tile--video tile--quote" aria-label="What a client says">

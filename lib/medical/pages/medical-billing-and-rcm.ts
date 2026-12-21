@@ -173,7 +173,7 @@ export const page: DentalPage = {
       },
       {
         "title": "Do you take a percentage of collections?",
-        "text": "[State your pricing model, e.g. a percentage of collections or a monthly fee per provider.] The free audit ends with a written quote."
+        "text": "Pricing depends on your volume and services. The free audit ends with a written quote."
       },
       {
         "title": "How fast can you start?",

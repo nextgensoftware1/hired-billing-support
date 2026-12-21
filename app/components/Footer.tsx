@@ -112,7 +112,7 @@ export default function Footer() {
               <li><Link href="/about">About Us</Link></li>
               <li><Link href="/case-study">Success Stories</Link></li>
               <li><Link href="/blog">Blog</Link></li>
-              <li><Link href="/CostROIcalculator">Cost &amp; ROI Calculator</Link></li>
+              <li><Link href="/cost-roi-calculator">Cost &amp; ROI Calculator</Link></li>
               <li><Link href="/practice-growth">Practice Growth</Link></li>
               <li><Link href="/pricing">Pricing</Link></li>
               <li><Link href="/contact">Contact</Link></li>
@@ -134,7 +134,6 @@ export default function Footer() {
               <li><Link href="/hipaa-security">HIPAA &amp; Data Security</Link></li>
               <li><Link href="/accessibility">Accessibility</Link></li>
               <li><button type="button" onClick={() => window.dispatchEvent(new Event("hbs:open-privacy-choices"))}>Your Privacy Choices</button></li>
-              <li><Link href="/medical/mips">Compliance &amp; MIPS Reporting</Link></li>
             </ul>
           </div>
 

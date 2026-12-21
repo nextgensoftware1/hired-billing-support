@@ -15,7 +15,7 @@ const article: BlogArticle = {
   readTime: '8 min read',
   featured: false,
   trending: false,
-  image: '/assets/Medical billing services for small practices.webp',
+  image: '/assets/medical-billing-services-for-small-practices.webp',
   heroLabel: 'Small Practices',
   intro: 'While physicians and healthcare teams are busy taking care of patients, they have to deal with administrative activities like insurance verification, medical coding, claims submission, payment posting, compliance, and patient billing. Such time-consuming chores can quickly cause a lack of staff, and can have a negative impact on the practice\'s bottom line.\n\nThis is the reason why numerous medical practitioners invest in Medical billing services for small practices. Having professional billing support can enhance administrative processes, ensure accuracy in reimbursements, minimise claim denials, and boost cash flow without the need for extra resources.\n\nOutsourcing billing services can help your staff focus on patient care, while other qualified billing experts take care of the revenue cycle, regardless of what type of practice you run, family practice, pediatrics, internal medicine, behavioral health, or another specialty.\n\nHired Billing Support offers tailored billing services, specifically geared towards small and growing healthcare practices. By setting up billing processes, workflows that are compliant to regulations, and engaged support, providers can boost operational efficiency without compromising financial stability.',
   paragraphs: [

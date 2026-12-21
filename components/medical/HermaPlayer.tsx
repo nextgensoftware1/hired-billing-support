@@ -21,13 +21,26 @@ export default function HermaPlayer() {
         ref={ref}
         className="hp__video"
         src={v.src}
+        poster={v.poster}
         preload="none"
         controls={started}
         playsInline
         aria-label={`${v.name} talks about working with HBS`}
-      />
+      >
+        <track kind="captions" src={v.captions} srcLang="en" label="English" default />
+      </video>
       {!started && (
-        <button type="button" className="hp__cover" onClick={play} aria-label={`Play video: ${v.name} on working with HBS`}>
+        <button
+          type="button"
+          className="hp__cover"
+          onClick={play}
+          aria-label={`Play video: ${v.name} on working with HBS`}
+          style={{
+            backgroundImage: `linear-gradient(150deg, rgba(20,58,58,.72), rgba(10,22,40,.82)), url(${v.poster})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
+          }}
+        >
           <span className="hp__initials" aria-hidden="true">HT</span>
           <span className="hp__play" aria-hidden="true">
             <svg width="22" height="22" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0A1628" /></svg>

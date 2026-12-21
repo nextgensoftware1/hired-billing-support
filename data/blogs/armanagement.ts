@@ -15,7 +15,7 @@ const article: BlogArticle = {
   readTime: '8 min read',
   featured: false,
   trending: false,
-  image: '/assets/AR Management.webp',
+  image: '/assets/ar-management.webp',
   heroLabel: 'AR Management',
   intro: `Financial performance is a key factor in the success of healthcare organizations, as they must be able to manage their finances efficiently and effectively to ensure that they are stable and can continue to provide highquality patient care. But failing to receive insurance payments on time or missing payments, submitting claims that are denied or not paid, and accruing a rising number of accounts receivable can put a strain on the finances of medical practices. If no followup care and appropriate processes are in place, healthcare providers can miss out on income that has already been generated.
 

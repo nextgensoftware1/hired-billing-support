@@ -6,15 +6,12 @@ import { introColumns, introErrors, introWords } from '@/lib/homepage-content';
 import CtaNote from '@/components/compliance/CtaNote';
 import Icon from './Icon';
 
-/** Seconds the question waits before opening the site on its own. */
-const WAIT_SECONDS = 7;
 /** Delay before the question appears over the broken page (ms). */
 const ASK_DELAY = 1800;
+/** Seconds the question waits before opening the site on its own. */
+const WAIT_SECONDS = 7;
 /** How long the "arranged" board stays before the site opens (ms). */
 const ARRANGE_MS = 3000;
-/** Optional: send idle visitors to another URL instead of revealing the site. */
-const IDLE_REDIRECT_URL = '';
-
 type Phase = 'broken' | 'ask' | 'fixing' | 'done';
 const PER_COLUMN = 6;
 
@@ -55,16 +52,14 @@ export default function Intro() {
     later(() => setPhase('ask'), ASK_DELAY);
   }, []);
 
-  // Countdown while the question is showing; when it runs out, open the site.
   useEffect(() => {
     if (phase !== 'ask') return;
     if (left <= 0) {
-      if (IDLE_REDIRECT_URL) window.location.href = IDLE_REDIRECT_URL;
-      else fix();
+      fix();
       return;
     }
-    const t = setTimeout(() => setLeft((s) => s - 1), 1000);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setLeft((value) => value - 1), 1000);
+    return () => clearTimeout(timer);
   }, [phase, left, fix]);
 
   // Start only once the page is really on screen; restart if the tab is hidden mid-intro.
@@ -149,7 +144,15 @@ export default function Intro() {
           <CtaNote kind="fixWorkflow" />
           <div className="intro-timer">
             <span>{left > 0 ? `Opening the website in ${left}s` : 'Opening the website…'}</span>
-            <div className="intro-bar"><i key={`${runId}-${phase}`} style={{ animationDuration: `${WAIT_SECONDS}s`, animationPlayState: phase === 'ask' ? 'running' : 'paused' }} /></div>
+            <div className="intro-bar">
+              <i
+                key={`${runId}-${phase}`}
+                style={{
+                  animationDuration: `${WAIT_SECONDS}s`,
+                  animationPlayState: phase === 'ask' ? 'running' : 'paused',
+                }}
+              />
+            </div>
           </div>
         </div>
       </div>

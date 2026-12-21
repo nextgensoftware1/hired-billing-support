@@ -92,8 +92,8 @@ export const medicalHub = {
         name: "Working with us",
         items: [
           { title: "Will my staff feel replaced?", text: "No. We take the backlog and the hold time, so your in-office team can focus on the patients in front of them." },
-          { title: "Who will we talk to?", text: "One named point of contact who knows your practice. [State your channels and response time.]" },
-          { title: "Where is your team, and what hours do you work?", text: "[State where the team works, and that they work your office hours in your time zone.]" },
+          { title: "Who will we talk to?", text: "One named point of contact who knows your practice. Phone, email and response-time expectations are agreed before work begins." },
+          { title: "Where is your team, and what hours do you work?", text: "The team works with your office schedule and time zone. Exact coverage hours are confirmed before work begins." },
           { title: "How will we know what you're doing?", text: "Everything happens in your own systems, and you get a monthly report: collections, AR by age, denials by reason, authorizations and credentialing status." },
         ],
       },
@@ -101,7 +101,7 @@ export const medicalHub = {
         name: "Cost, security and AI",
         items: [
           { title: "How much does it cost?", text: "It depends on the services and the size of your practice. Most practices pay 50–60% less than hiring in-house. The free audit ends with a written quote." },
-          { title: "Is there a long-term contract?", text: "No long-term contract. [State your notice period.]" },
+          { title: "Is there a long-term contract?", text: "No long-term contract. The notice period is written in your proposal." },
           { title: "Are you HIPAA compliant? Will you sign a BAA?", text: "Yes. We sign a business associate agreement on every engagement, and every team member is HIPAA trained." },
           { title: "How do you use AI?", text: "AI does the first pass: reading notes, checking claims, sorting denials and tracking dates. A trained person checks its work, makes every decision, and talks to every patient and payer." },
         ],

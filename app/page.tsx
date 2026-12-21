@@ -28,7 +28,7 @@ export default function Home() {
             </p>
             <div className="actions">
               <a className="btn btn-signal btn-lg" href="/hire">Get a free consultation <Icon name="arrow" size={18} /></a>
-              <a className="btn btn-ghost btn-lg" href="/CostROIcalculator">Cost &amp; ROI calculator</a>
+              <a className="btn btn-ghost btn-lg" href="/cost-roi-calculator">Cost &amp; ROI calculator</a>
             </div>
             <CtaNote kind="consultation" />
           </div>

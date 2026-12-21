@@ -393,7 +393,7 @@ export const services: DentalPage[] = [
       items: [
         { title: "Will patients know they're talking to an outside team?", text: "We answer in your practice's name and follow your scripts. Patients hear a helpful voice from your office." },
         { title: "Can you book directly into our schedule?", text: "Yes, following your scheduling rules for each provider and procedure." },
-        { title: "What hours do you cover?", text: "[Your coverage hours.]" },
+        { title: "What hours do you cover?", text: "Coverage hours are confirmed for your office before work begins." },
         { title: "Do we need new phone equipment?", text: "Usually not. Most phone systems can forward overflow calls." },
       ],
     },

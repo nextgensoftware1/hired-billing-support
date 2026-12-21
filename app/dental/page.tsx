@@ -46,7 +46,6 @@ export default function DentalHub() {
               uploadDate: ruthVideo.uploadDate,
               ...(ruthVideo.duration ? { duration: ruthVideo.duration } : {}),
               embedUrl: `https://www.youtube-nocookie.com/embed/${ruthVideo.youtubeId}`,
-              transcript: ruthVideo.transcript,
             },
           ]
         : []),
@@ -137,7 +136,6 @@ export default function DentalHub() {
             <h2 id="ruth-heading" className="visually-hidden">Hear it from a dentist</h2>
             <blockquote className="hub-ruth__quote">“{ruthVideo.quote}”</blockquote>
             <div className="hub-ruth__who">
-              {/* Replace with <Image> of Dr. Ruth (square, at least 160 × 160) */}
               <div className="hub-ruth__photo" aria-hidden="true">DR</div>
               <div>
                 <p className="hub-ruth__name">{ruthVideo.name}</p>

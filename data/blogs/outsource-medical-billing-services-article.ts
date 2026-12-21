@@ -15,7 +15,7 @@ const article: BlogArticle = {
   readTime: '8 min read',
   featured: false,
   trending: false,
-  image: '/assets/Outsource Medical Billing Services.webp',
+  image: '/assets/outsource-medical-billing-services.webp',
   heroLabel: 'Outsourcing',
   intro: 'Healthcare providers are tasked with handling billing operations that have a direct impact on their financial performance, from verifying insurance to coding medical information to submitting and following up on claims.\n\nWith reimbursement rules constantly changing, many practices are opting to Outsource medical billing services to experienced experts with practice revenue cycle management expertise. In addition to the benefits in terms of administrative time savings, outsourcing can enhance claim accuracy, speed up claim reimbursements, and enable providers to concentrate their time and effort on quality care, rather than paperwork.\n\nNo matter if you run a private clinic, specialty practice, urgent care center, or multi-provider clinic, working with a reliable billing firm can help streamline your operations and boost your bottom line.\n\nHired Billing Support offers tailored medical billing solutions, empowering healthcare providers to streamline billing processes, optimize revenue cycle management, and navigate evolving healthcare laws and regulations.',
   paragraphs: [

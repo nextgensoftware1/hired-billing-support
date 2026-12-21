@@ -165,7 +165,7 @@ export const page: DentalPage = {
       },
       {
         "title": "Can you call members in other languages?",
-        "text": "[Confirm which languages your team covers.]"
+        "text": "Language needs are confirmed during setup."
       },
       {
         "title": "How do you report progress?",

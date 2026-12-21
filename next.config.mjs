@@ -6,6 +6,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const nextConfig = {
   trailingSlash: false,
+  devIndicators: false,
 
   images: {
     unoptimized: true
@@ -93,7 +94,8 @@ const nextConfig = {
       { source: '/practice-launch', destination: '/medical/new-practices', permanent: true },
       { source: '/start-ups', destination: '/medical/new-practices', permanent: true },
       { source: '/hbs-marketing', destination: '/practice-growth', permanent: true },
-      { source: '/cost-roi', destination: '/CostROIcalculator', permanent: true },
+      { source: '/cost-roi', destination: '/cost-roi-calculator', permanent: true },
+      { source: '/CostROIcalculator', destination: '/cost-roi-calculator', permanent: true },
       { source: '/blog/revenue-cycle-management', destination: '/blog/revenue-cycle-management-services', permanent: true },
     ];
   },
