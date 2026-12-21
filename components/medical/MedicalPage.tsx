@@ -23,7 +23,7 @@ export { dentalMetadata as medicalMetadata } from "@/components/dental/DentalSub
  */
 
 /** Hero colour per page, so neighbouring pages don't look alike */
-const TONE: Record<string, "ink" | "mint" | "paper"> = {
+export const TONE: Record<string, "ink" | "mint" | "paper"> = {
   mips: "ink", credentialing: "ink", cardiology: "ink", neurology: "ink", "medical-groups": "ink",
   "mso-and-billing-companies": "ink", payers: "ink", "ar-denial-management": "ink",
   psychiatry: "mint", "ob-gyn": "mint", "care-coordination": "mint", "small-practices": "mint", "virtual-medical-assistants": "mint",

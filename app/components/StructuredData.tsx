@@ -16,6 +16,7 @@ export default async function StructuredData({ data }: StructuredDataProps) {
     <script
       type="application/ld+json"
       nonce={nonce}
+      suppressHydrationWarning
       dangerouslySetInnerHTML={{ __html: json }}
     />
   );

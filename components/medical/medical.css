@@ -48,7 +48,7 @@
 .ins__lights i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
 .ins__lights i:first-child { background: var(--signal); }
 .ins__title { font-family: var(--serif); font-size: 19px; font-weight: 600; }
-.ins__hint { margin: 16px 22px 0; font-size: 14px; color: var(--on-dark); }
+.medical-page .ins__hint { margin: 16px 22px 0; font-size: 14px; color: var(--on-dark); }
 .ins__body { display: grid; gap: 16px; padding: 18px 22px 22px; }
 .ins__note { margin: 0; padding: 11px 22px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 12px; color: #9AA8BC; }
 .ins button { font: inherit; color: inherit; cursor: pointer; }

@@ -1746,25 +1746,38 @@
 .medical-page .proof-strip { background: var(--ink); color: var(--white); }
 
 
-.medical-page .proof-strip__inner { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 36px; padding-block: 18px; }
+.medical-page .proof-strip__inner { display: grid; grid-template-columns: 1fr; align-items: center; gap: 12px; padding-block: 18px; }
 
 
 .medical-page .proof-strip__who { font-family: var(--serif); font-style: italic; font-size: 18px; color: var(--accent); }
 
 
-.medical-page .proof-strip__nums { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px 32px; flex: 1 1 auto; }
+.medical-page .proof-strip__nums { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, max-content); justify-content: space-between; gap: 8px 24px; min-width: 0; }
 
 
-.medical-page .proof-strip__nums li { font-size: 16px; color: var(--on-dark); }
+.medical-page .proof-strip__nums li { font-size: 14px; color: var(--on-dark); white-space: nowrap; }
 
 
-.medical-page .proof-strip__nums strong { font-family: var(--serif); font-size: 24px; font-weight: 600; color: var(--signal); margin-right: 4px; }
+.medical-page .proof-strip__nums strong { font-family: var(--serif); font-size: 22px; font-weight: 600; color: var(--signal); margin-right: 4px; }
 
 
-.medical-page .proof-strip__link { color: var(--white); font-weight: 600; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.medical-page .proof-strip__link { justify-self: start; color: var(--white); font-weight: 600; text-decoration: underline; text-decoration-color: var(--signal); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 
 
 .medical-page .proof-strip__link:hover { color: var(--signal); }
+
+@media (max-width: 960px) {
+  
+.medical-page .proof-strip__nums { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  
+.medical-page .proof-strip__nums li { white-space: normal; }
+  
+}
+
+@media (max-width: 560px) {
+  
+.medical-page .proof-strip__nums { grid-template-columns: 1fr; gap: 10px; }
+}
 
 
 

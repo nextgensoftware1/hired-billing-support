@@ -5,7 +5,9 @@
  * link, e.g. "dQw4w9WgXcQ"). Until then, pages show her written quote in the same spot.
  */
 export const hermaVideo = {
-  youtubeId: "", // ← add the YouTube id here
+  /** Her video is already on the live site (used on the case study page) */
+  src: "/pricing/Herma_casestudy.mp4",
+  youtubeId: "", // optional: a YouTube id instead of the file above
   name: "Herma Thompson, PMHNP-BC",
   practice: "Thompson Mental Health",
   quote: "With HBS support, I can finally focus on what matters most—my patients.",
