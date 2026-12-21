@@ -337,7 +337,7 @@ export default function PricingPage() {
           </div>
         </section>
 
-        <section className="pricing-role-section">
+        <section id="dental" className="pricing-role-section">
           <div className="pricing-section-heading">
             <h2>1. Choose a role</h2>
             <div className="pricing-tabs" aria-label="Practice type">

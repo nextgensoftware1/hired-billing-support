@@ -36,10 +36,10 @@ export const services = [
   { title: 'AR Recovery & Follow-Up', href: '/medical/ar-denial-management', body: 'Old and aging AR worked down, payer by payer.', icon: 'clock' },
   { title: 'Medical & Dental Billing', href: '/medical/billing-rcm', body: 'Specialty-trained coders and billers for medical and dental claims.', icon: 'receipt' },
   { title: 'Prior Authorization', href: '/medical/prior-authorization', body: 'Authorizations requested and tracked before the visit.', icon: 'shield' },
-  { title: 'Insurance Verification', href: '/medical/virtual-medical-assistants', body: 'Eligibility and benefits checked ahead of time.', icon: 'check' },
+  { title: 'Insurance Verification', href: '/dental/insurance-verification', body: 'Eligibility and benefits checked ahead of time.', icon: 'check' },
   { title: 'Virtual Medical Assistants', href: '/medical/virtual-medical-assistants', body: 'Remote assistants working inside your systems.', icon: 'user' },
-  { title: 'Front Desk Support', href: '/medical/virtual-medical-assistants', body: 'Phones, intake and patient follow-up covered.', icon: 'phone' },
-  { title: 'Scheduling & Coordination', href: '/medical/virtual-medical-assistants', body: 'Calendars kept full and no-shows followed up.', icon: 'calendar' },
+  { title: 'Front Desk Support', href: '/dental/front-desk-support', body: 'Phones, intake and patient follow-up covered.', icon: 'phone' },
+  { title: 'Scheduling & Coordination', href: '/dental/treatment-plan-follow-up', body: 'Calendars kept full and no-shows followed up.', icon: 'calendar' },
   { title: 'Healthcare Operations Mgmt', href: '/medical/medical-groups', body: 'An embedded operations lead for larger practices.', icon: 'grid' },
 ];
 
