@@ -206,7 +206,7 @@ export default function MedicalPageV2({ slug }: { slug: string }) {
           <div>
             <h2 id="faq-h">{p.faq.heading}</h2>
             <p className="v2-faq__ask">Not here? <Link href={cta.audit.href}>Ask during your free audit</Link>.</p>
-            <p className="v2-kicker v2-faq__rel" style={{ margin: "0 0 10px" }}>{p.related.heading}</p>
+            <p className="v2-kicker v2-faq__rel">{p.related.heading}</p>
             <ul className="v2-faq__links">
               {p.related.links.map((l) => (
                 <li key={l.href}><Link href={l.href}>{l.name}</Link></li>
