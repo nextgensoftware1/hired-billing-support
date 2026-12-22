@@ -9996,7 +9996,7 @@ nav.top.scrolled {
 
 
 
-.home-page .intro { position: fixed; inset: 0; z-index: 100; overflow: hidden; background: radial-gradient(1200px 640px at 50% 40%, #FFFFFF 0%, var(--paper) 55%, var(--paper-warm) 100%); transition: opacity .6s, visibility .6s; }
+.home-page .intro { position: fixed; inset: 0; z-index: 120; overflow: hidden; background: radial-gradient(1200px 640px at 50% 40%, #FFFFFF 0%, var(--paper) 55%, var(--paper-warm) 100%); transition: opacity .6s, visibility .6s; }
 
 
 .home-page .intro.is-gone { opacity: 0; visibility: hidden; pointer-events: none; }

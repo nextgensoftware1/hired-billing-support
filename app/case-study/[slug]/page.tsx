@@ -3,6 +3,8 @@
 import { redirect } from 'next/navigation';
 import Link from 'next/link';
 import { use } from 'react';
+import { ruthVideo } from '@/lib/dental/hub';
+import { hermaVideo } from '@/lib/medical/videos';
 
 const redirectSlugs: Record<string, string> = {
   'genesis-internal-medicine': 'dr-layla-hassan',
@@ -22,6 +24,7 @@ const caseStudies = [
       src: "/pricing/Dr_Parkin_casestudy.mp4",
       poster: "/pricing/Ruth_fullposter.jpeg",
       captions: "/pricing/Dr_Parkin_casestudy.vtt",
+      transcript: ruthVideo.transcript,
     },
     details: {
       challenge: "As the practice expanded, manual billing processes led to increased claim denials and delayed cash flow. Administrative work was diverting focus from patient care.",
@@ -48,6 +51,7 @@ const caseStudies = [
       src: "/pricing/Herma_casestudy.mp4",
       poster: "/pricing/Herma_fullposter.jpeg",
       captions: "/pricing/Herma_casestudy.vtt",
+      transcript: hermaVideo.transcript,
     },
     details: {
       challenge: "Mental health billing is complex and unforgiving. Before HBS, I struggled with billing errors, claim rejections, and endless admin tasks that took time away from patients.",
@@ -290,6 +294,22 @@ export default function CaseStudyDetailPage({ params }: { params: Promise<{ slug
           background: var(--ink);
         }
 
+        .case-study-transcript {
+          margin-top: 16px;
+          color: var(--ink-mute);
+        }
+
+        .case-study-transcript summary {
+          color: var(--signal-deep);
+          cursor: pointer;
+          font-weight: 600;
+        }
+
+        .case-study-transcript p {
+          line-height: 1.7;
+          margin: 12px 0 0;
+        }
+
         .content-section {
           max-width: var(--max);
           margin: 60px auto;
@@ -465,17 +485,23 @@ export default function CaseStudyDetailPage({ params }: { params: Promise<{ slug
             <div className="provider-quote">{study.quote}</div>
           </div>
           {study.video && (
-            <video
-              className="case-study-video"
-              controls
-              playsInline
-              preload="metadata"
-              poster={study.video.poster}
-              src={study.video.src}
-              aria-label={`${study.name} full case-study video`}
-            >
-              <track kind="captions" src={study.video.captions} srcLang="en" label="English" default />
-            </video>
+            <>
+              <video
+                className="case-study-video"
+                controls
+                playsInline
+                preload="metadata"
+                poster={study.video.poster}
+                src={study.video.src}
+                aria-label={`${study.name} full case-study video`}
+              >
+                <track kind="captions" src={study.video.captions} srcLang="en" label="English" default />
+              </video>
+              <details className="case-study-transcript">
+                <summary>Read the transcript</summary>
+                <p>{study.video.transcript}</p>
+              </details>
+            </>
           )}
         </div>
       </div>
