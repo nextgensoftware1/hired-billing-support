@@ -8,7 +8,7 @@ import Icon from './Icon';
 
 /** Delay before the question appears over the broken page (ms). */
 const ASK_DELAY = 1800;
-/** Seconds the question waits before opening the site on its own. */
+/** Time the question stays open before the site opens automatically (seconds). */
 const WAIT_SECONDS = 7;
 /** How long the "arranged" board stays before the site opens (ms). */
 const ARRANGE_MS = 3000;
@@ -18,7 +18,6 @@ const PER_COLUMN = 6;
 export default function Intro() {
   const pathname = usePathname();
   const [phase, setPhase] = useState<Phase>('broken');
-  const [left, setLeft] = useState(WAIT_SECONDS);
   const [narrow, setNarrow] = useState(false);
   const [runId, setRunId] = useState(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -46,7 +45,6 @@ export default function Intro() {
     document.documentElement.removeAttribute('data-intro');
     document.body.style.overflow = 'hidden';
     try { window.scrollTo(0, 0); } catch {}
-    setLeft(WAIT_SECONDS);
     setPhase('broken');
     setRunId((n) => n + 1);
     later(() => setPhase('ask'), ASK_DELAY);
@@ -54,13 +52,9 @@ export default function Intro() {
 
   useEffect(() => {
     if (phase !== 'ask') return;
-    if (left <= 0) {
-      fix();
-      return;
-    }
-    const timer = setTimeout(() => setLeft((value) => value - 1), 1000);
+    const timer = setTimeout(fix, WAIT_SECONDS * 1000);
     return () => clearTimeout(timer);
-  }, [phase, left, fix]);
+  }, [phase, fix]);
 
   // Start only once the page is really on screen; restart if the tab is hidden mid-intro.
   useEffect(() => {
@@ -142,8 +136,7 @@ export default function Intro() {
           <ul className="intro-who"><li>Dental practices</li><li>Medical practices</li><li>Growing practices</li></ul>
           <button className="btn btn-signal btn-lg" onClick={fix}>Get workflow fixed <Icon name="arrow" size={18} stroke={2.2} /></button>
           <CtaNote kind="fixWorkflow" />
-          <div className="intro-timer">
-            <span>{left > 0 ? `Opening the website in ${left}s` : 'Opening the website…'}</span>
+          <div className="intro-timer" aria-hidden="true">
             <div className="intro-bar">
               <i
                 key={`${runId}-${phase}`}

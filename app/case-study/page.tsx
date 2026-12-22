@@ -663,7 +663,7 @@ export default function CaseStudyPage() {
                   50–60% LESS
                 </span>
                 <blockquote>
-                  “HBS costs approximately 50% or 60% less than the comparable
+                  “HBS costs approximately 50–60% less than the comparable
                   in-house staffing option we evaluated. The HBS team responds to
                   claim-related issues within 48 hours.”
                 </blockquote>

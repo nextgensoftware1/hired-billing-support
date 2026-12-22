@@ -27,7 +27,6 @@ const caseStudies = [
       challenge: "As the practice expanded, manual billing processes led to increased claim denials and delayed cash flow. Administrative work was diverting focus from patient care.",
       solution: "HBS addressed these challenges by standardizing workflows and enhancing coding accuracy, resulting in cleaner claims and more predictable reimbursements.",
       results: [
-        "70% Reduction in Staffing Costs: Outsourcing billing and front-desk tasks to trained remote team",
         "Increased Patient Appointments: With improved call handling and real-time scheduling support",
         "Strong Revenue Cycle Management: Claims submitted accurately and on time",
         "Denials reduced through proper coding and verification",

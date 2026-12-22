@@ -350,7 +350,7 @@ export default function PricingPage() {
         <section className="pricing-hero">
           <p className="pricing-eyebrow">— PRICING · DENTAL &amp; MEDICAL</p>
           <h1>
-            Experienced billing specialists for <em>around 60% less</em> than an
+            Experienced billing specialists for <em>50–60% less</em> than an
             in-house hire.
           </h1>
           <p>
@@ -630,7 +630,7 @@ export default function PricingPage() {
               <figcaption>
                 <span className="pricing-badge testimonial">50–60% LESS · 0:19</span>
                 <blockquote>
-                  “HBS costs approximately 50% or 60% less than the comparable
+                  “HBS costs approximately 50–60% less than the comparable
                   in-house staffing option we evaluated. The HBS team responds to
                   claim-related issues within 48 hours.”
                 </blockquote>

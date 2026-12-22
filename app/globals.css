@@ -10088,7 +10088,7 @@ nav.top.scrolled {
 .home-page .intro-card p { margin: 16px auto 30px; max-width: 42ch; color: var(--ink-mute); }
 
 
-.home-page .intro-timer { margin-top: 22px; font: 500 12px var(--mono); letter-spacing: .04em; color: var(--ink-mute); }
+.home-page .intro-timer { margin-top: 22px; }
 
 
 .home-page .intro-bar { height: 3px; margin-top: 10px; border-radius: 3px; background: var(--paper-line); overflow: hidden; }

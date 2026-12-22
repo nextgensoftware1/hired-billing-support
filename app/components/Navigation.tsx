@@ -249,7 +249,6 @@ export default function Navigation() {
           title: 'About',
           links: [
             { label: 'About Us', href: '/about' },
-            { label: 'Article 28 Facilities', href: '/medical/article-28-facilities' },
           ],
         },
         {
@@ -860,7 +859,6 @@ export default function Navigation() {
                         <div className="dropdown-column">
                           <div className="column-header">About</div>
                           <Link href="/about" onClick={handleLinkClick}>About Us</Link>
-                          <Link href="/medical/article-28-facilities" onClick={handleLinkClick}>Article 28 Facilities</Link>
                         </div>
                         <div className="dropdown-column">
                           <div className="column-header">Consultation</div>

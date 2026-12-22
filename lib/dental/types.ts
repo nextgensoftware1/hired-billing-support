@@ -49,7 +49,7 @@ export type DentalPage = {
   /** The core of every page: real moments from the working day, and the fix */
   dayToDay: { label: string; heading: string; rows: DayRow[] };
   centrepiece: { id: Centrepiece; label: string; heading: string; sub?: string; white?: boolean };
-  /** Results band. Values stay as [X] until real client figures are supplied */
+  /** Results band. Use only confirmed real-client figures. */
   stats: { heading: string; items: Stat[]; note: string };
   checklist: { label: string; heading: string; items: Item[] };
   steps?: { heading: string; items: Item[] };
@@ -60,5 +60,5 @@ export type DentalPage = {
   reviewedBy: string;
 };
 
-/** Shown under every results band. Replace [period], and every [X] value, with real figures. */
+/** Shown under every results band. */
 export const STATS_NOTE = "Results shown for HBS dental clients.";
