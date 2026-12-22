@@ -277,11 +277,11 @@ export default function AboutPage() {
             HBS is not a billing vendor. We are an embedded healthcare operations partner — billing, RCM, AR, credentialing, denials, coding, compliance, and practice operations, executed inside your existing systems with the discipline of an in-house team.
           </p>
           <div className="hero-actions">
-            <Link href="/find-service" className="btn-hero-primary">
+            <Link href="/free-audit" className="btn-hero-primary">
               Find the right service
               <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
             </Link>
-            <Link href="/explore-partnership" className="btn-hero-ghost">
+            <Link href="/hire" className="btn-hero-ghost">
               Explore a partnership
             </Link>
           </div>
@@ -384,7 +384,7 @@ export default function AboutPage() {
             <div className="why-sidebar-label">Why we exist</div>
             <h2 className="why-sidebar-title">The problem is not the <em>people. It is the system behind them.</em></h2>
             <p>Healthcare teams are not failing because they lack effort. They are failing because the volume, complexity, and simultaneity of backend operational tasks consistently exceeds what any team can manage alone — without the right structure, tools, and support layer.</p>
-            <Link href="/find-service" className="why-sidebar-cta">
+            <Link href="/free-audit" className="why-sidebar-cta">
               Find the right starting point
               <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
             </Link>
@@ -557,7 +557,7 @@ export default function AboutPage() {
               <div className="serve-tile-dot"></div>
               <h5>Specialty Practices</h5>
               <p>Psychiatry · Cardiology · Orthopedic · OBGYN · Neurology · Endocrinology — specialty-specific billing rules, authorization complexity, and coding requirements handled by specialists who understand the clinical context.</p>
-              <Link href="/find-service" className="serve-link">
+              <Link href="/medical" className="serve-link">
                 See specialty billing
                 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
               </Link>
@@ -656,11 +656,11 @@ export default function AboutPage() {
             </div>
           </div>
           <div className="promise-cta-row sr sr-delay-3">
-            <Link href="/find-service" className="btn-promise-primary">
+            <Link href="/free-audit" className="btn-promise-primary">
               Find the right service
               <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
             </Link>
-            <Link href="/explore-partnership" className="btn-promise-ghost">
+            <Link href="/hire" className="btn-promise-ghost">
               Explore a partnership
             </Link>
           </div>
