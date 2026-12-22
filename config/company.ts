@@ -112,9 +112,8 @@ export const abs = (path: string) => `${COMPANY.website}${path}`;
 
 /**
  * Basis for the marketing stats shown with an asterisk (+27%, 47 → 22 days).
- * Keep the underlying data on file. Example: "the 12 months ending June 30, 2026".
+ * Keep the underlying data on file.
  */
 export const STAT_BASIS = {
-  collectionsPeriod: "[measurement period]", // TODO
   arPeriod: "the measured client period",
 };

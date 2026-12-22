@@ -314,7 +314,7 @@ export default function PricingPage() {
       hbs: formatMoney(hbs),
       percentage: '50–60%',
       monthlySavings: formatMoney(savings),
-      yearlySavings: formatMoney(Math.round(savings) * 12),
+      yearlySavings: formatMoney(savings * 12),
     };
   }, [hours, kind, roleId]);
 

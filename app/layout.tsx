@@ -85,6 +85,7 @@ export const metadata: Metadata = {
   description: 'Embedded healthcare billing, RCM, AR, credentialing, and operations support that helps practices reduce burden and protect revenue.',
   openGraph: {
     type: 'website',
+    title: 'Medical & Dental Billing Services | Hired Billing Support',
     siteName: 'Hired Billing Support',
     description: 'Embedded healthcare billing, RCM, AR, credentialing, and operations support that helps practices reduce burden and protect revenue.',
     images: [
@@ -98,6 +99,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
+    title: 'Medical & Dental Billing Services | Hired Billing Support',
     description: 'Embedded healthcare billing, RCM, AR, credentialing, and operations support that helps practices reduce burden and protect revenue.',
     images: ['https://hiredbillingsupport.com/social-sharing-banner.png'],
   },

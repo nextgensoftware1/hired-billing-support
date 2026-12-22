@@ -17,7 +17,7 @@ import { COMPANY, ROUTES, STAT_BASIS } from "@/config/company";
 export const FOOTNOTES = {
   results: {
     mark: "*",
-    text: `Average results across selected ${COMPANY.shortName} medical clients over ${STAT_BASIS.collectionsPeriod}. Results are not typical or guaranteed and depend on specialty, payer mix, claim volume, documentation quality and payer behavior.`,
+    text: `Average results across selected ${COMPANY.shortName} medical clients. Results are not typical or guaranteed and depend on specialty, payer mix, claim volume, documentation quality and payer behavior.`,
   },
   arDays: {
     mark: "**",
