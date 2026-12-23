@@ -77,14 +77,6 @@
 .block { margin: 0 0 40px; }
 .block h2 { font-size: 1.35rem; margin: 0 0 14px; }
 .block p { line-height: 1.65; color: var(--muted); margin: 0 0 12px; }
-.map {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--soft);
-}
 
 .steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; counter-reset: step; }
 .steps li {

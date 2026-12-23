@@ -1,21 +1,9 @@
 import { blogArticles } from '@/data/blogs';
 
-type Article = (typeof blogArticles)[number];
-
-function getPublishTimestamp(article: Article) {
-  const timestamp = Date.parse(article.publishDate);
-  if (Number.isNaN(timestamp)) {
-    throw new Error(`Invalid publish date for blog article "${article.slug}": ${article.publishDate}`);
-  }
-  return timestamp;
-}
-
-function sortNewestFirst(articles: Article[]) {
-  return [...articles].sort((a, b) => getPublishTimestamp(b) - getPublishTimestamp(a));
-}
-
 export function getAllArticles() {
-  return sortNewestFirst(blogArticles);
+  return [...blogArticles].sort(
+    (a, b) => Date.parse(b.publishDate) - Date.parse(a.publishDate),
+  );
 }
 
 export function getFeaturedArticle() {

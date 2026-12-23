@@ -2,12 +2,16 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
 import Clause from "@/components/legal/Clause";
 import PrivacyChoicesButton from "@/components/compliance/PrivacyChoicesButton";
-import { COMPANY, NAME_VENDORS, POLICY_DATES, ROUTES, VENDOR_NAMES as V } from "@/config/company";
+import { COMPANY, POLICY_DATES, ROUTES, SHOW_VENDOR_NAMES, VENDORS, vendorDisclosure } from "@/config/company";
+import { socialMetadata } from "@/lib/site";
 
+const title = `Cookie Policy | ${COMPANY.shortName}`;
+const description = `Cookies and similar technologies used on ${COMPANY.domain} and how to manage them.`;
 export const metadata: Metadata = {
-  title: `Cookie Policy | ${COMPANY.shortName}`,
-  description: `Cookies and similar technologies used on ${COMPANY.domain} and how to manage them.`,
+  title,
+  description,
   alternates: { canonical: ROUTES.cookies },
+  ...socialMetadata(title, description, ROUTES.cookies),
 };
 
 const C = COMPANY;
@@ -44,12 +48,16 @@ export default function CookiePolicyPage() {
                 </tr>
               </thead>
               <tbody>
-                <tr><td>Session and security cookies</td><td>{C.abbr} and its hosting provider</td><td>Operate the Site and protect forms against spam and abuse</td><td>Strictly necessary</td><td>Session</td></tr>
+                <tr><td>Session and security cookies</td><td>{C.abbr} / {vendorDisclosure(VENDORS.hosting, "our website hosting provider")}</td><td>Operate the Site and protect forms against spam and abuse</td><td>Strictly necessary</td><td>Session</td></tr>
                 <tr><td>hbs_consent</td><td>{C.abbr}</td><td>Records your cookie preferences</td><td>Strictly necessary</td><td>12 months</td></tr>
                 <tr><td>hbs_attribution</td><td>{C.abbr}</td><td>Stores advertising click identifiers, campaign parameters, landing page and referrer to measure which campaigns generate inquiries</td><td>Advertising</td><td>90 days</td></tr>
-                <tr><td>Web analytics</td><td>{NAME_VENDORS ? V.analytics : "Third-party analytics provider"}</td><td>Aggregate visit and page-view statistics</td><td>Analytics</td><td>As set by provider</td></tr>
-                <tr><td>Chat session storage</td><td>{C.abbr}</td><td>Maintains your chat session while you browse</td><td>Functional</td><td>Session</td></tr>
-                <tr><td>Advertising conversion tags</td><td>{NAME_VENDORS ? V.adPlatforms.join(", ") : "Advertising platforms we use"}</td><td>Measure conversions from our advertising</td><td>Advertising</td><td>As set by provider</td></tr>
+                <tr><td>{vendorDisclosure(`${VENDORS.analytics} Web Analytics`, "Website analytics")}</td><td>{vendorDisclosure(VENDORS.analytics, "our website analytics provider")}</td><td>Aggregate visit and page-view statistics</td><td>Analytics</td><td>As set by provider</td></tr>
+                <tr><td>Chat session storage</td><td>{vendorDisclosure(VENDORS.chatPlatform, "our chat platform")}</td><td>Maintains your chat session while you browse</td><td>Functional</td><td>Session</td></tr>
+                {SHOW_VENDOR_NAMES
+                  ? VENDORS.adPlatforms.map((p) => (
+                    <tr key={p}><td>{p} conversion tag</td><td>{p}</td><td>Measures conversions from our advertising</td><td>Advertising</td><td>As set by provider</td></tr>
+                  ))
+                  : <tr><td>Advertising conversion tags</td><td>our advertising partners</td><td>Measures conversions from our advertising</td><td>Advertising</td><td>As set by provider</td></tr>}
               </tbody>
             </table>
           ),

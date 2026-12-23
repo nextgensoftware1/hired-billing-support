@@ -33,6 +33,3 @@ export const medicalPracticePages = [newMedicalPractices, smallMedicalPractices,
 
 /** Organizations, in menu order */
 export const medicalOrganizationPages = [msoAndBillingCompanies, careCoordinationAndValueBasedCare, labsAndImagingCenters, healthPlansAndPayers];
-
-export const allMedicalPages = [...medicalServicePages, ...medicalSpecialtyPages, ...medicalPracticePages, ...medicalOrganizationPages].map((module) => module.page);
-export const getMedicalPage = (slug: string) => allMedicalPages.find((page) => page.slug === slug);

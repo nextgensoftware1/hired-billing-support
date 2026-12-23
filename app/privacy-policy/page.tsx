@@ -3,12 +3,24 @@ import Link from "next/link";
 import LegalPage, { legalStyles as s } from "@/components/legal/LegalPage";
 import Clause from "@/components/legal/Clause";
 import PrivacyChoicesButton from "@/components/compliance/PrivacyChoicesButton";
-import { COMPANY, NAME_VENDORS, POLICY_DATES, ROUTES, STAFF_LOCATIONS, VENDOR_NAMES as V, fullAddress } from "@/config/company";
+import {
+  COMPANY,
+  POLICY_DATES,
+  ROUTES,
+  STAFF_LOCATIONS,
+  VENDORS,
+  fullAddress,
+  vendorDisclosure,
+} from "@/config/company";
+import { socialMetadata } from "@/lib/site";
 
+const title = `Privacy Policy | ${COMPANY.shortName}`;
+const description = `How ${COMPANY.legalName} collects, uses, discloses and protects personal information.`;
 export const metadata: Metadata = {
-  title: `Privacy Policy | ${COMPANY.shortName}`,
-  description: `How ${COMPANY.legalName} collects, uses, discloses and protects personal information.`,
+  title,
+  description,
   alternates: { canonical: ROUTES.privacy },
+  ...socialMetadata(title, description, ROUTES.privacy),
 };
 
 const C = COMPANY;
@@ -42,7 +54,7 @@ export default function PrivacyPage() {
                 communications with business contacts, prospective clients and Site visitors.
               </Clause>
               <Clause n="1.2">
-                This Privacy Policy does not govern protected health information (&quot;PHI&quot;) that {C.abbr}{" "}
+                This Privacy Policy does not govern protected health information (&quot;PHI&quot;) that {C.abbr}
                 processes on behalf of its clients under a business associate agreement. That information is
                 governed by the applicable business associate agreement and by the Health Insurance Portability
                 and Accountability Act of 1996 and its implementing regulations (&quot;HIPAA&quot;), as described in
@@ -146,10 +158,9 @@ export default function PrivacyPage() {
             <>
               <Clause n="5.1">
                 If you opt in to our text messaging program, we use your mobile number to deliver the messages
-                described in our <Link href={ROUTES.sms}>SMS Terms &amp; Conditions</Link>, through our
-                telecommunications and text-messaging service provider
-                {NAME_VENDORS ? ` (${V.calling})` : ""}, which acts solely on our behalf and may not use your
-                information for any other purpose.
+                described in our <Link href={ROUTES.sms}>SMS Terms &amp; Conditions</Link>, through{" "}
+                {vendorDisclosure(VENDORS.calling, "our telecommunications and text-messaging provider")}, acting
+                solely on our behalf.
               </Clause>
               <Clause n="5.2">
                 <span className={s.highlight}>
@@ -177,18 +188,23 @@ export default function PrivacyPage() {
               <ol type="a">
                 <li>
                   <strong>Service providers</strong> that process personal information on our behalf under written
-                  contracts restricting their use of it, namely providers of telecommunications and text
-                  messaging, business email, website form delivery, artificial intelligence services that power
-                  our chat assistant, website analytics, customer relationship management and website hosting
-                  {NAME_VENDORS
-                    ? ` (currently ${V.calling}, ${V.email}, ${V.formEmail}, ${list(V.chatAI)}, ${V.analytics}, ${V.crm} and ${V.hosting})`
-                    : ""}
-                  ;
+                  contracts restricting their use of it, including{" "}
+                  {vendorDisclosure(VENDORS.calling, "our telecommunications and text-messaging provider")} (telephone
+                  and text messaging), {vendorDisclosure(VENDORS.email, "our business email provider")} (email),{" "}
+                  {vendorDisclosure(VENDORS.formEmail, "our website form-delivery provider")} (website form delivery),{" "}
+                  {vendorDisclosure(list(VENDORS.chatAI), "our chat-assistant processing providers")} (chat assistant
+                  processing), {vendorDisclosure(VENDORS.analytics, "our website analytics provider")} (website
+                  analytics), {vendorDisclosure(VENDORS.crm, "our customer relationship management provider")}{" "}
+                  (customer relationship management) and{" "}
+                  {vendorDisclosure(VENDORS.hosting, "our website hosting provider")} (website hosting);
                 </li>
                 <li>
                   <strong>Advertising platforms</strong>, limited to advertising click identifiers and conversion
                   events used to measure campaign performance
-                  {NAME_VENDORS && V.adPlatforms.length ? ` (${list(V.adPlatforms)})` : ""};
+                  {VENDORS.adPlatforms.length
+                    ? ` (${vendorDisclosure(list(VENDORS.adPlatforms), "our advertising partners")})`
+                    : ""}
+                  ;
                 </li>
                 <li>
                   <strong>Professional advisers</strong>, auditors and insurers bound by duties of confidentiality;
@@ -224,8 +240,8 @@ export default function PrivacyPage() {
           body: (
             <Clause n="8.1">
               We use strictly necessary cookies, a first-party attribution cookie (<code>hbs_attribution</code>,
-              retained for up to ninety (90) days), and a third-party web analytics service
-              {NAME_VENDORS ? ` (${V.analytics})` : ""}. A description of each
+              retained for up to ninety (90) days), and{" "}
+              web analytics provided by {vendorDisclosure(VENDORS.analytics, "our website analytics provider")}. A description of each
               technology and the choices available to you appears in our{" "}
               <Link href={ROUTES.cookies}>Cookie Policy</Link>.
             </Clause>
@@ -319,14 +335,6 @@ export default function PrivacyPage() {
                 summarized on our <Link href={ROUTES.hipaa}>HIPAA &amp; Security</Link> page.
               </Clause>
               <Clause n="12.3">
-                {C.abbr} does not maintain its own database of patient information. In performing services,
-                our personnel work within each client&apos;s practice management, electronic health record and
-                clearinghouse systems, and PHI remains in those systems. Any temporary handling of PHI outside
-                client systems is limited to what a specific task requires, is permitted only under the
-                applicable business associate agreement, and is confined to encrypted, access-controlled systems
-                from which it is deleted when the task is complete.
-              </Clause>
-              <Clause n="12.4">
                 Patients seeking access to, or amendment of, their health information should contact their
                 healthcare provider, which controls that information.
               </Clause>

@@ -3,11 +3,15 @@ import Link from "next/link";
 import LegalPage, { legalStyles as s } from "@/components/legal/LegalPage";
 import Clause from "@/components/legal/Clause";
 import { COMPANY, POLICY_DATES, ROUTES, fullAddress } from "@/config/company";
+import { socialMetadata } from "@/lib/site";
 
+const title = `Terms of Service | ${COMPANY.shortName}`;
+const description = `Terms and conditions governing use of ${COMPANY.domain} and related communications.`;
 export const metadata: Metadata = {
-  title: `Terms of Service | ${COMPANY.shortName}`,
-  description: `Terms and conditions governing use of ${COMPANY.domain} and related communications.`,
+  title,
+  description,
   alternates: { canonical: ROUTES.terms },
+  ...socialMetadata(title, description, ROUTES.terms),
 };
 
 const C = COMPANY;

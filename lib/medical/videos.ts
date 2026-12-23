@@ -1,25 +1,22 @@
 /**
  * Video testimonials for the Medical section.
  *
- * Herma Thompson's video: paste its YouTube id below (the part after "v=" in the
- * link, e.g. "dQw4w9WgXcQ"). Until then, pages show her written quote in the same spot.
+ * Herma Thompson's video and its local poster. YouTube is optional; the local
+ * video remains available when no YouTube id is configured.
  */
 export const hermaVideo = {
-  /** Her video is already on the live site (used on the case study page) */
+  /** Her video is already on the live site. */
   src: "/pricing/Herma_casestudy.mp4",
-  poster: "/pricing/Herma_fullposter.jpeg",
+  poster: "/pricing/herma-casestudy-poster.jpg",
   captions: "/pricing/Herma_casestudy.vtt",
-  youtubeId: "sN0l39GcuAg",
+  youtubeId: "", // optional: a YouTube id instead of the file above
   name: "Herma Thompson, PMHNP-BC",
   practice: "Thompson Mental Health",
   quote: "With HBS support, I can finally focus on what matters most—my patients.",
+  transcript:
+    "As an advanced practice nurse, I want to give my undivided attention to my clients and leave the billing to Hired Billing Support. I have been working with Hired Billing Support for approximately two years and I must say I'm able to render the services to my clients that they deserve because my billing is taken care of by professionals who I'm able to reach out to if I need and who support me on a daily basis at a rate which is just phenomenal. Hired Billing Support does what they say, and that's taking care of your billing and insurance needs, your credentialing, and making sure that your business is run as efficiently as possible.",
   /** Shown on the play button, e.g. "1:42". Leave empty if unknown. */
   duration: "",
-  transcript:
-    "As an advanced practice nurse, I want to give my undivided attention to my clients and leave the billing to Hired Billing Support. " +
-    "I have been working with Hired Billing Support for approximately two years. My billing is taken care of by professionals whom I can reach out to whenever I need, " +
-    "and who support me on a daily basis at a rate which is just phenomenal. " +
-    "Hired Billing Support does what they say: taking care of billing and insurance needs, credentialing, and making sure the business runs as efficiently as possible.",
 };
 
 /** Pages that show Herma's video, and the line introducing it on each */

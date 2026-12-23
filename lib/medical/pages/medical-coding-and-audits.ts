@@ -3,7 +3,7 @@
  *
  * All the words on this page live in this file. The layout is shared:
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
- * Text in [square brackets] needs a real fact before launch.
+ * Remove any unverified copy before launch.
  */
 import type { DentalPage } from "../../types";
 import type { Extras } from "../../extras";
@@ -183,10 +183,6 @@ export const page: DentalPage = {
   "faq": {
     "heading": "Coding questions",
     "items": [
-      {
-        "title": "Are your coders certified?",
-        "text": "Coder credentials and qualifications are confirmed before work begins."
-      },
       {
         "title": "Will you change the codes our providers choose?",
         "text": "Only when the note supports a different code. We explain every change, and the provider has the final say on documentation."

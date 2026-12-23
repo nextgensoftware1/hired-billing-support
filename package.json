@@ -1,29 +1,25 @@
 {
-  "name": "demo-nextjs",
+  "name": "hbs-website",
   "version": "0.1.0",
   "private": true,
   "scripts": {
-     "dev": "next dev --turbopack",
-  "build": "next build --turbopack",
-  "lint": "eslint .",
-  "start": "NODE_ENV=production node server.js"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --experimental-strip-types tests/practice-growth/*.test.ts tests/chat-phi.test.mjs tests/chat-lead.test.mjs"
   },
   "dependencies": {
-    "@pinecone-database/pinecone": "^8.0.0",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
     "lucide-react": "^1.24.0",
-    "next": "^16.2.12",
-    "nodemailer": "^9.0.3",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8"
+    "@pinecone-database/pinecone": "^8.0.0"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
-    "@types/react": "^18",
-    "@types/react-dom": "^18",
-    "eslint": "^9",
-    "eslint-config-next": "16.2.12",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
   }
 }

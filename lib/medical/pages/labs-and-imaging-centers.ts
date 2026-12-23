@@ -3,7 +3,7 @@
  *
  * All the words on this page live in this file. The layout is shared:
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
- * Text in [square brackets] needs a real fact before launch.
+ * Remove any unverified copy before launch.
  */
 import type { DentalPage } from "../../types";
 import type { Extras } from "../../extras";
@@ -251,10 +251,6 @@ export const extras: Extras = {
           "title": "Do you work in our RIS or LIS?",
           "text": "Yes. We work in your systems and your billing platform."
         },
-        {
-          "title": "Can you cover evening and weekend orders?",
-          "text": "Coverage hours are confirmed during setup."
-        }
       ]
     }
   ],

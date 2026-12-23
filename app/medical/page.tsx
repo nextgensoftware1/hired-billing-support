@@ -11,7 +11,7 @@ import DayTabs from "@/components/hub/DayTabs";
 import MedicalBento from "@/components/hub/MedicalBento";
 import SavingsCalculator from "@/components/hub/SavingsCalculator";
 import { AiTable, Close, FaqGroups } from "@/components/blocks";
-import MedicalSoftwareStrip from "@/components/medical/MedicalSoftwareStrip";
+import { SoftwareStrip } from "@/components/sections";
 
 export const metadata: Metadata = {
   title: hub.metaTitle,
@@ -24,6 +24,12 @@ export const metadata: Metadata = {
     description: hub.metaDescription,
     siteName: company.name,
     images: [{ url: "/og/medical.png", width: 1200, height: 630, alt: hub.h1 }],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: hub.metaTitle,
+    description: hub.metaDescription,
+    images: ["/og/medical.png"],
   },
 };
 
@@ -99,7 +105,7 @@ export default function MedicalHub() {
       </aside>
 
       {/* 2. EHRs */}
-      <MedicalSoftwareStrip items={medicalSoftware} heading="Works inside the EHR you already use" />
+      <SoftwareStrip items={medicalSoftware} heading="Works inside the EHR you already use" />
 
       {/* 3. A normal day */}
       <section className="hub-day" id="day">

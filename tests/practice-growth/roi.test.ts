@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { computeRoi, parseField } from '../../lib/practice-growth/roi';
+import { computeRoi, parseField } from '../../lib/practice-growth/roi.ts';
 
 test('default referral-only case', () => {
   const r = computeRoi({ R: 3000, C: 2100, N: 5, M: 6, S: 2000, A: 0 });

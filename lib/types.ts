@@ -1,6 +1,6 @@
 /**
  * Shared content model for every page under /dental.
- * Text in [square brackets] must be replaced with real facts before launch.
+ * Remove any unverified copy before launch.
  */
 
 export type Item = { title: string; text: string };
@@ -65,7 +65,7 @@ export type DentalPage = {
   /** The core of every page: real moments from the working day, and the fix */
   dayToDay: { label: string; heading: string; rows: DayRow[] };
   centrepiece: { id: Centrepiece; label: string; heading: string; sub?: string; white?: boolean; data?: GenericCentre };
-  /** Results band. Values stay as [X] until real client figures are supplied */
+  /** Results band for verified client figures */
   stats: { heading: string; items: Stat[]; note: string };
   checklist: { label: string; heading: string; items: Item[] };
   steps?: { heading: string; items: Item[] };
@@ -76,5 +76,3 @@ export type DentalPage = {
   reviewedBy: string;
 };
 
-/** Shown under every results band. */
-export const STATS_NOTE = "Results shown for HBS dental clients.";

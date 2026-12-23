@@ -33,6 +33,9 @@ export const metadata: Metadata = {
   twitter: { card: 'summary_large_image', title: SEO.ogTitle, description: 'More patients from referrals, without more ad spend.', images: [SEO.ogImage] },
 };
 
+export const dynamic = 'force-static';
+
+
 export default function PracticeGrowthPage() {
   return (
     <div className={`pg ${fontVariables}`}>
@@ -40,7 +43,7 @@ export default function PracticeGrowthPage() {
       <PageEffects />
 
       {/* ===== HERO + CALCULATOR ===== */}
-      <section className="hero section--dark" aria-labelledby="hero-title">
+      <section className="hero section--dark grid-bg" aria-labelledby="hero-title">
         <div className="wrap">
           <nav className="crumbs" aria-label="Breadcrumb">
             <ol><li><a href={`${SITE.url}/`}>Home</a></li><li aria-current="page">Practice Growth</li></ol>
@@ -270,7 +273,7 @@ export default function PracticeGrowthPage() {
       </section>
 
       {/* ===== FINAL CTA + FORM ===== */}
-      <section className="section section--dark" id="consultation" aria-labelledby="cta-title">
+      <section className="section section--dark grid-bg" id="consultation" aria-labelledby="cta-title">
         <div className="wrap cta-grid">
           <div>
             <p className="kicker">11 <b>/ Free growth consultation</b></p>

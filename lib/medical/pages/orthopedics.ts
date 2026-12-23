@@ -3,7 +3,7 @@
  *
  * All the words on this page live in this file. The layout is shared:
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
- * Text in [square brackets] needs a real fact before launch.
+ * Remove any unverified copy before launch.
  */
 import type { DentalPage } from "../../types";
 import type { Extras } from "../../extras";
@@ -162,7 +162,7 @@ export const page: DentalPage = {
       },
       {
         "title": "Do you handle surgeries done at a hospital or surgery center?",
-        "text": "We bill your professional fees. ASC facility billing needs are confirmed during the free audit."
+        "text": "We bill professional fees. Ask us about ASC facility claims during a consultation."
       },
       {
         "title": "Can you help with prior authorizations for surgery and MRIs?",

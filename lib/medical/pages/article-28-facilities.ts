@@ -3,7 +3,7 @@
  *
  * All the words on this page live in this file. The layout is shared:
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
- * Text in [square brackets] needs a real fact before launch.
+ * Remove any unverified copy before launch.
  */
 import type { DentalPage } from "../../types";
 import type { Extras } from "../../extras";
@@ -159,10 +159,6 @@ export const page: DentalPage = {
       {
         "title": "What is an Article 28 facility?",
         "text": "A facility licensed by New York State under Article 28 of the Public Health Law, such as a hospital, diagnostic and treatment center or ambulatory surgery center."
-      },
-      {
-        "title": "Do you handle No-Fault arbitration?",
-        "text": "We prepare the record and coordinate with your attorneys when arbitration support is needed."
       },
       {
         "title": "Why are Article 28 claims denied more?",

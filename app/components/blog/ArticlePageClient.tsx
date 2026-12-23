@@ -10,7 +10,7 @@ type ArticlePageClientProps = {
   article: BlogArticle;
   relatedArticles: BlogArticle[];
   adjacentArticles: { previous: BlogArticle | null; next: BlogArticle | null };
-  nonce: string;
+  nonce?: string;
 };
 
 type SectionLink = {
@@ -384,7 +384,7 @@ export default function ArticlePageClient({ article, relatedArticles, adjacentAr
   return (
     <main id="main-content" className="article-page">
       <article className="article-shell" itemScope itemType="https://schema.org/Article">
-        <script nonce={nonce} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }) }} />
 
         <div className="container article-layout">
           <header className="article-header">

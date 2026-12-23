@@ -3,11 +3,16 @@ import CtaLayout, { ctaStyles as s } from "@/components/cta/CtaLayout";
 import ConsentContactForm from "@/components/compliance/ConsentContactForm";
 import { Asterisk, Footnotes } from "@/components/compliance/Asterisk";
 import { COMPANY, ROUTES } from "@/config/company";
+import { SITE_URL } from "@/lib/site";
 
+const title = `Free Billing Workflow Review | ${COMPANY.shortName}`;
+const description = "A free, no-obligation review of your billing workflow. Patient-level data is reviewed only after a Business Associate Agreement is signed.";
 export const metadata: Metadata = {
-  title: `Free Billing Workflow Review | ${COMPANY.shortName}`,
-  description: "A free, no-obligation review of your billing workflow. Patient-level data is reviewed only after a Business Associate Agreement is signed.",
+  title,
+  description,
   alternates: { canonical: ROUTES.freeAudit },
+  openGraph: { title, description, url: `${SITE_URL}${ROUTES.freeAudit}`, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function FreeAuditPage() {

@@ -20,7 +20,7 @@ export const SEO = {
   title: 'Healthcare Referral Marketing & Practice Growth | HBS',
   description:
     'Grow your patient count through healthcare referral marketing, not bigger ad budgets. Referral development and outsourced intake for home care, home health and NEMT.',
-  ogTitle: 'Healthcare Referral Marketing & Practice Growth | HBS',
+  ogTitle: 'Practice Growth by HBS: Healthcare Referral Marketing',
   ogDescription: 'More patients from referrals, without more ad spend. Referral development, patient intake and billing from one team.',
   ogImage: `${SITE.url}/social-sharing-banner.png`,
 };

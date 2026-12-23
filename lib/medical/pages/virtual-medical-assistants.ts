@@ -3,7 +3,7 @@
  *
  * All the words on this page live in this file. The layout is shared:
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
- * Text in [square brackets] needs a real fact before launch.
+ * Remove any unverified copy before launch.
  */
 import type { DentalPage } from "../../types";
 import type { Extras } from "../../extras";
@@ -189,7 +189,7 @@ export const page: DentalPage = {
       },
       {
         "title": "What hours do they work?",
-        "text": "Coverage is set to your office hours and time zone before work begins."
+        "text": "Contact us to discuss coverage options for your practice's office hours."
       },
       {
         "title": "Is it one person or a team?",

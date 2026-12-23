@@ -48,7 +48,7 @@
 .ins__lights i { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 255, 255, 0.18); }
 .ins__lights i:first-child { background: var(--signal); }
 .ins__title { font-family: var(--serif); font-size: 19px; font-weight: 600; }
-.medical-page .ins__hint { margin: 16px 22px 0; font-size: 14px; color: var(--on-dark); }
+.ins__hint { margin: 16px 22px 0; font-size: 14px; color: var(--on-dark); }
 .ins__body { display: grid; gap: 16px; padding: 18px 22px 22px; }
 .ins__note { margin: 0; padding: 11px 22px; border-top: 1px solid rgba(255, 255, 255, 0.07); font-size: 12px; color: #9AA8BC; }
 .ins button { font: inherit; color: inherit; cursor: pointer; }
@@ -322,20 +322,9 @@
 .mx-herma__by { display: grid; gap: 2px; margin: 24px 0 0; font-size: 16px; }
 .mx-herma__by span { color: var(--ink-mute); }
 .mx-herma__intro { margin: 22px 0 0; font-size: 17px; line-height: 1.6; color: var(--ink-mute); max-width: 44ch; }
-.mx-herma__transcript { margin-top: 18px; color: var(--ink-mute); font-size: 14px; }
-.mx-herma__transcript summary { cursor: pointer; color: var(--signal-text); font-weight: 600; }
-.mx-herma__transcript p { margin-top: 10px; line-height: 1.6; }
-.hp { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: linear-gradient(150deg, #143A3A, #0A1628); }
-.hp__video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; background: #000; }
-.hp__cover { position: absolute; inset: 0; display: grid; place-items: center; width: 100%; border: 0; padding: 0; cursor: pointer; color: var(--white); background: radial-gradient(circle at 30% 30%, rgba(0, 200, 150, 0.35), transparent 55%), linear-gradient(150deg, #143A3A, #0A1628); }
-.hp__initials { position: absolute; left: 18px; top: 18px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: rgba(255, 255, 255, 0.12); font-family: var(--serif); font-weight: 600; font-size: 20px; }
-.hp__play { display: grid; place-items: center; width: 70px; height: 70px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 10px rgba(0, 200, 150, 0.22); transition: transform 0.2s; }
-.hp__cover:hover .hp__play { transform: scale(1.06); }
-.hp__label { position: absolute; left: 18px; bottom: 14px; display: grid; text-align: left; font-size: 13px; color: var(--on-dark); }
-.hp__label strong { color: var(--white); font-size: 15px; }
 .mx-herma__frame { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 22px; overflow: hidden; background: var(--ink); border: 0; padding: 0; }
 .mx-herma__frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-.mx-herma__poster { cursor: pointer; background-size: cover; background-position: center; }
+.mx-herma__poster { cursor: pointer; background-size: contain; background-position: center; background-repeat: no-repeat; }
 .mx-herma__play { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: grid; place-items: center; width: 88px; height: 88px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 0 12px rgba(0, 200, 150, 0.25); }
 .mx-herma__dur { position: absolute; right: 14px; bottom: 14px; padding: 4px 9px; border-radius: 6px; background: rgba(10, 22, 40, 0.8); color: var(--white); font-family: var(--mono); font-size: 12px; }
 .mx-herma__card { display: grid; place-items: center; align-content: center; gap: 18px; background: linear-gradient(160deg, #0A1628, #143A3A); }

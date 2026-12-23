@@ -47,19 +47,10 @@ export const COMPANY = {
 export const STAFF_LOCATIONS = ["the United States", "Pakistan"]; // TODO: confirm
 
 /**
- * VENDOR DISCLOSURE
- * NAME_VENDORS = false (recommended): policies describe vendors by CATEGORY only
- *   ("our telecommunications and text-messaging provider"). Legally sufficient
- *   (CCPA requires categories; 10DLC and HIPAA do not require names) and you
- *   never have to edit the policy when you switch tools.
- * NAME_VENDORS = true: policies name each vendor below. Keep the list TRUE.
- *
- * Either way, keep VENDOR_NAMES accurate: it is your internal record and what
- * you send prospects during security review.
+ * Vendors listed in the Privacy Policy. Keep this list TRUE and COMPLETE.
+ * Remove any you do not use; add any you do.
  */
-export const NAME_VENDORS = false;
-
-export const VENDOR_NAMES = {
+export const VENDORS = {
   calling: "RingCentral",
   email: "Google Workspace", // TODO: or "Microsoft 365"
   formEmail: "Resend",
@@ -67,12 +58,13 @@ export const VENDOR_NAMES = {
   analytics: "Ahrefs",
   crm: "HubSpot", // TODO: your CRM
   hosting: "Vercel", // TODO: your host
-  chatPlatform: "HBS chat widget", // TODO: confirm
+  chatPlatform: "HBS (custom chat widget)", // TODO: confirm
   adPlatforms: ["Google Ads", "Meta", "LinkedIn"] as string[], // TODO: only those you actually run
 };
 
-/** Kept for backwards compatibility with earlier imports. */
-export const VENDORS = VENDOR_NAMES;
+export const SHOW_VENDOR_NAMES = false;
+export const vendorDisclosure = (name: string, category: string) =>
+  SHOW_VENDOR_NAMES ? name : category;
 
 /** Do you hold a SOC 2 report from a CPA firm? Controls the badge text. */
 export const HAS_SOC2_REPORT = false; // TODO
@@ -100,7 +92,6 @@ export const ROUTES = {
   hipaa: "/hipaa-security",
   accessibility: "/accessibility",
   contact: "/contact",
-  hire: "/hire",
   freeAudit: "/free-audit",
   requestCall: "/request-a-call",
 } as const;
@@ -112,8 +103,9 @@ export const abs = (path: string) => `${COMPANY.website}${path}`;
 
 /**
  * Basis for the marketing stats shown with an asterisk (+27%, 47 → 22 days).
- * Keep the underlying data on file.
+ * Keep the underlying data on file. Example: "the 12 months ending June 30, 2026".
  */
 export const STAT_BASIS = {
-  arPeriod: "the measured client period",
+  collectionsPeriod: "", // Add a verified period before displaying these results.
+  arPeriod: "", // Add a verified period before displaying these results.
 };

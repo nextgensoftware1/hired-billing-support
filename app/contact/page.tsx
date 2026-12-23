@@ -4,11 +4,17 @@ import CtaLayout, { ctaStyles as s } from "@/components/cta/CtaLayout";
 import ConsentContactForm from "@/components/compliance/ConsentContactForm";
 import CtaNote from "@/components/compliance/CtaNote";
 import { COMPANY, ROUTES, fullAddress } from "@/config/company";
+import { SITE_URL } from "@/lib/site";
+
+const title = `Contact Us | ${COMPANY.shortName}`;
+const description = "Talk to Hired Billing Support about medical and dental billing, AR, denials, credentialing and front-desk support.";
 
 export const metadata: Metadata = {
-  title: `Contact Us | ${COMPANY.shortName}`,
-  description: "Talk to Hired Billing Support about medical and dental billing, AR, denials, credentialing and front-desk support.",
+  title,
+  description,
   alternates: { canonical: ROUTES.contact },
+  openGraph: { title, description, url: `${SITE_URL}${ROUTES.contact}`, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 const C = COMPANY;
@@ -84,19 +90,6 @@ export default function ContactPage() {
           Tell us when to reach you and we&apos;ll call during business hours.{" "}
           <Link href={ROUTES.requestCall}>Request a call</Link>
         </p>
-      </div>
-
-      <div className={s.block}>
-        <h2>Visit our office</h2>
-        <p>Hired Billing Support is based in Nanuet, New York.</p>
-        <iframe
-          className={s.map}
-          title="Hired Billing Support office in Nanuet, New York"
-          src="https://www.google.com/maps?q=30%20Bridge%20Road%2C%20Nanuet%2C%20NY%2010954&output=embed"
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          allowFullScreen
-        />
       </div>
     </CtaLayout>
   );

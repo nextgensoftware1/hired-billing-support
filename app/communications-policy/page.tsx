@@ -3,11 +3,15 @@ import Link from "next/link";
 import LegalPage from "@/components/legal/LegalPage";
 import Clause from "@/components/legal/Clause";
 import { COMPANY, POLICY_DATES, ROUTES } from "@/config/company";
+import { socialMetadata } from "@/lib/site";
 
+const title = `Communications Policy | ${COMPANY.shortName}`;
+const description = `How ${COMPANY.legalName} contacts business prospects and clients by phone, text, voicemail, email and other channels, and how to opt out.`;
 export const metadata: Metadata = {
-  title: `Communications Policy | ${COMPANY.shortName}`,
-  description: `How ${COMPANY.legalName} contacts business prospects and clients by phone, text, voicemail, email and other channels, and how to opt out.`,
+  title,
+  description,
   alternates: { canonical: ROUTES.communications },
+  ...socialMetadata(title, description, ROUTES.communications),
 };
 
 const C = COMPANY;

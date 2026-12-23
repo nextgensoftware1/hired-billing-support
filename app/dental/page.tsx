@@ -1,15 +1,18 @@
+// Dental main page: https://hiredbillingsupport.com/dental
+// Words on this page: lib/dental/dental-main-page.ts
+
 import type { Metadata } from "next";
 import Link from "next/link";
-import { hub, ruthVideo } from "@/lib/dental/hub";
-import { practiceLinks, company, cta, SITE_URL } from "@/lib/dental/site";
-import { dentalSoftware } from "@/lib/dental/software";
-import RuthVideo from "@/components/dental/RuthVideo";
-import HeroBoard from "@/components/dental/hub/HeroBoard";
-import DayTabs from "@/components/dental/hub/DayTabs";
-import ServiceBento from "@/components/dental/hub/ServiceBento";
-import SavingsCalculator from "@/components/dental/hub/SavingsCalculator";
-import AiWithHuman from "@/components/dental/hub/AiWithHuman";
-import { SoftwareStrip } from "@/components/dental/sections";
+import { hub, ruthVideo } from "@/lib/dental/dental-main-page";
+import { practiceLinks, company, cta, SITE_URL } from "@/lib/site";
+import { dentalSoftware } from "@/lib/software";
+import RuthVideo from "@/components/RuthVideo";
+import HeroBoard from "@/components/hub/HeroBoard";
+import DayTabs from "@/components/hub/DayTabs";
+import ServiceBento from "@/components/hub/ServiceBento";
+import SavingsCalculator from "@/components/hub/SavingsCalculator";
+import AiWithHuman from "@/components/hub/AiWithHuman";
+import { SoftwareStrip } from "@/components/sections";
 
 export const metadata: Metadata = {
   title: hub.metaTitle,
@@ -23,7 +26,15 @@ export const metadata: Metadata = {
     siteName: company.name,
     images: [{ url: "/og/dental.png", width: 1200, height: 630, alt: hub.h1 }],
   },
+  twitter: {
+    card: "summary_large_image",
+    title: hub.metaTitle,
+    description: hub.metaDescription,
+    images: ["/og/dental.png"],
+  },
 };
+
+const hasUnresolvedPlaceholder = (text: string) => /\[[^\]]+\]/.test(text);
 
 export default function DentalHub() {
   const jsonLd = {
@@ -46,6 +57,7 @@ export default function DentalHub() {
               uploadDate: ruthVideo.uploadDate,
               ...(ruthVideo.duration ? { duration: ruthVideo.duration } : {}),
               embedUrl: `https://www.youtube-nocookie.com/embed/${ruthVideo.youtubeId}`,
+              transcript: ruthVideo.transcript,
             },
           ]
         : []),
@@ -53,8 +65,7 @@ export default function DentalHub() {
   };
 
   return (
-    <div className="dental-page">
-      <div className="hub">
+    <div className="hub">
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
 
       {/* 1. Hero: the sticky note that gets handled */}
@@ -136,17 +147,22 @@ export default function DentalHub() {
             <h2 id="ruth-heading" className="visually-hidden">Hear it from a dentist</h2>
             <blockquote className="hub-ruth__quote">“{ruthVideo.quote}”</blockquote>
             <div className="hub-ruth__who">
+              {/* Replace with <Image> of Dr. Ruth (square, at least 160 × 160) */}
               <div className="hub-ruth__photo" aria-hidden="true">DR</div>
               <div>
                 <p className="hub-ruth__name">{ruthVideo.name}</p>
                 <p className="hub-ruth__practice">{ruthVideo.practice}</p>
               </div>
             </div>
-            <p className="hub-ruth__what">{ruthVideo.whatWeDo}</p>
-            <details className="hub-ruth__transcript">
-              <summary>Read the transcript</summary>
-              <p>{ruthVideo.transcript}</p>
-            </details>
+            {!hasUnresolvedPlaceholder(ruthVideo.whatWeDo) && (
+              <p className="hub-ruth__what">{ruthVideo.whatWeDo}</p>
+            )}
+            {!hasUnresolvedPlaceholder(ruthVideo.transcript) && (
+              <details className="hub-ruth__transcript">
+                <summary>Read the transcript</summary>
+                <p>{ruthVideo.transcript}</p>
+              </details>
+            )}
           </div>
         </div>
         <div className="wrap">
@@ -158,7 +174,9 @@ export default function DentalHub() {
               </div>
             ))}
           </dl>
-          <p className="hub-ruth__note">{ruthVideo.resultsNote}</p>
+          {!hasUnresolvedPlaceholder(ruthVideo.resultsNote) && (
+            <p className="hub-ruth__note">{ruthVideo.resultsNote}</p>
+          )}
           <div className="hub-ruth__next">
             <p>Practices that know what they&apos;re doing don&apos;t carry the back office alone. <strong>Your practice can be our next success story.</strong></p>
             <Link href={cta.audit.href} className="btn btn--primary btn--lg">{cta.audit.label}</Link>
@@ -203,7 +221,7 @@ export default function DentalHub() {
             {hub.faq.groups.map((g) => (
               <div key={g.name} className="hub-faq__group">
                 <h3 className="hub-faq__groupname">{g.name}</h3>
-                {g.items.map((f, i) => (
+                {g.items.filter((f) => !hasUnresolvedPlaceholder(f.text)).map((f, i) => (
                   <details key={f.title} className="hub-faq__item" open={g === hub.faq.groups[0] && i === 0}>
                     <summary>{f.title}</summary>
                     <p>{f.text}</p>
@@ -226,7 +244,6 @@ export default function DentalHub() {
           </div>
         </div>
       </section>
-      </div>
     </div>
   );
 }

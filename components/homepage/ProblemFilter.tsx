@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { audienceTabs, type Audience } from '@/lib/homepage-problems';
+import { audienceTabs, type Audience } from '@/lib/problems';
 
 /**
  * Tabs for the problems section: each practice type has its own six problems.

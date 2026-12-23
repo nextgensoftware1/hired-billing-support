@@ -3,7 +3,7 @@
  *
  * All the words on this page live in this file. The layout is shared:
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
- * Text in [square brackets] needs a real fact before launch.
+ * Remove any unverified copy before launch.
  */
 import type { DentalPage } from "../../types";
 import type { Extras } from "../../extras";
@@ -272,7 +272,7 @@ export const extras: Extras = {
       "items": [
         {
           "title": "What does launch support cost?",
-          "text": "Launch support is priced after the free review and confirmed in a written quote."
+          "text": "Pricing depends on the roles and hours you need. The free review ends with a written quote."
         },
         {
           "title": "Do we need a full-time biller from day one?",

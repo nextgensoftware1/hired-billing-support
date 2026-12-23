@@ -1,5 +1,5 @@
-import type { Problem } from '@/lib/homepage-problems';
-import { contact, tel } from '@/lib/site';
+import type { Problem } from '@/lib/problems';
+import { company } from '@/lib/site';
 import CtaNote from '@/components/compliance/CtaNote';
 import Icon from './Icon';
 
@@ -20,7 +20,6 @@ export function ProblemCard({ p }: { p: Problem }) {
         <h4>How we fix it</h4>
         <ol>{p.fix.map((f) => <li key={f.title}><strong>{f.title}.</strong> {f.body}</li>)}</ol>
         <a href="/hire" className="prob-cta">Fix this with us <Icon name="arrow" size={15} /></a>
-        <CtaNote kind="fixWorkflow" />
       </div>
     </details>
   );
@@ -54,10 +53,10 @@ export function Closing({ title = <>More patient care. <em>Less administrative b
         <h2>{title}</h2>
         <p className="lead">Tell us where the work is piling up. We&apos;ll scope the right team for your practice.</p>
         <div className="actions">
-          <a className="btn btn-signal btn-lg" href="/request-a-call">Request a call <Icon name="arrow" size={18} /></a>
-          <a className="btn btn-ghost btn-lg" href={tel(contact.sales)}><Icon name="phone" size={18} className="phone-icon-ringing" /> {contact.sales}</a>
+          <a className="btn btn-signal btn-lg" href="/hire">Request a call <Icon name="arrow" size={18} /></a>
+          <a className="btn btn-ghost btn-lg" href={`tel:${company.salesPhone.replace(/\s/g, "")}`}><Icon name="phone" size={18} /> {company.salesPhone}</a>
         </div>
-        <CtaNote kind="requestCall" />
+        <CtaNote kind="requestCall" className="home-cta-note" />
       </div>
     </section>
   );

@@ -68,7 +68,7 @@ export function Frame({
         <span className="ins__lights" aria-hidden="true"><i /><i /><i /></span>
         <figcaption className="ins__title">{title}</figcaption>
       </div>
-      {hint && <p className="ins__hint" style={{ margin: "16px 22px 0" }}>{hint}</p>}
+      {hint && <p className="ins__hint">{hint}</p>}
       <div className="ins__body">{children}</div>
       {note && <p className="ins__note">{note}</p>}
     </figure>

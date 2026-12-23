@@ -9,8 +9,6 @@ import { instruments } from "./instruments";
 import { FlipDay } from "./sections";
 import HermaPlayer from "./HermaPlayer";
 import { TONE } from "./MedicalPage";
-import type { DentalPage, Proof } from "@/lib/types";
-import type { Extras } from "@/lib/extras";
 import "./medical.css";
 import "./medical-v2.css";
 
@@ -21,13 +19,13 @@ import "./medical-v2.css";
 export default function MedicalPageV2({ slug }: { slug: string }) {
   const m = getPage(slug, "medical");
   if (!m) notFound();
-  const p = m.page as DentalPage;
-  const x = m.extras as Extras;
+  const p = m.page;
+  const x = m.extras;
   const Instrument = instruments[slug];
   const url = `${SITE_URL}/medical/${p.slug}`;
   const showHerma = slug in hermaOn;
   const cards = p.centrepiece.data?.kind === "cards" ? p.centrepiece.data : null;
-  const quote = p.proof.find((x: Proof) => x.kind === "quote") as { quote: string; name: string; role: string } | undefined;
+  const quote = p.proof.find((x) => x.kind === "quote") as { quote: string; name: string; role: string } | undefined;
   /** Timelines, comparisons and pipelines need the full width */
   const wide = !cards;
 
@@ -70,9 +68,9 @@ export default function MedicalPageV2({ slug }: { slug: string }) {
         </nav>
         <div className="wrap v2-hero__grid">
           <div>
-            <p className="v2-kicker" style={{ margin: "0 0 8px" }}>{p.eyebrow}</p>
+            <p className="v2-kicker">{p.eyebrow}</p>
             <h1>{p.h1}</h1>
-            <p className="v2-hero__intro" style={{ margin: "16px 0 22px" }}>{p.intro}</p>
+            <p className="v2-hero__intro">{p.intro}</p>
             <div className="btn-row">
               <Link href={cta.audit.href} className="btn btn--primary btn--lg">{cta.audit.label}</Link>
               <Link href={cta.hire.href} className="btn btn--secondary btn--lg v2-hero__hire">{cta.hire.label}</Link>
@@ -104,7 +102,7 @@ export default function MedicalPageV2({ slug }: { slug: string }) {
               </a>
             )}
           </div>
-          <p className="v2-rail__note" style={{ margin: "8px 0 0" }}>{p.stats.note}</p>
+          <p className="v2-rail__note">{p.stats.note}</p>
         </div>
       </header>
 
@@ -117,7 +115,7 @@ export default function MedicalPageV2({ slug }: { slug: string }) {
       <section className="v2-bento-wrap" aria-labelledby="how-h">
         <div className="wrap">
           <div className="v2-sechead">
-            <p className="v2-kicker" style={{ margin: "0 0 8px" }}>{p.checklist.label}</p>
+            <p className="v2-kicker">{p.checklist.label}</p>
             <h2 id="how-h">{p.checklist.heading}</h2>
           </div>
 
@@ -155,10 +153,6 @@ export default function MedicalPageV2({ slug }: { slug: string }) {
                 <h3 id="herma-h" className="sr-only">Herma Thompson on working with HBS</h3>
                 <blockquote>“{hermaVideo.quote}”</blockquote>
                 <p className="tile__by"><strong>{hermaVideo.name}</strong> {hermaVideo.practice}</p>
-                <details className="tile__transcript">
-                  <summary>Read the transcript</summary>
-                  <p>{hermaVideo.transcript}</p>
-                </details>
               </article>
             ) : quote ? (
               <article className="tile tile--video tile--quote" aria-label="What a client says">
@@ -184,8 +178,7 @@ export default function MedicalPageV2({ slug }: { slug: string }) {
             </article>
 
             {/* What we handle */}
-            <article className="tile tile--handles" aria-labelledby="handles-h">
-              <h3 id="handles-h" className="sr-only">{p.checklist.heading}</h3>
+            <article className="tile tile--handles" aria-label="What we handle">
               <ul className="hand2">
                 {p.checklist.items.map((it) => (
                   <li key={it.title}>
@@ -215,17 +208,21 @@ export default function MedicalPageV2({ slug }: { slug: string }) {
             <p className="v2-faq__rev">Reviewed by {p.reviewedBy}</p>
           </div>
           <div className="v2-faq__list">
-            {[{ name: x.faqFirstGroup ?? "Common questions", items: p.faq.items }, ...(x.faqMore ?? [])].map((g) => (
-              <div key={g.name}>
-                <p className="v2-faq__group">{g.name}</p>
-                {g.items.map((q) => (
-                  <details key={q.title}>
-                    <summary>{q.title}</summary>
-                    <p>{q.text}</p>
-                  </details>
-                ))}
-              </div>
-            ))}
+            {[{ name: x.faqFirstGroup ?? "Common questions", items: p.faq.items }, ...(x.faqMore ?? [])].map((g) => {
+              const items = g.items.filter((item) => !/\[[^\]]+\]/.test(item.text));
+              if (items.length === 0) return null;
+              return (
+                <div key={g.name}>
+                  <p className="v2-faq__group">{g.name}</p>
+                  {items.map((q) => (
+                    <details key={q.title}>
+                      <summary>{q.title}</summary>
+                      <p>{q.text}</p>
+                    </details>
+                  ))}
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

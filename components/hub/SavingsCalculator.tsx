@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useId, useState } from "react";
-import { cta } from "@/lib/dental/site";
+import { cta } from "@/lib/site";
 
 /**
  * Hire in-house vs HBS. Uses the company's stated range: HBS costs

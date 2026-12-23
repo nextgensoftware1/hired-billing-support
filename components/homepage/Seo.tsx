@@ -1,4 +1,4 @@
-import { SITE_NAME, SITE_URL, contact, social } from '@/lib/site';
+import { SITE_URL, company } from '@/lib/site';
 
 /** Renders schema.org structured data for Google. */
 export function JsonLd({ data }: { data: object }) {
@@ -9,21 +9,19 @@ export const organizationLd = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
   '@id': `${SITE_URL}/#organization`,
-  name: SITE_NAME,
+  name: company.name,
   url: SITE_URL,
-  email: contact.email,
-  telephone: contact.support,
+  email: company.email,
+  telephone: company.salesPhone,
   description: 'Remote medical and dental billing, revenue cycle management, credentialing, prior authorization and front office support for healthcare practices.',
   address: {
-    '@type': 'PostalAddress', streetAddress: contact.street, addressLocality: contact.city,
-    addressRegion: contact.region, postalCode: contact.postal, addressCountry: contact.country,
+    '@type': 'PostalAddress', streetAddress: company.address.street, addressLocality: company.address.city,
+    addressRegion: company.address.region, postalCode: company.address.postal, addressCountry: company.address.country,
   },
   areaServed: { '@type': 'Country', name: 'United States' },
-  sameAs: Object.values(social),
+  
   contactPoint: [
-    { '@type': 'ContactPoint', contactType: 'customer support', telephone: contact.support, email: contact.email },
-    { '@type': 'ContactPoint', contactType: 'sales', telephone: contact.sales },
-    { '@type': 'ContactPoint', contactType: 'billing support', telephone: contact.billing },
+    { '@type': 'ContactPoint', contactType: 'sales and customer support', telephone: company.salesPhone, email: company.email },
   ],
 };
 

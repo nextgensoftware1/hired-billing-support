@@ -16,9 +16,9 @@ const paths: Record<string, string> = {
   mail: 'M3 6h18v12H3zM3 6l9 7 9-7',
 };
 
-export default function Icon({ name, size = 20, stroke = 1.8, className }: { name: string; size?: number; stroke?: number; className?: string }) {
+export default function Icon({ name, size = 20, stroke = 1.8 }: { name: string; size?: number; stroke?: number }) {
   return (
-    <svg className={className} width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={stroke}
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={stroke}
       strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d={paths[name]} />
     </svg>

@@ -3,7 +3,7 @@
  *
  * All the words on this page live in this file. The layout is shared:
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
- * Text in [square brackets] needs a real fact before launch.
+ * Remove any unverified copy before launch.
  */
 import type { DentalPage } from "../../types";
 import type { Extras } from "../../extras";
@@ -162,10 +162,6 @@ export const page: DentalPage = {
       {
         "title": "Do you work in our care management platform?",
         "text": "Yes. We work in your systems, so your records stay complete."
-      },
-      {
-        "title": "Can you call members in other languages?",
-        "text": "Language needs are confirmed during setup."
       },
       {
         "title": "How do you report progress?",

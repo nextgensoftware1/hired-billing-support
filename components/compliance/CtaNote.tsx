@@ -22,7 +22,7 @@ const NOTES: Record<string, ReactNode> = {
   ),
 
   // "Get workflow fixed", "Fix this with us", "See how we fix it"
-  fixWorkflow: <>Free, no-obligation review. Please do not share patient information here.</>,
+  fixWorkflow: <>Free workflow review, no obligation. Please do not include patient information.</>,
 
   // "Get Free Audit"
   freeAudit: (
@@ -62,9 +62,5 @@ const NOTES: Record<string, ReactNode> = {
 export type CtaNoteKind = keyof typeof NOTES;
 
 export default function CtaNote({ kind, className }: { kind: CtaNoteKind; className?: string }) {
-  return (
-    <p className={`${styles.ctaNote} ${className ?? ""}`} style={{ marginTop: 40 }}>
-      {NOTES[kind]}
-    </p>
-  );
+  return <p className={`${styles.ctaNote} ${className ?? ""}`}>{NOTES[kind]}</p>;
 }

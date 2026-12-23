@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import type { DayRow } from "@/lib/dental/types";
+import type { DayRow } from "@/lib/types";
 
 /**
  * "A normal day": pick a time, see the moment without HBS and with HBS.
@@ -64,11 +64,11 @@ export default function DayTabs({ rows, heading }: { rows: DayRow[]; heading: st
       <p className="daytabs__hint">
         {active < rows.length - 1 ? (
           <button type="button" className="daytabs__next" onClick={() => setActive(active + 1)}>
-            Continue to {rows[active + 1].when}
+            Continue
           </button>
         ) : (
           <button type="button" className="daytabs__next" onClick={() => setActive(0)}>
-            Back to the start of the day
+            Start over
           </button>
         )}
       </p>

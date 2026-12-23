@@ -2,22 +2,25 @@
 
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { usePathname } from 'next/navigation';
-import { introColumns, introErrors, introWords } from '@/lib/homepage-content';
+import { introColumns, introErrors, introWords } from '@/lib/content';
 import CtaNote from '@/components/compliance/CtaNote';
 import Icon from './Icon';
 
+/** Seconds the question waits before opening the site on its own. */
+const WAIT_SECONDS = 7;
 /** Delay before the question appears over the broken page (ms). */
 const ASK_DELAY = 1800;
-/** Time the question stays open before the site opens automatically (seconds). */
-const WAIT_SECONDS = 7;
 /** How long the "arranged" board stays before the site opens (ms). */
 const ARRANGE_MS = 3000;
+/** Optional: send idle visitors to another URL instead of revealing the site. */
+const IDLE_REDIRECT_URL = '';
+
 type Phase = 'broken' | 'ask' | 'fixing' | 'done';
 const PER_COLUMN = 6;
 
 export default function Intro() {
-  const pathname = usePathname();
   const [phase, setPhase] = useState<Phase>('broken');
+  const [left, setLeft] = useState(WAIT_SECONDS);
   const [narrow, setNarrow] = useState(false);
   const [runId, setRunId] = useState(0);
   const timers = useRef<ReturnType<typeof setTimeout>[]>([]);
@@ -31,13 +34,14 @@ export default function Intro() {
     clear();
     setPhase('done');
     document.body.style.overflow = '';
+    try { sessionStorage.setItem('hbs-intro-seen', '1'); } catch {}
   }, []);
 
-  const fix = useCallback(() => {
+  const fix = useCallback((after: () => void = openSite) => {
     clear();
     setNarrow(window.innerWidth < 760);
     setPhase('fixing');
-    later(openSite, ARRANGE_MS);
+    later(after, ARRANGE_MS);
   }, [openSite]);
 
   const start = useCallback(() => {
@@ -45,28 +49,26 @@ export default function Intro() {
     document.documentElement.removeAttribute('data-intro');
     document.body.style.overflow = 'hidden';
     try { window.scrollTo(0, 0); } catch {}
+    setLeft(WAIT_SECONDS);
     setPhase('broken');
     setRunId((n) => n + 1);
     later(() => setPhase('ask'), ASK_DELAY);
   }, []);
 
+  // Countdown while the question is showing; when it runs out, open the site.
   useEffect(() => {
     if (phase !== 'ask') return;
-    const timer = setTimeout(fix, WAIT_SECONDS * 1000);
-    return () => clearTimeout(timer);
-  }, [phase, fix]);
+    if (left <= 0) {
+      if (IDLE_REDIRECT_URL) window.location.href = IDLE_REDIRECT_URL;
+      else fix();
+      return;
+    }
+    const t = setTimeout(() => setLeft((s) => s - 1), 1000);
+    return () => clearTimeout(t);
+  }, [phase, left, fix]);
 
   // Start only once the page is really on screen; restart if the tab is hidden mid-intro.
   useEffect(() => {
-    if (pathname !== '/') {
-      if (started.current) {
-        clear();
-        setPhase('done');
-        document.body.style.overflow = '';
-      }
-      return;
-    }
-
     if (document.documentElement.getAttribute('data-intro') === 'skip') { setPhase('done'); return; }
     let inView = !('IntersectionObserver' in window);
     const tryStart = () => {
@@ -87,11 +89,9 @@ export default function Intro() {
     window.addEventListener('hbs:replay-intro', onReplay);
     tryStart();
     return () => { io?.disconnect(); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('hbs:replay-intro', onReplay); clear(); };
-  }, [pathname, start]);
+  }, [start]);
 
   const fixing = phase === 'fixing';
-
-  if (pathname !== '/') return null;
 
   return (
     <>
@@ -134,23 +134,27 @@ export default function Intro() {
           <h2 id="intro-q">Is your workflow <em>broken</em> too?</h2>
           <p>Denied claims, aging AR, missed pre-auths, empty schedules. We put every piece back where it belongs.</p>
           <ul className="intro-who"><li>Dental practices</li><li>Medical practices</li><li>Growing practices</li></ul>
-          <button className="btn btn-signal btn-lg" onClick={fix}>Get workflow fixed <Icon name="arrow" size={18} stroke={2.2} /></button>
-          <CtaNote kind="fixWorkflow" />
-          <div className="intro-timer" aria-hidden="true">
-            <div className="intro-bar">
-              <i
-                key={`${runId}-${phase}`}
-                style={{
-                  animationDuration: `${WAIT_SECONDS}s`,
-                  animationPlayState: phase === 'ask' ? 'running' : 'paused',
-                }}
-              />
-            </div>
+          <button className="btn btn-signal btn-lg" onClick={() => fix(openSite)}>Get workflow fixed <Icon name="arrow" size={18} stroke={2.2} /></button>
+          <CtaNote kind="fixWorkflow" className="intro-note" />
+          <div
+            className="intro-bar"
+            role="progressbar"
+            aria-label="Time remaining before the site opens"
+            aria-valuemin={0}
+            aria-valuemax={WAIT_SECONDS}
+            aria-valuenow={left}
+          >
+            <i
+              style={{
+                animationDuration: `${WAIT_SECONDS}s`,
+                animationPlayState: phase === 'ask' ? 'running' : 'paused',
+              }}
+            />
           </div>
         </div>
       </div>
 
-      <div className="intro-done"><span><Icon name="check" size={18} stroke={3} />Workflow arranged. Opening your site…</span></div>
+      <div className="intro-done"><span><Icon name="check" size={18} stroke={3} />Workflow arranged. Taking you to the next step…</span></div>
       {!fixing && <button className="intro-skip" onClick={openSite}>Skip intro</button>}
     </div>
     </>

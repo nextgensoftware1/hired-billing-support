@@ -19,6 +19,7 @@ type Task = { todo: string; done: string; when: string };
 
 export default function HeroBoard({ tasks = DENTAL_TASKS, title = "Front desk, today" }: { tasks?: Task[]; title?: string }) {
   const [ticked, setTicked] = useState(0);
+  const [run, setRun] = useState(0);
 
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
@@ -28,7 +29,9 @@ export default function HeroBoard({ tasks = DENTAL_TASKS, title = "Front desk, t
     setTicked(0);
     const timers = tasks.map((_, i) => window.setTimeout(() => setTicked(i + 1), 900 + i * 750));
     return () => timers.forEach(clearTimeout);
-  }, [tasks.length]);
+  }, [run, tasks.length]);
+
+  const allDone = ticked === tasks.length;
 
   return (
     <figure className="board" aria-label={`Example: ${title.toLowerCase()}, handled by HBS`}>
@@ -57,8 +60,11 @@ export default function HeroBoard({ tasks = DENTAL_TASKS, title = "Front desk, t
           })}
         </ul>
       </div>
-      <figcaption className={`board__caption${ticked === tasks.length ? " is-shown" : ""}`}>
+      <figcaption className={`board__caption${allDone ? " is-shown" : ""}`}>
         <span>Every line handled by your HBS team.</span>
+        <button type="button" className="board__replay" onClick={() => setRun((r) => r + 1)}>
+          Replay animation
+        </button>
       </figcaption>
     </figure>
   );

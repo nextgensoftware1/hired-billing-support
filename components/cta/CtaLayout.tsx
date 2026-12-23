@@ -28,7 +28,7 @@ export default function CtaLayout({
   footnotes?: ReactNode;
 }) {
   return (
-    <main className={styles.page}>
+    <div className={styles.page}>
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <p className={styles.eyebrow}>{eyebrow}</p>
@@ -51,7 +51,7 @@ export default function CtaLayout({
       <TrustStrip />
 
       {footnotes ? <div className={styles.footnotes}>{footnotes}</div> : null}
-    </main>
+    </div>
   );
 }
 

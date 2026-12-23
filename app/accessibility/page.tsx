@@ -2,11 +2,15 @@ import type { Metadata } from "next";
 import LegalPage from "@/components/legal/LegalPage";
 import Clause from "@/components/legal/Clause";
 import { COMPANY, POLICY_DATES, ROUTES } from "@/config/company";
+import { socialMetadata } from "@/lib/site";
 
+const title = `Accessibility | ${COMPANY.shortName}`;
+const description = `Accessibility statement for ${COMPANY.domain}.`;
 export const metadata: Metadata = {
-  title: `Accessibility | ${COMPANY.shortName}`,
-  description: `Accessibility statement for ${COMPANY.domain}.`,
+  title,
+  description,
   alternates: { canonical: ROUTES.accessibility },
+  ...socialMetadata(title, description, ROUTES.accessibility),
 };
 
 const C = COMPANY;

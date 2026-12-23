@@ -3,6 +3,9 @@
 
 import { NextResponse } from "next/server";
 import { searchKnowledgeBase } from "@/lib/pinecone";
+import { CHAT_PHI_PATTERNS, CHAT_PHI_REPLY } from "@/lib/chat-phi";
+
+export const runtime = "nodejs";
 
 const GROQ_API_URL = "https://api.groq.com/openai/v1/chat/completions";
 
@@ -82,15 +85,56 @@ WEBSITE CONTEXT (answer from this only):
 
 export async function POST(request) {
   try {
-    const { messages } = await request.json();
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return NextResponse.json({ error: "Please submit a valid message." }, { status: 400 });
+    }
 
-    if (!messages?.length) {
-      return NextResponse.json({ error: "No messages provided" }, { status: 400 });
+    const messages = body?.messages;
+    const validMessages =
+      Array.isArray(messages) &&
+      messages.length > 0 &&
+      messages.length <= 30 &&
+      messages.every(
+        (message) =>
+          message &&
+          (message.role === "user" || message.role === "assistant") &&
+          typeof message.content === "string" &&
+          message.content.length <= 4000
+      );
+    if (!validMessages) {
+      return NextResponse.json({ error: "Please submit a valid chat history." }, { status: 400 });
     }
 
     // Get latest user message for RAG search
     const lastUserMsg = [...messages].reverse().find((m) => m.role === "user");
-    const query = lastUserMsg?.content || "";
+    if (!lastUserMsg) {
+      return NextResponse.json({ error: "A user message is required." }, { status: 400 });
+    }
+    const query = lastUserMsg.content;
+
+    // Block likely patient identifiers before any third-party retrieval or AI processing.
+    const containsLikelyPhi = messages
+      .filter((message) => message?.role === "user")
+      .some((message) =>
+        CHAT_PHI_PATTERNS.some((pattern) => pattern.test(String(message?.content ?? "")))
+      );
+    if (containsLikelyPhi) {
+      return NextResponse.json({ message: CHAT_PHI_REPLY });
+    }
+
+    const missingConfig = ["GROQ_API_KEY", "PINECONE_API_KEY", "PINECONE_INDEX_NAME"].filter(
+      (key) => !process.env[key]?.trim()
+    );
+    if (missingConfig.length) {
+      console.error(`[chat] Missing configuration: ${missingConfig.join(", ")}`);
+      return NextResponse.json(
+        { error: "The chat service is not configured yet. Please contact HBS directly." },
+        { status: 503 }
+      );
+    }
 
     // Fetch relevant context from Pinecone
     const context = query ? await searchKnowledgeBase(query, 3) : "";
@@ -119,8 +163,7 @@ export async function POST(request) {
     });
 
     if (!groqRes.ok) {
-      const err = await groqRes.text();
-      console.error("Groq error:", err);
+      console.error(`[chat] Groq request failed with status ${groqRes.status}.`);
       return NextResponse.json({ error: "AI service error" }, { status: 500 });
     }
 
@@ -152,12 +195,8 @@ export async function POST(request) {
           phone: parse("Phone"),
           state: parse("State"),
           service: parse("Service"),
-          conversation: messages
-            .slice(-10)
-            .map((m) => `${m.role === "user" ? "Visitor" : "HBS Bot"}: ${m.content}`)
-            .join("\n"),
         };
-        console.log("✅ Lead captured:", name, email);
+        console.info("[chat] Lead details captured.");
       }
     }
 
@@ -179,18 +218,20 @@ export async function POST(request) {
           phone: phoneMatch[0],
           state: stateMatch?.[1]?.trim() || "",
           service: serviceMatch?.[1]?.trim() || "",
-          conversation: messages
-            .slice(-10)
-            .map((m) => `${m.role === "user" ? "Visitor" : "HBS Bot"}: ${m.content}`)
-            .join("\n"),
         };
-        console.log("✅ Lead auto-captured:", leadData.name, leadData.email);
+        console.info("[chat] Lead details auto-captured.");
       }
     }
 
     return NextResponse.json({ message: displayText, leadData });
   } catch (err) {
-    console.error("Chat endpoint error:", err);
-    return NextResponse.json({ error: "Server error" }, { status: 500 });
+    console.error(
+      "[chat] Request failed:",
+      err instanceof Error ? err.message : "Unknown error"
+    );
+    return NextResponse.json(
+      { error: "The chat service is temporarily unavailable. Please contact HBS directly." },
+      { status: 502 }
+    );
   }
 }

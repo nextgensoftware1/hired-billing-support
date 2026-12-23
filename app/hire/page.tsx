@@ -1,82 +1,60 @@
+// Hire Now: https://hiredbillingsupport.com/hire
 import type { Metadata } from "next";
-import CtaLayout, { ctaStyles as s } from "@/components/cta/CtaLayout";
-import ConsentContactForm from "@/components/compliance/ConsentContactForm";
-import { Asterisk, Footnotes } from "@/components/compliance/Asterisk";
-import { COMPANY, ROUTES } from "@/config/company";
+import Link from "next/link";
+import { SITE_URL } from "@/lib/site";
+import HireForm from "@/components/hire/HireForm";
+import "@/components/hire/hire.css";
+
+const title = "Hire a Remote Billing or Front-Desk Specialist | HBS";
+const description = "Hire a trained dental or medical billing, coding, verification or front-desk specialist from $7 to $12 an hour. Pick a role and hours; get a written plan in one business day.";
 
 export const metadata: Metadata = {
-  title: `Explore a Partnership | ${COMPANY.shortName}`,
-  description: "See how a partnership with Hired Billing Support works, from consultation and BAA to go-live and monthly reporting.",
-  alternates: { canonical: ROUTES.hire },
+  title,
+  description,
+  alternates: { canonical: `${SITE_URL}/hire` },
+  openGraph: { title, description, url: `${SITE_URL}/hire`, type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
+
+const STEPS = [
+  { t: "Today", d: "You choose the role and hours." },
+  { t: "1 business day", d: "We send a candidate plan and your rate in writing." },
+  { t: "Before day one", d: "We sign the BAA and you give system access." },
+  { t: "10–14 business days", d: "Your specialist starts working inside your software." },
+];
 
 export default function HirePage() {
   return (
-    <CtaLayout
-      eyebrow="Explore a partnership"
-      title="Billing support that works inside your systems"
-      lead="Our team works directly in your PM, EHR and clearinghouse, under a signed BAA. Start with a free consultation and we'll recommend the right scope."
-      formTitle="Request a free consultation"
-      formSub="Tell us about your practice. We'll reply within one business day."
-      form={<ConsentContactForm variant="partnership" source="hire-page" />}
-      footnotes={<Footnotes ids={["results", "arDays"]} />}
-    >
-      <div className={s.block}>
-        <h2>Results from current clients</h2>
-        <div className={s.stats}>
-          <div className={s.stat}>
-            <p className={s.statNum}>
-              +27%<Asterisk id="results" />
+    <div className="hire">
+      <header className="hire-hero">
+        <div className="wrap hire-hero__grid">
+          <div>
+            <p className="hire-kicker">Hire Now</p>
+            <h1>Add a trained specialist to your team</h1>
+            <p className="hire-intro">
+              Pick the role and hours. We send a plan and a written rate within one business day, and your specialist works inside
+              your own software.
             </p>
-            <p className={s.statLabel}>average monthly collections for medical clients</p>
           </div>
-          <div className={s.stat}>
-            <p className={s.statNum}>
-              47 → 22<Asterisk id="arDays" />
-            </p>
-            <p className={s.statLabel}>average days in AR</p>
-          </div>
+          <ol className="hire-steps">
+            {STEPS.map((s) => <li key={s.t}><strong>{s.t}</strong><span>{s.d}</span></li>)}
+          </ol>
         </div>
-      </div>
-
-      <div className={s.block}>
-        <h2>How a partnership starts</h2>
-        <ol className={s.steps}>
-          <li>
-            <strong>Free consultation</strong>
-            <span>A 30-minute call about your specialty, payers, volume and pain points.</span>
-          </li>
-          <li>
-            <strong>Proposal and Service Agreement</strong>
-            <span>Clear scope, pricing and reporting, in writing.</span>
-          </li>
-          <li>
-            <strong>Business Associate Agreement</strong>
-            <span>Signed before we access any patient information. We can use your BAA or ours.</span>
-          </li>
-          <li>
-            <strong>You grant access</strong>
-            <span>You create named, MFA-protected accounts for our team and can revoke them at any time.</span>
-          </li>
-          <li>
-            <strong>Go-live and monthly reporting</strong>
-            <span>A dedicated team, regular updates and a monthly performance report.</span>
-          </li>
-        </ol>
-      </div>
-
-      <div className={s.block}>
-        <h2>What we can take on</h2>
-        <ul className={s.checks}>
-          <li>Medical and dental billing, claims and payment posting</li>
-          <li>AR follow-up and denial management</li>
-          <li>Coding and audits</li>
-          <li>Credentialing and payer enrollment</li>
-          <li>Eligibility, benefits and prior authorization</li>
-          <li>Front-desk and virtual assistant support</li>
-          <li>MIPS reporting</li>
-        </ul>
-      </div>
-    </CtaLayout>
+      </header>
+      <section className="wrap hire-body" aria-label="Hire form">
+        <HireForm />
+        <aside className="hire-side">
+          <blockquote>“The support they gave me is priceless.”</blockquote>
+          <p><strong>Dr. Ruth Parkin-Edwin, DMD, MS</strong> Edwin Dental Specialists</p>
+          <ul>
+            <li>20 hours a week minimum per specialist</li>
+            <li>Same rates for dental and medical</li>
+            <li>No per-claim fees</li>
+            <li>HIPAA-trained team, BAA signed first</li>
+          </ul>
+          <p className="hire-side__alt">Not sure which role? <Link href="/free-audit">Get a free audit</Link> and we&apos;ll recommend one. Prefer the whole revenue cycle? <Link href="/pricing#rcm">See Complete RCM</Link>.</p>
+        </aside>
+      </section>
+    </div>
   );
 }

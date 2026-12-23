@@ -1,18 +1,21 @@
 import Icon from '@/components/homepage/Icon';
+import Intro from '@/components/homepage/Intro';
 import ProblemFilter from '@/components/homepage/ProblemFilter';
 import { Closing, Faq, ProblemCard } from '@/components/homepage/Blocks';
 import { JsonLd, faqLd } from '@/components/homepage/Seo';
 import CtaNote from '@/components/compliance/CtaNote';
 import {
   aiFlow, aiPoints, audienceCards, faqs, model, sampleWorkflow, security, services, specialties, ticker,
-} from '@/lib/homepage-content';
-import { problems } from '@/lib/homepage-problems';
+} from '@/lib/content';
+import { problems } from '@/lib/problems';
 
 const n = (i: number) => String(i + 1).padStart(2, '0');
 
 export default function Home() {
   return (
     <div className="home-page">
+      <>
+      <Intro />
       <JsonLd data={faqLd(faqs)} />
 
       {/* ---------- Hero ---------- */}
@@ -28,9 +31,9 @@ export default function Home() {
             </p>
             <div className="actions">
               <a className="btn btn-signal btn-lg" href="/hire">Get a free consultation <Icon name="arrow" size={18} /></a>
-              <a className="btn btn-ghost btn-lg" href="/cost-roi-calculator">Cost &amp; ROI calculator</a>
+              <a className="btn btn-ghost btn-lg" href="/pricing">Cost &amp; ROI calculator</a>
             </div>
-            <CtaNote kind="consultation" />
+            <CtaNote kind="consultation" className="home-cta-note" />
           </div>
           <div className="workflow-card">
             <div className="workflow-head">
@@ -178,9 +181,9 @@ export default function Home() {
               <p className="eyebrow">Security &amp; workflow</p>
               <h2 id="sec-h">Discuss your requirements <em>before an engagement.</em></h2>
             </div>
-            <div>
-              <a className="btn btn-ink btn-lg" href="/hipaa-security"><Icon name="lock" size={18} /> Ask about security</a>
-              <CtaNote kind="security" />
+            <div className="home-security-cta">
+              <a className="btn btn-ink btn-lg" href="/hire"><Icon name="lock" size={18} /> Ask about security</a>
+              <CtaNote kind="security" className="home-cta-note" />
             </div>
           </div>
           <div className="sec-grid">
@@ -196,6 +199,7 @@ export default function Home() {
 
       <Faq faqs={faqs} />
       <Closing />
+      </>
     </div>
   );
 }

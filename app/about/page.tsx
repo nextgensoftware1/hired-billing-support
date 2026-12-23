@@ -278,11 +278,11 @@ export default function AboutPage() {
           </p>
           <div className="hero-actions">
             <Link href="/free-audit" className="btn-hero-primary">
-              Find the right service
+              Request a free review
               <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
             </Link>
             <Link href="/hire" className="btn-hero-ghost">
-              Explore a partnership
+              Hire a specialist
             </Link>
           </div>
           <div className="hero-ticker">
@@ -557,7 +557,7 @@ export default function AboutPage() {
               <div className="serve-tile-dot"></div>
               <h5>Specialty Practices</h5>
               <p>Psychiatry · Cardiology · Orthopedic · OBGYN · Neurology · Endocrinology — specialty-specific billing rules, authorization complexity, and coding requirements handled by specialists who understand the clinical context.</p>
-              <Link href="/medical" className="serve-link">
+              <Link href="/free-audit" className="serve-link">
                 See specialty billing
                 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
               </Link>
@@ -657,11 +657,11 @@ export default function AboutPage() {
           </div>
           <div className="promise-cta-row sr sr-delay-3">
             <Link href="/free-audit" className="btn-promise-primary">
-              Find the right service
+              Request a free review
               <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
             </Link>
             <Link href="/hire" className="btn-promise-ghost">
-              Explore a partnership
+              Hire a specialist
             </Link>
           </div>
           <div className="trust-footnote sr">HIPAA-aware · BAA available · No long-term contract required · Adapts to your workflow</div>

@@ -3,7 +3,7 @@
  *
  * All the words on this page live in this file. The layout is shared:
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
- * Text in [square brackets] needs a real fact before launch.
+ * Remove any unverified copy before launch.
  */
 import type { DentalPage } from "../../types";
 import type { Extras } from "../../extras";
@@ -86,7 +86,7 @@ export const page: DentalPage = {
         {
           "label": "Cost",
           "a": "Salary, benefits, payroll tax, training",
-          "b": "One monthly cost, quoted to your volume"
+          "b": "One monthly cost [state pricing]"
         }
       ],
       "note": "Your pricing depends on volume and services. The free audit ends with a written quote."

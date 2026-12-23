@@ -9,11 +9,15 @@ import {
   ROUTES,
   STAFF_LOCATIONS,
 } from "@/config/company";
+import { socialMetadata } from "@/lib/site";
 
+const title = `HIPAA & Data Security | ${COMPANY.shortName}`;
+const description = `How ${COMPANY.legalName} safeguards protected health information as a HIPAA business associate.`;
 export const metadata: Metadata = {
-  title: `HIPAA & Data Security | ${COMPANY.shortName}`,
-  description: `How ${COMPANY.legalName} safeguards protected health information as a HIPAA business associate.`,
+  title,
+  description,
   alternates: { canonical: ROUTES.hipaa },
+  ...socialMetadata(title, description, ROUTES.hipaa),
 };
 
 const C = COMPANY;
@@ -46,39 +50,10 @@ export default function HipaaSecurityPage() {
           ),
         },
         {
-          id: "data-location",
-          title: "Patient Data Stays in Your Systems",
-          body: (
-            <>
-              <Clause n="2.1">
-                {C.abbr} does not maintain its own database of patient information. Our team works directly
-                within each client&apos;s practice management, EHR and clearinghouse systems, and PHI remains in
-                those systems.
-              </Clause>
-              <Clause n="2.2">
-                Personnel do not download, export, print or retain copies of PHI, except where a specific task
-                requires it under the client&apos;s Business Associate Agreement. In that case, PHI is held only in
-                encrypted, access-controlled systems covered by a business associate agreement and is deleted when
-                the task is complete.
-              </Clause>
-              <Clause n="2.3">
-                Work is performed on company-managed devices with full-disk encryption. Personal devices and
-                personal email or messaging accounts are not used for client work.
-              </Clause>
-              <Clause n="2.4">
-                Communications that may contain PHI, such as calls with payers regarding specific claims, are
-                conducted only through systems covered by a business associate agreement. Recordings of such calls,
-                where made, are retained only as long as needed and in no case longer than the period agreed with the
-                client.
-              </Clause>
-            </>
-          ),
-        },
-        {
           id: "access",
           title: "Minimum Necessary Access",
           body: (
-            <Clause n="3.1">
+            <Clause n="2.1">
               Our personnel access client practice management, EHR and clearinghouse systems through named
               accounts protected by multi-factor authentication, provisioned by and revocable by the client. Access
               is limited to the minimum necessary to perform the engaged services. PHI is not stored on personal
@@ -90,7 +65,7 @@ export default function HipaaSecurityPage() {
           id: "subcontractors",
           title: "Subcontractors",
           body: (
-            <Clause n="4.1">
+            <Clause n="3.1">
               Each subcontractor that may create, receive, maintain or transmit PHI on {C.abbr}&apos;s behalf
               executes a business associate agreement with {C.abbr} containing restrictions no less stringent than
               those in our agreements with clients, as required by 45 C.F.R. § 164.502(e).
@@ -101,7 +76,7 @@ export default function HipaaSecurityPage() {
           id: "workforce",
           title: "Workforce",
           body: (
-            <Clause n="5.1">
+            <Clause n="4.1">
               Personnel execute confidentiality agreements and complete HIPAA privacy and security training upon
               hire and annually thereafter. Access is revoked within twenty-four (24) hours of a change in role or
               separation.
@@ -112,7 +87,7 @@ export default function HipaaSecurityPage() {
           id: "location",
           title: "Location of Personnel",
           body: (
-            <Clause n="6.1">
+            <Clause n="5.1">
               {C.abbr} personnel are located in {list(STAFF_LOCATIONS)}. Clients whose payer, Medicare Advantage,
               Medicaid or other contracts restrict access to PHI from outside the United States should inform us
               before onboarding, and we will staff the engagement accordingly.
@@ -123,7 +98,7 @@ export default function HipaaSecurityPage() {
           id: "technical",
           title: "Technical Safeguards",
           body: (
-            <Clause n="7.1">
+            <Clause n="6.1">
               {C.abbr} maintains encryption of data in transit and at rest, multi-factor authentication, endpoint
               protection and device management, centralized logging, email security controls and routine backups
               with periodic restoration testing.
@@ -137,7 +112,7 @@ export default function HipaaSecurityPage() {
           id: "risk",
           title: "Risk Analysis",
           body: (
-            <Clause n="8.1">
+            <Clause n="7.1">
               {C.abbr} conducts a security risk analysis under 45 C.F.R. § 164.308(a)(1) at least annually and
               upon material changes to its environment, and tracks identified risks through remediation.
             </Clause>
@@ -147,7 +122,7 @@ export default function HipaaSecurityPage() {
           id: "incidents",
           title: "Security Incidents and Breach Notification",
           body: (
-            <Clause n="9.1">
+            <Clause n="8.1">
               {C.abbr} maintains a written incident response plan. We notify affected clients of security incidents
               involving their PHI within {INCIDENT_NOTICE_BUSINESS_DAYS} business days of discovery, and of any
               breach of unsecured PHI without unreasonable delay and in no case later than the period required by
@@ -159,7 +134,7 @@ export default function HipaaSecurityPage() {
           id: "website",
           title: "This Website",
           body: (
-            <Clause n="10.1">
+            <Clause n="9.1">
               This website is intended for business inquiries only. It does not collect PHI and is not part of the
               systems {C.abbr} uses to process PHI.
             </Clause>
@@ -169,7 +144,7 @@ export default function HipaaSecurityPage() {
           id: "contact",
           title: "Security Inquiries",
           body: (
-            <Clause n="11.1">
+            <Clause n="10.1">
               To request our security overview or Business Associate Agreement, or to report a suspected
               vulnerability, contact <a href={`mailto:${C.emails.security}`}>{C.emails.security}</a>.
             </Clause>

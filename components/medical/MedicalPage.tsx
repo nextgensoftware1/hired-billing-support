@@ -6,8 +6,7 @@ import { medicalSoftware } from "@/lib/software";
 import { hermaOn } from "@/lib/medical/videos";
 import CentrepieceView from "@/components/centrepieces";
 import { Close, FaqGroups } from "@/components/blocks";
-import { Breadcrumbs, Related, Steps } from "@/components/sections";
-import MedicalSoftwareStrip from "@/components/medical/MedicalSoftwareStrip";
+import { Breadcrumbs, Related, SoftwareStrip, Steps } from "@/components/sections";
 import { instruments } from "./instruments";
 import { AiLanes, ChatDay, FlipDay, Handles, NumbersBand } from "./sections";
 import HermaVideo from "./HermaVideo";
@@ -95,7 +94,7 @@ export default function MedicalPage({ slug }: { slug: string }) {
     handles: <Handles key="handles" kicker={p.checklist.label} heading={p.checklist.heading} items={p.checklist.items} />,
     steps: p.steps ? <Steps key="steps" {...p.steps} /> : null,
     nums: <NumbersBand key="nums" {...p.stats} />,
-    software: <MedicalSoftwareStrip key="software" items={medicalSoftware} heading="Works inside the EHR you already use" />,
+    software: <SoftwareStrip key="software" items={medicalSoftware} heading="Works inside the EHR you already use" />,
     proof:
       slug in hermaOn ? (
         <HermaVideo key="proof" intro={hermaOn[slug]} />
@@ -132,11 +131,7 @@ export default function MedicalPage({ slug }: { slug: string }) {
             </div>
             <div className="mx-hero__inc">
               <h2>{p.includedTitle}</h2>
-             <ul>
-  {p.included.map((item: string) => (
-    <li key={item}>{item}</li>
-  ))}
-</ul>
+              <ul>{p.included.map((i) => <li key={i}>{i}</li>)}</ul>
             </div>
           </div>
           <div className="mx-hero__tool">{Instrument ? <Instrument /> : null}</div>

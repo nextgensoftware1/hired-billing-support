@@ -3,7 +3,7 @@
  *
  * All the words on this page live in this file. The layout is shared:
  * components/dental/DentalSubPage.tsx (used by Dental and Medical).
- * Text in [square brackets] needs a real fact before launch.
+ * Remove any unverified copy before launch.
  */
 import type { DentalPage } from "../../types";
 import type { Extras } from "../../extras";
@@ -173,7 +173,7 @@ export const page: DentalPage = {
       },
       {
         "title": "Do you take a percentage of collections?",
-        "text": "Pricing depends on your volume and services. The free audit ends with a written quote."
+        "text": "Billing and RCM pricing depends on your collections and practice stage. See the Pricing page for current options; the free audit ends with a written quote."
       },
       {
         "title": "How fast can you start?",

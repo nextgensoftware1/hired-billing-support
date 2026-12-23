@@ -7,8 +7,6 @@ import {
   getAllArticles,
   getCategories,
   getFeaturedArticle,
-  getLatestArticles,
-  getPopularArticles,
 } from '@/lib/blog';
 
 export default function BlogPage() {
@@ -29,8 +27,6 @@ export default function BlogPage() {
 
   const allArticles = useMemo(() => getAllArticles(), []);
   const featuredArticle = useMemo(() => getFeaturedArticle(), []);
-  const latestArticles = useMemo(() => getLatestArticles(4), []);
-  const popularArticles = useMemo(() => getPopularArticles(4), []);
   const categories = useMemo(() => ['All', ...getCategories()].slice(0, 6), []);
 
   const filteredArticles = useMemo(() => {
@@ -61,7 +57,10 @@ export default function BlogPage() {
 
       <section className="blog-shell">
         <div className="container">
-          <h1 className="blog-page-title">Healthcare operations insights</h1>
+          <header className="blog-heading">
+            <p className="eyebrow">HBS Insights</p>
+            <h1>Healthcare Billing &amp; Practice Operations Blog</h1>
+          </header>
           <div className="featured-card">
             <div className="featured-image-wrapper">
               <Image
@@ -274,15 +273,8 @@ export default function BlogPage() {
         .hero-highlight-card strong { display: block; font-size: 24px; color: var(--paper); margin-bottom: 4px; }
         .hero-highlight-card span { font-size: 13px; color: rgba(250, 247, 242, 0.74); letter-spacing: 0.04em; text-transform: uppercase; }
         .blog-shell { padding: 96px 0 86px; background: transparent; color: #FAF7F2; }
-        .blog-page-title {
-          margin: 0 0 28px;
-          color: #FAF7F2;
-          font-family: var(--serif);
-          font-size: clamp(38px, 5vw, 64px);
-          font-weight: 400;
-          line-height: 1.05;
-          letter-spacing: -0.02em;
-        }
+        .blog-heading { margin: 0 0 32px; }
+        .blog-heading h1 { margin: 8px 0 0; color: #FAF7F2; font-size: clamp(32px, 4vw, 54px); line-height: 1.08; }
         .featured-card {
           display: grid;
           grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);

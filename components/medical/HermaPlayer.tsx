@@ -10,10 +10,17 @@ import { hermaVideo } from "@/lib/medical/videos";
 export default function HermaPlayer() {
   const ref = useRef<HTMLVideoElement>(null);
   const [started, setStarted] = useState(false);
+  const [hasPlayed, setHasPlayed] = useState(false);
+  const [failed, setFailed] = useState(false);
   const v = hermaVideo;
   const play = () => {
+    setFailed(false);
     setStarted(true);
-    requestAnimationFrame(() => ref.current?.play().catch(() => {}));
+    void ref.current?.play().catch(() => {
+      setStarted(false);
+      setHasPlayed(false);
+      setFailed(true);
+    });
   };
   return (
     <div className="hp">
@@ -25,20 +32,27 @@ export default function HermaPlayer() {
         preload="none"
         controls={started}
         playsInline
+        onPlaying={() => {
+          setHasPlayed(true);
+          setFailed(false);
+        }}
+        onError={() => {
+          setStarted(false);
+          setHasPlayed(false);
+          setFailed(true);
+        }}
         aria-label={`${v.name} talks about working with HBS`}
       >
-        <track kind="captions" src={v.captions} srcLang="en" label="English" default />
+        <track kind="captions" src={v.captions} srcLang="en" label="English captions" default />
       </video>
-      {!started && (
+      {!hasPlayed && (
         <button
           type="button"
           className="hp__cover"
           onClick={play}
           aria-label={`Play video: ${v.name} on working with HBS`}
           style={{
-            backgroundImage: `linear-gradient(150deg, rgba(20,58,58,.72), rgba(10,22,40,.82)), url(${v.poster})`,
-            backgroundSize: "cover",
-            backgroundPosition: "center",
+            backgroundImage: `linear-gradient(0deg, rgba(10, 22, 40, .72), rgba(10, 22, 40, .08) 62%), url("${v.poster}")`,
           }}
         >
           <span className="hp__initials" aria-hidden="true">HT</span>
@@ -49,8 +63,13 @@ export default function HermaPlayer() {
             <strong>Watch Herma&apos;s story</strong>
             <span>{v.practice}</span>
           </span>
+          {failed && <span className="hp__error" role="status">Video could not load. Select to try again.</span>}
         </button>
       )}
+      <details className="hp__transcript">
+        <summary>Read the transcript</summary>
+        <p>{v.transcript}</p>
+      </details>
     </div>
   );
 }
