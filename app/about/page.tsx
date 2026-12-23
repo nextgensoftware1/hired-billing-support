@@ -1,10 +1,24 @@
 'use client';
 
 import Link from 'next/link';
-import { useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import ServiceTicker from '@/components/fixes/ServiceTicker';
 
 export default function AboutPage() {
+  const howStepsRef = useRef<HTMLDivElement>(null);
+  const [canScrollHowPrevious, setCanScrollHowPrevious] = useState(false);
+  const [canScrollHowNext, setCanScrollHowNext] = useState(true);
+
+  const scrollHowSteps = (direction: -1 | 1) => {
+    const steps = howStepsRef.current;
+    const firstStep = steps?.querySelector<HTMLElement>('.how-step');
+    if (!steps || !firstStep) return;
+
+    const gap = Number.parseFloat(window.getComputedStyle(steps).columnGap) || 0;
+    const behavior = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+    steps.scrollBy({ left: direction * (firstStep.getBoundingClientRect().width + gap), behavior });
+  };
+
   // Scroll effects (client-side only)
   useEffect(() => {
     const nav = document.getElementById('nav');
@@ -27,8 +41,20 @@ export default function AboutPage() {
     );
     document.querySelectorAll('.sr').forEach((el) => io.observe(el));
 
+    const howSteps = howStepsRef.current;
+    const updateHowStepControls = () => {
+      if (!howSteps) return;
+      setCanScrollHowPrevious(howSteps.scrollLeft > 1);
+      setCanScrollHowNext(howSteps.scrollLeft + howSteps.clientWidth < howSteps.scrollWidth - 1);
+    };
+    updateHowStepControls();
+    howSteps?.addEventListener('scroll', updateHowStepControls, { passive: true });
+    window.addEventListener('resize', updateHowStepControls);
+
     return () => {
       window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', updateHowStepControls);
+      howSteps?.removeEventListener('scroll', updateHowStepControls);
       io.disconnect();
     };
   }, []);
@@ -123,12 +149,20 @@ export default function AboutPage() {
         /* ── HOW WE WORK ── */
         .how-section { background: var(--ink); padding: 100px 0; overflow: hidden; }
         .how-top { max-width: var(--max); margin: 0 auto; padding: 0 var(--gutter); display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 72px; flex-wrap: wrap; }
+        .how-top-aside { display: flex; flex-direction: column; align-items: flex-end; gap: 18px; max-width: 320px; }
+        .how-top-aside p { font-size: 14px; color: rgba(250,247,242, 0.82); line-height: 1.7; }
+        .how-carousel-controls { display: flex; gap: 8px; }
+        .how-carousel-control { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.18); border-radius: 50%; background: rgba(255,255,255,.04); color: var(--paper); cursor: pointer; transition: background .2s, border-color .2s, opacity .2s; }
+        .how-carousel-control:hover:not(:disabled) { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.4); }
+        .how-carousel-control:focus-visible, .how-steps-scroll:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+        .how-carousel-control:disabled { opacity: .35; cursor: not-allowed; }
+        .how-carousel-control svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
         .how-label { font-family: var(--mono); font-size: 10px; letter-spacing: .18em; text-transform: uppercase; color: rgba(250, 247, 242, 0.82); margin-bottom: 16px; }
         .how-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 3rem); font-weight: 400; letter-spacing: -.025em; color: var(--paper); line-height: 1.05; font-variation-settings: "opsz" 144; max-width: 520px; }
         .how-title em { font-style: italic; color: rgba(250, 247, 242, 0.82); font-weight: 300; }
-        .how-steps-scroll { padding: 0 var(--gutter); display: flex; gap: 2px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; }
+        .how-steps-scroll { padding: 0; display: flex; gap: 2px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; }
         .how-steps-scroll::-webkit-scrollbar { display: none; }
-        .how-step { flex: 0 0 300px; scroll-snap-align: start; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .07); border-radius: 10px; padding: 32px 28px; display: flex; flex-direction: column; gap: 0; transition: background .2s; cursor: default; }
+        .how-step { flex: 0 0 calc(25% - 1.5px); scroll-snap-align: start; background: rgba(255, 255, 255, .04); border: 1px solid rgba(255, 255, 255, .07); border-radius: 10px; padding: 32px 28px; display: flex; flex-direction: column; gap: 0; transition: background .2s; cursor: default; }
         .how-step:hover { background: rgba(255, 255, 255, .07); }
         .how-step-num { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; color: var(--signal); margin-bottom: 24px; }
         .how-step h4 { font-size: 15px; font-weight: 600; color: var(--paper); margin-bottom: 12px; line-height: 1.3; }
@@ -244,6 +278,13 @@ export default function AboutPage() {
           .promise-grid { grid-template-columns: 1fr 1fr; }
           .manifesto-aside { grid-template-columns: 1fr 1fr; }
           .how-top { flex-direction: column; align-items: flex-start; }
+          .how-top-aside { align-items: flex-start; max-width: none; }
+        }
+        @media (max-width: 1200px) {
+          .how-step { flex-basis: calc(33.333333% - 1.333333px); }
+        }
+        @media (max-width: 900px) {
+          .how-step { flex-basis: calc(50% - 1px); }
         }
         @media (max-width: 680px) {
           .serve-mosaic { grid-template-columns: 1fr; }
@@ -252,8 +293,10 @@ export default function AboutPage() {
           .manifesto-aside { grid-template-columns: 1fr; }
           .hero-stat { grid-template-columns: 80px 1fr; }
           .hero-stat-num { font-size: 2rem; }
-          .how-step { flex: 0 0 260px; }
           .nav-links { display: none; }
+        }
+        @media (max-width: 600px) {
+          .how-step { flex-basis: 100%; }
         }
         @media (max-width: 768px) {
           .hero-left { background: var(--ink); }
@@ -405,11 +448,42 @@ export default function AboutPage() {
             <div className="how-label">Our operating model</div>
             <h2 className="how-title">Discovery before execution. <em>Structure before speed.</em></h2>
           </div>
-          <p style={{ fontSize: '14px', color: 'rgba(250,247,242, 0.82)', maxWidth: '320px', lineHeight: '1.7' }}>
-            Every HBS engagement begins the same way — we learn your organization completely before we touch a single queue.
-          </p>
+          <div className="how-top-aside">
+            <p>
+              Every HBS engagement begins the same way — we learn your organization completely before we touch a single queue.
+            </p>
+            <div className="how-carousel-controls" role="group" aria-label="How we work carousel controls">
+              <button
+                type="button"
+                className="how-carousel-control"
+                aria-label="Previous process step"
+                aria-controls="how-steps"
+                disabled={!canScrollHowPrevious}
+                onClick={() => scrollHowSteps(-1)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 18-6-6 6-6" /></svg>
+              </button>
+              <button
+                type="button"
+                className="how-carousel-control"
+                aria-label="Next process step"
+                aria-controls="how-steps"
+                disabled={!canScrollHowNext}
+                onClick={() => scrollHowSteps(1)}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6" /></svg>
+              </button>
+            </div>
+          </div>
         </div>
-        <div className="how-steps-scroll">
+        <div
+          ref={howStepsRef}
+          id="how-steps"
+          className="how-steps-scroll"
+          role="region"
+          aria-label="How we work process steps"
+          tabIndex={0}
+        >
           <div className="how-step sr">
             <div className="how-step-num">01 — Discovery</div>
             <h4>Operational context review</h4>
