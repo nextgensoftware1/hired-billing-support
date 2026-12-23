@@ -18,8 +18,15 @@ const IDLE_REDIRECT_URL = '';
 type Phase = 'broken' | 'ask' | 'fixing' | 'done';
 const PER_COLUMN = 6;
 
+// Persists across Next.js client-side route changes, but resets on a full document load.
+let introStartedInThisDocument = false;
+
 export default function Intro() {
-  const [phase, setPhase] = useState<Phase>('broken');
+  // Start hidden for SSR and hydration. The effect below decides whether this
+  // document load should play the intro, preventing a one-frame overlay flash
+  // when the homepage is reached through client-side navigation.
+  const [phase, setPhase] = useState<Phase>('done');
+  const [ready, setReady] = useState(false);
   const [left, setLeft] = useState(WAIT_SECONDS);
   const [narrow, setNarrow] = useState(false);
   const [runId, setRunId] = useState(0);
@@ -45,6 +52,7 @@ export default function Intro() {
   }, [openSite]);
 
   const start = useCallback(() => {
+    introStartedInThisDocument = true;
     clear();
     document.documentElement.removeAttribute('data-intro');
     document.body.style.overflow = 'hidden';
@@ -67,12 +75,33 @@ export default function Intro() {
     return () => clearTimeout(t);
   }, [phase, left, fix]);
 
-  // Start only once the page is really on screen; restart if the tab is hidden mid-intro.
+  // Play on a fresh document load or explicit replay, not on SPA returns to '/'.
+  // Module state survives client-side navigation and resets on a real browser reload.
   useEffect(() => {
-    if (document.documentElement.getAttribute('data-intro') === 'skip') { setPhase('done'); return; }
+    const onReplay = () => { started.current = true; start(); };
+    window.addEventListener('hbs:replay-intro', onReplay);
+
+    const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+    const initialDocumentPath = navigation ? new URL(navigation.name).pathname : window.location.pathname;
+    const isInitialHomepageLoad = initialDocumentPath === window.location.pathname;
+
+    if (
+      document.documentElement.getAttribute('data-intro') === 'skip' ||
+      introStartedInThisDocument ||
+      !isInitialHomepageLoad
+    ) {
+      setPhase('done');
+      setReady(true);
+      document.body.style.overflow = '';
+      return () => window.removeEventListener('hbs:replay-intro', onReplay);
+    }
     let inView = !('IntersectionObserver' in window);
     const tryStart = () => {
-      if (!started.current && inView && document.visibilityState === 'visible') { started.current = true; start(); }
+      if (!started.current && inView && document.visibilityState === 'visible') {
+        started.current = true;
+        setReady(true);
+        start();
+      }
     };
     const io = 'IntersectionObserver' in window
       ? new IntersectionObserver((es) => { inView = es.some((e) => e.isIntersecting); tryStart(); })
@@ -84,9 +113,7 @@ export default function Intro() {
       }
       tryStart();
     };
-    const onReplay = () => { started.current = true; start(); };
     document.addEventListener('visibilitychange', onVis);
-    window.addEventListener('hbs:replay-intro', onReplay);
     tryStart();
     return () => { io?.disconnect(); document.removeEventListener('visibilitychange', onVis); window.removeEventListener('hbs:replay-intro', onReplay); clear(); };
   }, [start]);
@@ -95,7 +122,7 @@ export default function Intro() {
 
   return (
     <>
-    {phase === 'done' && (
+    {phase === 'done' && ready && (
       <button type="button" className="replay-float" onClick={start} aria-label="Replay the intro">
         <Icon name="cycle" size={16} stroke={2.2} /> Replay intro
       </button>
