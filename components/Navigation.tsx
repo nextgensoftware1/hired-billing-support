@@ -659,15 +659,6 @@ export default function Navigation() {
                             </div>
                           );
                         })}
-                        <Link
-                          href="/dental#dr-ruth"
-                          className="dental-reference-video dental-reference-mobile-video"
-                          aria-label="Watch Dr. Ruth's video"
-                          onClick={handleDentalLinkClick}
-                          style={{ backgroundImage: `linear-gradient(0deg, rgba(10, 22, 40, .12), rgba(10, 22, 40, .12)), url("${ruthVideo.thumbnail}")` }}
-                        >
-                          <span className="dental-reference-play" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#0A1628" /></svg></span>
-                        </Link>
                       </div>
                     ) : (
                       <div className="dental-reference-panel">

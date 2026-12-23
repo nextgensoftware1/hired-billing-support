@@ -17,6 +17,7 @@ export const metadata: Metadata = {
   description:
     "Hired Billing Support helps medical and dental practices with billing, revenue cycle management, AR follow-up, denial management, credentialing and virtual practice support.",
   alternates: { canonical: "/" },
+  icons: { icon: "/favicon.ico" },
   openGraph: {
     type: "website",
     siteName: company.name,
