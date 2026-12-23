@@ -122,11 +122,6 @@ export default function Intro() {
 
   return (
     <>
-    {phase === 'done' && ready && (
-      <button type="button" className="replay-float" onClick={start} aria-label="Replay the intro">
-        <Icon name="cycle" size={16} stroke={2.2} /> Replay intro
-      </button>
-    )}
     <div ref={rootRef} className={`intro ${fixing ? 'is-fixing' : ''} ${phase === 'done' ? 'is-gone' : ''}`} aria-hidden={phase === 'done'}>
       <div className="intro-junk" style={{ left: '3%', top: '3.5%', transform: 'rotate(-5deg)' }}>
         <span className="intro-logo">H&nbsp;B&nbsp;&nbsp;&nbsp;S<span>_</span></span>
