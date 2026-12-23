@@ -1,3 +1,4 @@
+import { jsonLd as serializeJsonLd } from "@/lib/security/jsonld";
 // Success stories: https://hiredbillingsupport.com/case-study
 // Story text: lib/stories.ts
 import type { Metadata } from "next";
@@ -41,7 +42,7 @@ export default function SuccessStories() {
 
   return (
     <div className="st">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
       <header className="st-hero">
         <div className="wrap st-hero__grid">

@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { apiHeaders, securityHeaders } from "./lib/security/headers";
 
 /**
  * Permanent (301) redirects from old Solutions pages to the new Medical and
@@ -68,6 +69,13 @@ const redirects: { source: string; destination: string }[] = [
 ];
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
+  async headers() {
+    return [
+      { source: "/:path*", headers: securityHeaders() },
+      { source: "/api/:path*", headers: apiHeaders },
+    ];
+  },
   // One URL per page: no trailing slash
   trailingSlash: false,
   async redirects() {

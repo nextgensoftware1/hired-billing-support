@@ -1,3 +1,4 @@
+import { jsonLd as serializeJsonLd } from "@/lib/security/jsonld";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -138,7 +139,7 @@ export default function DentalSubPage({ slug, section = "dental" }: { slug: stri
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: sectionName, href: `/${section}` }, { name: p.name }]} />
 
       <section className="hub-hero sub-hero">

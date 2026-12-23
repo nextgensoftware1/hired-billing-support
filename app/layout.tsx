@@ -7,6 +7,7 @@ import { company, SITE_URL } from "@/lib/site";
 import HBSChatbot from "@/components/HBSChatbot";
 import CookieBanner from "@/components/compliance/CookieBanner";
 import ConsentGatedScript from "@/components/compliance/ConsentGatedScript";
+import { jsonLd } from "@/lib/security/jsonld";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -64,7 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={fontVariables}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organization) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organization) }} />
         <a className="skip-link" href="#main">Skip to main content</a>
         <Navigation />
         <main id="main">{children}</main>

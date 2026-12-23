@@ -1,3 +1,4 @@
+import { jsonLd as serializeJsonLd } from "@/lib/security/jsonld";
 // Medical main page: https://hiredbillingsupport.com/medical
 // Words on this page: lib/medical/medical-main-page.ts
 import HermaVideo from "@/components/medical/HermaVideo";
@@ -68,7 +69,7 @@ export default function MedicalHub() {
 
   return (
     <div className="hub">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
       {/* 1. Hero */}
       <section className="hub-hero">

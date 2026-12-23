@@ -1,3 +1,4 @@
+import { jsonLd as serializeJsonLd } from "@/lib/security/jsonld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPage } from "@/lib/pages";
@@ -117,7 +118,7 @@ export default function MedicalPage({ slug }: { slug: string }) {
 
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
       <div className={`mx-hero mx-hero--${tone}`}>
         <Breadcrumbs trail={[{ name: "Home", href: "/" }, { name: "Medical", href: "/medical" }, { name: p.name }]} />
         <section className="wrap mx-hero__grid" aria-labelledby="page-h1">

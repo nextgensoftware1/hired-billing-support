@@ -1,3 +1,4 @@
+import { jsonLd } from "@/lib/security/jsonld";
 import { FAQS, PAGE_URL, SEO, SITE, faqAnswerText } from '@/lib/practice-growth/practice-growth-content';
 
 /** JSON-LD built from the same data the page renders, so markup and visible content never drift. */
@@ -68,7 +69,7 @@ export default function StructuredData() {
     <script
       type="application/ld+json"
       // Escape "<" so content can never close the script tag.
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(graph).replace(/</g, '\\u003c') }}
+      dangerouslySetInnerHTML={{ __html: jsonLd(graph) }}
     />
   );
 }

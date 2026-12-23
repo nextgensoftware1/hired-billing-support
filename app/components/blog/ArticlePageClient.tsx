@@ -1,5 +1,7 @@
 'use client';
 
+import { jsonLd } from "@/lib/security/jsonld";
+
 import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
@@ -384,7 +386,7 @@ export default function ArticlePageClient({ article, relatedArticles, adjacentAr
   return (
     <main id="main-content" className="article-page">
       <article className="article-shell" itemScope itemType="https://schema.org/Article">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({ '@context': 'https://schema.org', '@graph': schema }) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd({ '@context': 'https://schema.org', '@graph': schema }) }} />
 
         <div className="container article-layout">
           <header className="article-header">

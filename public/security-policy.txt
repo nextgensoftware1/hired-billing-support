@@ -1,0 +1,4 @@
+Hired Billing Support welcomes good-faith reports of potential security vulnerabilities.
+Please email hello@hiredbillingsupport.com with a clear description, affected URL or component, and steps to reproduce.
+Do not access, modify, or disclose data belonging to others; do not perform destructive testing, denial-of-service testing, or social engineering.
+Please allow a reasonable period for investigation and remediation before public disclosure.

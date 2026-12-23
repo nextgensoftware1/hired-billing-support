@@ -1,3 +1,4 @@
+import { jsonLd as serializeJsonLd } from "@/lib/security/jsonld";
 // Dental main page: https://hiredbillingsupport.com/dental
 // Words on this page: lib/dental/dental-main-page.ts
 
@@ -66,7 +67,7 @@ export default function DentalHub() {
 
   return (
     <div className="hub">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
       {/* 1. Hero: the sticky note that gets handled */}
       <section className="hub-hero">

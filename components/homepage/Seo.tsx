@@ -1,8 +1,9 @@
+import { jsonLd } from "@/lib/security/jsonld";
 import { SITE_URL, company } from '@/lib/site';
 
 /** Renders schema.org structured data for Google. */
 export function JsonLd({ data }: { data: object }) {
-  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data).replace(/</g, '\\u003c') }} />;
+  return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(data) }} />;
 }
 
 export const organizationLd = {

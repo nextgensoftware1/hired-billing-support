@@ -1,3 +1,4 @@
+import { jsonLd as serializeJsonLd } from "@/lib/security/jsonld";
 // Pricing: https://hiredbillingsupport.com/pricing
 // Rates, plans and FAQ text: lib/pricing.ts
 import type { Metadata } from "next";
@@ -36,7 +37,7 @@ export default function PricingPage() {
 
   return (
     <div className="pr">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
       {/* ---------- Hero ---------- */}
       <header className="pr-hero">

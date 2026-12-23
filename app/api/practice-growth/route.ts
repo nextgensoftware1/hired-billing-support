@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { readJsonRequest } from '@/lib/security/request';
 import { CONSENT_TEXT, CONSENT_VERSION, normalizeUsPhone, validateConsultation, type ConsultationInput } from '@/lib/practice-growth/validation';
 
 /**
@@ -29,12 +30,9 @@ export async function POST(req: Request) {
   const ip = req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
   if (rateLimited(ip)) return NextResponse.json({ ok: false, error: 'Too many requests' }, { status: 429 });
 
-  let body: Partial<ConsultationInput> & { page?: string };
-  try {
-    body = await req.json();
-  } catch {
-    return NextResponse.json({ ok: false, error: 'Invalid JSON' }, { status: 400 });
-  }
+  const parsed = await readJsonRequest(req);
+  if (!parsed.ok) return NextResponse.json({ ok: false, error: parsed.error }, { status: parsed.status });
+  const body = (parsed.body && typeof parsed.body === 'object' ? parsed.body : {}) as Partial<ConsultationInput> & { page?: string };
 
   if (body.website) return NextResponse.json({ ok: true }); // honeypot
 

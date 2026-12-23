@@ -1,3 +1,4 @@
+import { jsonLd as serializeJsonLd } from "@/lib/security/jsonld";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getPage } from "@/lib/pages";
@@ -55,7 +56,7 @@ export default function MedicalPageV2({ slug }: { slug: string }) {
 
   return (
     <div className="v2">
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }} />
 
       {/* ---------- Hero, with the numbers and the testimonial built in ---------- */}
       <header className={`v2-hero v2-hero--${TONE[slug] ?? "paper"}`}>

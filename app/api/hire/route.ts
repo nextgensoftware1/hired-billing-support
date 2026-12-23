@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { validateHire, type HireInput } from "@/lib/hire/validation";
+import { readJsonRequest } from "@/lib/security/request";
 
 /**
  * Hire Now requests.
@@ -23,12 +24,9 @@ export async function POST(req: Request) {
   const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "unknown";
   if (limited(ip)) return NextResponse.json({ ok: false, error: "Too many requests" }, { status: 429 });
 
-  let b: Partial<HireInput>;
-  try {
-    b = await req.json();
-  } catch {
-    return NextResponse.json({ ok: false, error: "Invalid JSON" }, { status: 400 });
-  }
+  const parsed = await readJsonRequest(req);
+  if (!parsed.ok) return NextResponse.json({ ok: false, error: parsed.error }, { status: parsed.status });
+  const b = (parsed.body && typeof parsed.body === "object" ? parsed.body : {}) as Partial<HireInput>;
   if (b.website) return NextResponse.json({ ok: true }); // bot
 
   const errors = validateHire(b);
