@@ -6,7 +6,7 @@ import Link from "next/link";
 import { hub, ruthVideo } from "@/lib/dental/dental-main-page";
 import { practiceLinks, company, cta, SITE_URL } from "@/lib/site";
 import { dentalSoftware } from "@/lib/software";
-import RuthVideo from "@/components/RuthVideo";
+import DrRuthVideo from "@/components/fixes/DrRuthVideo";
 import HeroBoard from "@/components/hub/HeroBoard";
 import DayTabs from "@/components/hub/DayTabs";
 import ServiceBento from "@/components/hub/ServiceBento";
@@ -139,50 +139,8 @@ export default function DentalHub() {
       {/* 4b. AI with humans */}
       <AiWithHuman />
 
-      {/* 5. Dr. Ruth */}
-      <section id="dr-ruth" className="hub-ruth" aria-labelledby="ruth-heading">
-        <div className="wrap hub-ruth__grid">
-          <div className="hub-ruth__video"><RuthVideo /></div>
-          <div className="hub-ruth__text">
-            <h2 id="ruth-heading" className="visually-hidden">Hear it from a dentist</h2>
-            <blockquote className="hub-ruth__quote">“{ruthVideo.quote}”</blockquote>
-            <div className="hub-ruth__who">
-              {/* Replace with <Image> of Dr. Ruth (square, at least 160 × 160) */}
-              <div className="hub-ruth__photo" aria-hidden="true">DR</div>
-              <div>
-                <p className="hub-ruth__name">{ruthVideo.name}</p>
-                <p className="hub-ruth__practice">{ruthVideo.practice}</p>
-              </div>
-            </div>
-            {!hasUnresolvedPlaceholder(ruthVideo.whatWeDo) && (
-              <p className="hub-ruth__what">{ruthVideo.whatWeDo}</p>
-            )}
-            {!hasUnresolvedPlaceholder(ruthVideo.transcript) && (
-              <details className="hub-ruth__transcript">
-                <summary>Read the transcript</summary>
-                <p>{ruthVideo.transcript}</p>
-              </details>
-            )}
-          </div>
-        </div>
-        <div className="wrap">
-          <dl className="hub-ruth__results">
-            {ruthVideo.results.map((r) => (
-              <div key={r.label}>
-                <dt>{r.label}</dt>
-                <dd>{r.value}</dd>
-              </div>
-            ))}
-          </dl>
-          {!hasUnresolvedPlaceholder(ruthVideo.resultsNote) && (
-            <p className="hub-ruth__note">{ruthVideo.resultsNote}</p>
-          )}
-          <div className="hub-ruth__next">
-            <p>Practices that know what they&apos;re doing don&apos;t carry the back office alone. <strong>Your practice can be our next success story.</strong></p>
-            <Link href={cta.audit.href} className="btn btn--primary btn--lg">{cta.audit.label}</Link>
-          </div>
-        </div>
-      </section>
+      {/* 5. Dr. Ruth video */}
+      <DrRuthVideo />
 
       {/* 6. Numbers (removed from the hub: Dr. Ruth's results above carry the proof.
              The general figures in hub.stats can return once real averages exist.) */}

@@ -7,7 +7,7 @@ export function getAllArticles() {
 }
 
 export function getFeaturedArticle() {
-  return blogArticles.find((article) => article.featured) ?? blogArticles[0];
+  return getAllArticles()[0];
 }
 
 export function getLatestArticles(limit = 6) {

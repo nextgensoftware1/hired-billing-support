@@ -18,7 +18,7 @@ export default function ServiceTicker({ items }: { items: string[] }) {
       <style>{`
         .fx-tick { overflow: hidden; padding: 14px 0; border-block: 1px solid var(--paper-line); }
         .fx-tick__track { display: flex; width: max-content; animation: fxTick 40s linear infinite; }
-        .fx-tick__row { display: flex; gap: 36px; margin: 0; padding: 0 18px; list-style: none; white-space: nowrap; font-weight: 600; }
+        .fx-tick__row { display: flex; gap: 36px; margin: 0; padding: 0 18px; list-style: none; white-space: nowrap; font-weight: 600; color: var(--paper); }
         .fx-tick__row li::after { content: "•"; margin-left: 36px; color: var(--signal-text); }
         @keyframes fxTick { to { transform: translateX(-50%); } }
         @media (prefers-reduced-motion: reduce) {

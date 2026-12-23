@@ -134,7 +134,7 @@ export default function Intro() {
           <h2 id="intro-q">Is your workflow <em>broken</em> too?</h2>
           <p>Denied claims, aging AR, missed pre-auths, empty schedules. We put every piece back where it belongs.</p>
           <ul className="intro-who"><li>Dental practices</li><li>Medical practices</li><li>Growing practices</li></ul>
-          <button className="btn btn-signal btn-lg" onClick={() => fix(openSite)}>Get workflow fixed <Icon name="arrow" size={18} stroke={2.2} /></button>
+          <a className="btn btn-signal btn-lg" href="/free-audit">Get workflow fixed <Icon name="arrow" size={18} stroke={2.2} /></a>
           <CtaNote kind="fixWorkflow" className="intro-note" />
           <div
             className="intro-bar"

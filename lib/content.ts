@@ -39,7 +39,7 @@ export const services = [
   { title: 'Insurance Verification', href: '/medical/prior-authorization', body: 'Eligibility and benefits checked ahead of time.', icon: 'check' },
   { title: 'Virtual Medical Assistants', href: '/medical/virtual-medical-assistants', body: 'Remote assistants working inside your systems.', icon: 'user' },
   { title: 'Front Desk Support', href: '/medical/virtual-medical-assistants', body: 'Phones, intake and patient follow-up covered.', icon: 'phone' },
-  { title: 'Scheduling & Coordination', href: '/medical/care-coordination', body: 'Calendars kept full and no-shows followed up.', icon: 'calendar' },
+  { title: 'Scheduling & Coordination', href: '/dental/front-desk-support', body: 'Calendars kept full and no-shows followed up.', icon: 'calendar' },
   { title: 'Healthcare Operations Mgmt', href: '/medical/medical-groups', body: 'An embedded operations lead for larger practices.', icon: 'grid' },
 ];
 

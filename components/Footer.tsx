@@ -2,6 +2,7 @@
 'use client';
 import Link from 'next/link';
 import Image from 'next/image';
+import PrivacyChoicesButton from '@/components/compliance/PrivacyChoicesButton';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
@@ -130,7 +131,7 @@ export default function Footer() {
               <li><Link href="/cookie-policy">Cookie Policy</Link></li>
               <li><Link href="/hipaa-security">HIPAA &amp; Data Security</Link></li>
               <li><Link href="/accessibility">Accessibility</Link></li>
-              <li><button type="button" onClick={() => window.dispatchEvent(new Event("hbs:open-privacy-choices"))}>Your Privacy Choices</button></li>
+              <li><PrivacyChoicesButton>Your Privacy Choices</PrivacyChoicesButton></li>
             </ul>
           </div>
 

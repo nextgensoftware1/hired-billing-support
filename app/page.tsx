@@ -30,7 +30,7 @@ export default function Home() {
               virtual assistants, embedded in your practice&apos;s workflow.
             </p>
             <div className="actions">
-              <a className="btn btn-signal btn-lg" href="/hire">Get a free consultation <Icon name="arrow" size={18} /></a>
+              <a className="btn btn-signal btn-lg" href="/hire">Hire Now <Icon name="arrow" size={18} /></a>
               <a className="btn btn-ghost btn-lg" href="/pricing">Cost &amp; ROI calculator</a>
             </div>
             <CtaNote kind="consultation" className="home-cta-note" />
@@ -182,7 +182,7 @@ export default function Home() {
               <h2 id="sec-h">Discuss your requirements <em>before an engagement.</em></h2>
             </div>
             <div className="home-security-cta">
-              <a className="btn btn-ink btn-lg" href="/hire"><Icon name="lock" size={18} /> Ask about security</a>
+              <a className="btn btn-ink btn-lg" href="/hire"><Icon name="lock" size={18} /> Hire Now</a>
               <CtaNote kind="security" className="home-cta-note" />
             </div>
           </div>

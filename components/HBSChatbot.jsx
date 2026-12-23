@@ -122,7 +122,7 @@ export default function HBSChatbot() {
         .hc *{box-sizing:border-box;font-family:var(--sans, 'Inter', sans-serif)}
 
         /* Launcher */
-        .hc-fab{position:fixed;bottom:clamp(16px, 3vh, 28px);right:clamp(16px, 3vw, 28px);z-index:110;display:flex;align-items:center;gap:12px;cursor:pointer}
+        .hc-fab{position:fixed;bottom:clamp(16px, 3vh, 28px);right:clamp(16px, 3vw, 28px);z-index:110;display:flex;align-items:center;gap:12px;cursor:pointer;border:0;padding:0;background:transparent;font:inherit}
         .hc-fab-btn{background:linear-gradient(135deg, var(--ink), var(--ink-soft));border:none;width:clamp(54px, 12vw, 62px);height:clamp(54px, 12vw, 62px);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 28px rgba(10, 22, 40, 0.5);cursor:pointer;transition:transform 0.2s, box-shadow 0.2s;position:relative}
         .hc-fab-btn:hover{transform:scale(1.08);box-shadow:0 10px 36px rgba(10, 22, 40, 0.6)}
         .hc-fab-pulse{position:absolute;top:-2px;right:-2px;width:14px;height:14px;background:var(--signal);border-radius:50%;border:2.5px solid var(--white)}
@@ -223,15 +223,15 @@ export default function HBSChatbot() {
       <div className="hc">
         {/* Launcher */}
         {!open && (
-          <div className="hc-fab" onClick={() => setOpen(true)}>
+          <button type="button" className="hc-fab" onClick={() => setOpen(true)} aria-label="Chat with HBS Support">
             <span className="hc-fab-label">Chat with HBS Support</span>
-            <button className="hc-fab-btn" aria-label="Open chat">
+            <span className="hc-fab-btn" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
                 <path d="M20 2H4C2.9 2 2 2.9 2 4V22L6 18H20C21.1 18 22 17.1 22 16V4C22 2.9 21.1 2 20 2Z" fill="white"/>
               </svg>
               <span className="hc-fab-pulse"/>
-            </button>
-          </div>
+            </span>
+          </button>
         )}
 
         {/* Window */}

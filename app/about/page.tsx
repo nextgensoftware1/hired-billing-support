@@ -2,6 +2,7 @@
 
 import Link from 'next/link';
 import { useEffect } from 'react';
+import ServiceTicker from '@/components/fixes/ServiceTicker';
 
 export default function AboutPage() {
   // Scroll effects (client-side only)
@@ -285,32 +286,7 @@ export default function AboutPage() {
               Hire a specialist
             </Link>
           </div>
-          <div className="hero-ticker">
-            <div className="ticker-track" aria-hidden="true">
-              <span className="ticker-item">Medical Billing & RCM</span>
-              <span className="ticker-item">AR Management</span>
-              <span className="ticker-item">Denial Management</span>
-              <span className="ticker-item">Provider Credentialing</span>
-              <span className="ticker-item">Payer Enrollment</span>
-              <span className="ticker-item">Medical Coding</span>
-              <span className="ticker-item">Compliance & Reporting</span>
-              <span className="ticker-item">Analytics & Reporting</span>
-              <span className="ticker-item">Operations Management</span>
-              <span className="ticker-item">Practice Launch</span>
-              <span className="ticker-item">Old AR Recovery</span>
-              <span className="ticker-item">Medical Billing & RCM</span>
-              <span className="ticker-item">AR Management</span>
-              <span className="ticker-item">Denial Management</span>
-              <span className="ticker-item">Provider Credentialing</span>
-              <span className="ticker-item">Payer Enrollment</span>
-              <span className="ticker-item">Medical Coding</span>
-              <span className="ticker-item">Compliance & Reporting</span>
-              <span className="ticker-item">Analytics & Reporting</span>
-              <span className="ticker-item">Operations Management</span>
-              <span className="ticker-item">Practice Launch</span>
-              <span className="ticker-item">Old AR Recovery</span>
-            </div>
-          </div>
+          <ServiceTicker items={["Medical Billing & RCM", "AR Management", "Denial Management", "Provider Credentialing", "Payer Enrollment", "Medical Coding", "Compliance & Reporting", "Analytics & Reporting", "Operations Management", "Practice Launch", "Old AR Recovery"]} />
         </div>
         <div className="hero-right">
           <div className="hero-right-label">What we actually support</div>
@@ -330,7 +306,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="hero-stat">
-              <div className="hero-stat-num">∅</div>
+              <div className="hero-stat-num">0</div>
               <div className="hero-stat-desc">
                 <strong>New platforms required</strong>
                 We access your EHR, your payer portals, and your billing software. No parallel systems. No reconciliation overhead.
@@ -344,15 +320,15 @@ export default function AboutPage() {
               </div>
             </div>
           </div>
-          <div className="hero-scroll-cue">
+          <a className="hero-scroll-cue" href="#manifesto">
             Scroll to learn more
-            <svg viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
-          </div>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12l7 7 7-7" /></svg>
+          </a>
         </div>
       </section>
 
       {/* ===== MANIFESTO SECTION ===== */}
-      <section className="manifesto">
+      <section id="manifesto" className="manifesto">
         <div className="manifesto-inner">
           <div className="manifesto-kicker sr">What we believe</div>
           <p className="manifesto-text sr sr-delay-1">
@@ -557,7 +533,7 @@ export default function AboutPage() {
               <div className="serve-tile-dot"></div>
               <h5>Specialty Practices</h5>
               <p>Psychiatry · Cardiology · Orthopedic · OBGYN · Neurology · Endocrinology — specialty-specific billing rules, authorization complexity, and coding requirements handled by specialists who understand the clinical context.</p>
-              <Link href="/free-audit" className="serve-link">
+              <Link href="/medical" className="serve-link">
                 See specialty billing
                 <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" /></svg>
               </Link>
