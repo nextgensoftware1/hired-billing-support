@@ -1,3 +1,4 @@
+
 import type { Metadata } from "next";
 import "./globals.css";
 import { fontVariables } from "./practice-growth/fonts";
@@ -19,6 +20,9 @@ export const metadata: Metadata = {
     "Hired Billing Support helps medical and dental practices with billing, revenue cycle management, AR follow-up, denial management, credentialing and virtual practice support.",
   alternates: { canonical: "/" },
   icons: { icon: "/favicon.ico" },
+  verification: {
+    google: "RQQ6UOrzrNeTqxdWvalYqgMBbGP0hnxR_OxmVJjjzYE",
+  },
   openGraph: {
     type: "website",
     siteName: company.name,
@@ -26,7 +30,14 @@ export const metadata: Metadata = {
     title: "Medical & Dental Billing, RCM and Practice Support | HBS",
     description:
       "Medical and dental billing, revenue cycle management, AR recovery, credentialing and virtual practice support from Hired Billing Support.",
-    images: [{ url: "/social-sharing-banner.png", width: 1200, height: 630, alt: "Hired Billing Support" }],
+    images: [
+      {
+        url: "/social-sharing-banner.png",
+        width: 1200,
+        height: 630,
+        alt: "Hired Billing Support",
+      },
+    ],
   },
   twitter: {
     card: "summary_large_image",
@@ -35,7 +46,17 @@ export const metadata: Metadata = {
       "Medical and dental billing, revenue cycle management, AR recovery, credentialing and virtual practice support.",
     images: ["/social-sharing-banner.png"],
   },
-  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 } },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
+  },
 };
 
 const organization = {
@@ -61,12 +82,23 @@ const organization = {
 
 const ahrefsKey = process.env.NEXT_PUBLIC_AHREFS_KEY;
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html lang="en" className={fontVariables}>
       <body>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(organization) }} />
-        <a className="skip-link" href="#main">Skip to main content</a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: jsonLd(organization),
+          }}
+        />
+        <a className="skip-link" href="#main">
+          Skip to main content
+        </a>
         <Navigation />
         <main id="main">{children}</main>
         <Footer />
